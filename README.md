@@ -67,6 +67,15 @@ Read `CLAUDE.md` first for full context, then `PLAN.md` for the current task lis
 
 An-Najah National University, Palestine.
 
+## Use of AI tools
+
+Claude Code (Anthropic) is used as a development and research assistant — drafting prose, writing the
+GDELT/scoring scripts, and maintaining the project trackers (`CLAUDE.md` reflects this working log).
+**Load-bearing scientific decisions remain human-owned:** final claim selection and pre-registration,
+ground-truth coding and its inter-coder reliability, and supervisory adjudication/sign-off are made by the
+named authors. The model evaluated by this benchmark and the single-model baseline are chosen and reported
+separately to avoid circularity.
+
 ## Status & limitations
 
 - Classification metrics are valid **only** because the claim taxonomy is pre-registered (defines the
