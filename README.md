@@ -1,0 +1,77 @@
+# MiroFish Benchmark
+
+**A formal benchmark framework for evaluating LLM-based multi-agent social simulation systems** — using
+[MiroFish](https://github.com/666ghj/MiroFish) as the reference system under test.
+
+The framework forecasts the **societal / informational dimension** of cyber crises — public-opinion shift,
+panic, misinformation spread, and polarization — rather than attacker/defender or technical dynamics. An
+earlier version was accepted at **PCSAI 2026**; this repository contains the work to strengthen it for a
+journal and further conferences.
+
+> **Status:** active research, private repo. Critical path is deliberately designed to run **without API
+> keys** (taxonomy + ground truth + single-model baseline first); full MiroFish runs are gated on a model
+> key + Zep Cloud account (go/no-go ~Week 5). Target completion ≈ mid-August 2026.
+
+---
+
+## Core design
+
+- **Closed claim taxonomy** — for each scenario, a fixed list of 20–40 pre-registered yes/no outcome claims,
+  written *before* any simulation runs, so confusion-matrix metrics (precision/recall/F1/accuracy) are valid.
+- **Two-scenario, leakage-aware design:**
+  - **Scenario A — WannaCry 2017** (counterfactually *perturbed*): validation baseline with partial published
+    ground truth; proves the *method*, not forecasting.
+  - **Scenario B — Jaguar Land Rover ransomware, Aug 2025**: post-training-cutoff → a genuine forecasting
+    test, not memory recall. ✅ Feasibility confirmed on real data.
+- **Ground truth** = GDELT (media tone/volume) + Reddit (Academic Torrents dumps) + documented stakeholder
+  statements. Twitter/X is excluded (no free tier) and stated as a limitation.
+- **Single-model baseline** — one directly-prompted LLM gets the same trigger document + same taxonomy,
+  scored identically. This is the baseline MiroFish must beat to justify its cost.
+- **Metrics honesty** — classification metrics for accuracy/realism/emergent-quality; cost–quality curves for
+  scalability; agreement coefficients (kappa/alpha) for consistency.
+
+## Repository layout
+
+| Path | What it is |
+|---|---|
+| `CLAUDE.md` | Living project tracker — stable *what / why / history* + dated Status Log. **Start here.** |
+| `PLAN.md` | The forward execution plan (checkbox tasks). |
+| `JOURNEY.md` | Plain-language story of the project for the team. |
+| `MiroFish_Benchmark_Paper_Revised.md` | Current paper draft. |
+| `Methodology_Step_by_Step.md` | Plain-language 8-step working plan. |
+| `Briefing_for_Dr_Oula.md` | Briefing/ask sent to the supervisor. |
+| `taxonomies/` | The pre-registered instruments: JLR claim taxonomy, trigger corpus, extraction rule, Reddit codebook, discrimination check (+ separated ground-truth labels). |
+| `docs/phase1_mirofish_analysis.md` | Anatomy + cost model + reproducibility risks of MiroFish. |
+| `scripts/gdelt_pipeline.py` | Active GDELT puller (`gdeltdoc`, request spacing/backoff, CSV caching). |
+| `data/gdelt/` | Pulled GDELT timelines (CSVs) + findings + stats. |
+| `_archive/` | Superseded artifacts kept for provenance (e.g. the session-1 GDELT probe). |
+
+> The third-party MiroFish system itself (`666ghj/MiroFish`, pinned commit `96096ea0`) is **not** vendored
+> into this repo — it's git-ignored under `vendor/`. The pin is documented in `CLAUDE.md` for reproducibility.
+
+## Getting started
+
+```bash
+# Python 3.12, Windows 11 / PowerShell (also works cross-platform)
+pip install gdeltdoc
+python scripts/gdelt_pipeline.py
+```
+
+Read `CLAUDE.md` first for full context, then `PLAN.md` for the current task list.
+
+## Team
+
+- **Sayed Qutob** — lead: framework, claim taxonomies, MiroFish setup/runs, scoring scripts.
+- **Gaith Salameh** — GDELT pipeline, Reddit download/parsing, ground-truth coding.
+- **Dr. Oula Mardawi** (supervisor) — methodology sign-off, adjudicates coder disagreements.
+
+An-Najah National University, Palestine.
+
+## Status & limitations
+
+- Classification metrics are valid **only** because the claim taxonomy is pre-registered (defines the
+  true-negative space). Provisional ground-truth labels are kept in a separate file from the instrument to
+  protect pre-registration integrity.
+- Scenario B forecasting validity depends on the model's training cutoff predating Aug 2025 — verified per
+  model card and pinned to whichever model is used for the runs.
+- Twitter/X data is unavailable and excluded; reported as a limitation.
