@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-06-19T16:52:30",
+  "window": [
+    "2025-08-01",
+    "2025-11-30"
+  ],
+  "baseline_window": [
+    "2025-08-01",
+    "2025-08-28"
+  ],
+  "baseline_note": "Median is baseline-of-record (August counts right-skewed by routine-news outlier days); mean shown for transparency.",
+  "baseline_median_daily_volume_broad": 10.0,
+  "baseline_mean_daily_volume_broad": 15.18,
+  "A1_B1_peak": {
+    "date": "2025-09-02",
+    "value": 75.0,
+    "ratio_to_baseline": 7.5,
+    "ge_5x": true
+  },
+  "A2_overall_peak": {
+    "date": "2025-10-06",
+    "value": 161.0,
+    "after_B1": true
+  },
+  "A3_cyber_tone_mean": {
+    "value": -2.04,
+    "below_minus1": true
+  },
+  "A4_cyber_tone_argmin": {
+    "date": "2025-10-21",
+    "value": -7.97,
+    "band": "B4",
+    "in_B4": true
+  },
+  "A5_broad_tone_argmin": {
+    "date": "2025-09-03",
+    "value": -4.78,
+    "band": "B1",
+    "in_B1": true
+  },
+  "A6_return_to_2x_within_4wk": {
+    "threshold_2x_baseline": 20.0,
+    "all_post_spike_below_threshold": false
+  },
+  "articles": {
+    "broad": {
+      "fetched": 250,
+      "deduped": 250
+    },
+    "cyber": {
+      "fetched": 250,
+      "deduped": 250
+    }
+  }
+}

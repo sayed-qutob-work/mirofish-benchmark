@@ -1,0 +1,15 @@
+# Third-party MiroFish clone (pinned commit documented in CLAUDE.md, not vendored into this repo)
+vendor/
+
+# Local Claude Code settings (machine-specific)
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
