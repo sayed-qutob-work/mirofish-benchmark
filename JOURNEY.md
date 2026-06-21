@@ -41,6 +41,7 @@ leakage-safe" design)*.
 the questions is now **mostly cleared** — all the **no-cost** items are done. What remains needs the team
 and Dr. Oula (pin the AI model; settle the flagged choices), exactly as planned.
 
+
 ---
 
 ## Timeline (the story, session by session)

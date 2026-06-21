@@ -61,9 +61,9 @@ Read `CLAUDE.md` first for full context, then `PLAN.md` for the current task lis
 
 ## Team
 
-- **Sayed Qutob** — lead: framework, claim taxonomies, MiroFish setup/runs, scoring scripts.
-- **Gaith Salameh** — GDELT pipeline, Reddit download/parsing, ground-truth coding.
-- **Dr. Oula Mardawi** (supervisor) — methodology sign-off, adjudicates coder disagreements.
+- **Sayed Qutob** 
+- **Gaith Salameh**
+- **Dr. Oula Mardawi**
 
 An-Najah National University, Palestine.
 
