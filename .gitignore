@@ -4,6 +4,16 @@ vendor/
 # Local Claude Code settings (machine-specific)
 .claude/settings.local.json
 
+# Secrets / credentials — NEVER commit (LLM API key, Zep account, etc.)
+# Use a committed .env.example with placeholders to document required vars.
+.env
+.env.*
+!.env.example
+*.key
+secrets.json
+config.local.*
+**/credentials*.json
+
 # Python
 __pycache__/
 *.pyc
@@ -13,3 +23,15 @@ venv/
 # OS / editor cruft
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large raw data dumps (Reddit Academic Torrents, etc.) — handling TBD.
+# Decide when dumps arrive: gitignore raw + commit derived, share out-of-band, or Git LFS.
+# data/reddit/raw/
+# *.zst
+# *.bz2
