@@ -1,100 +1,142 @@
 # MiroFish Benchmark — Execution Plan
 
-> **The forward plan.** Read `CLAUDE.md` first for project context, then work against this
-> file. Tick boxes (`[x]`) as tasks complete; when a task is done, also add a one-line entry
-> to the **Status Log** in `CLAUDE.md`. Keep this file's task detail here, not in CLAUDE.md.
+> **The forward plan.** Read `CLAUDE.md` first for project context, then `HANDBOOK.md` if you need
+> the full explanation of *why* any of this exists, then work against this file. Tick boxes (`[x]`)
+> as tasks complete; when a task is done, also append to `STATUS_LOG.md` and refresh the "Current
+> status" block in `CLAUDE.md`.
 >
-> Legend: `[ ]` todo · `[~]` in progress · `[x]` done · 🔑 = needs Dr. Oula's API keys.
+> **Day-by-day schedule with hour estimates: `TIMELINE.md`.**
+>
+> Legend: `[ ]` todo · `[~]` in progress · `[x]` done · ✂️ = cut from scope (stated as a limitation).
 
 ---
 
-## NOW — no keys, no money (the critical path)
+## ⚠️ ROUTE CHANGE — 2026-08-10: no API keys, no MiroFish runs
 
-### Phase 1 — Analyze MiroFish (the system under test)
-*Goal: a documented anatomy of the pipeline + a cost model. Feeds paper Phase 1 and the efficiency dimension.*
-- [x] **Resolve the canonical repo.** → `666ghj/MiroFish`, pinned commit
-      `96096ea0ff42b1a30cbc41a1560b8c91090f9968` (2026-05-24), cloned to `vendor/mirofish/`.
-      Decisive discriminator = Zep Cloud (graph + memory). `amadad/mirofish` is a separate Python-only
-      reimplementation (local JSON graph, no Zep) — not the system the paper describes.
-- [x] Clone it → `vendor/mirofish/` (shallow, pinned).
-- [x] Trace the 5 stages — done in `docs/phase1_mirofish_analysis.md` §2. **Correction found:** extraction
-      is ontology-design (1 MiroFish LLM call) + **Zep-delegated** instance extraction — NOT the local
-      "two-pass LLM process" the paper attributes to [3] (`amadad`). ReACT ReportAgent ([4]) verified in code.
-- [x] **Build the cost model** → §3: `L_total ≈ 1 + (2+⌈N/15⌉) + N + P·R·a + (1+S·k)` ; dominant term is
-      `P·R·a` (active-agents-per-round × rounds × platforms, NOT N×R). Worked examples for N=30 (~555 calls)
-      and N=100 (~1725 calls), dual-platform, R=72.
-- [x] Note reproducibility risks → §4 (no random seed anywhere = biggest one; Zep proprietary dependency;
-      truncation; model pinning; OASIS herd bias; report≠raw-sim).
-- [x] Write it up → `docs/phase1_mirofish_analysis.md`. ✅
-      *Still open:* measure per-call token sizes by instrumenting one real OASIS run (needs keys).
+The API keys requested in mid-June never arrived. **Decision: proceed with no paid API access.**
+Rationale and full consequences: `HANDBOOK.md` Part 7.
 
-### JLR claim taxonomy (Scenario B) — Methodology Step 3
-*Goal: 20–40 pre-registered yes/no outcome claims, written BEFORE any simulation. The artifact everything is scored against.*
-- [x] Draft claims spanning all required categories → `taxonomies/jlr_claims.md` (**DRAFT v0.2, 38 claims**:
-      A media cascade · B opinion · C polarization · D cascade/panic/misinfo · E stakeholders (Unite/MPs/gov) ·
-      F magnitude · G timeline bands · **H emergent/dynamic** — the discriminating claims).
-- [x] Each claim has id · text · category · band · coding rule. Instrument kept **outcome-free**; provisional
-      labels split out to `taxonomies/jlr_ground_truth.md`. Added a binding silence→"No" scoring convention.
-- [~] **NOT yet frozen.** Freeze gate progress (`jlr_claims.md`): `gdeltdoc` re-pull ✔ · **Reddit codebook ✔**
-      (`taxonomies/reddit_codebook.md` v0.1) · **trigger corpus drafted+verified** (`taxonomies/jlr_trigger_corpus.md`
-      v0.1; awaits URL-pin/sign-off) · **extraction rule drafted** (`taxonomies/extraction_rule.md` v0.1; 3
-      team [DECISION]s: baseline strength · sampling/model · sim horizon) · **discrimination check ✔**
-      (`taxonomies/discrimination_check.md` v0.1 — headroom to separate exists but **contingent on [DECISION 3]
-      horizon**; strong discriminators = H1–H5 + G1 + D2/D6; C overclaimed; D5 out; E contingent on [3b]).
-      Still open: **pin model** · 3 codebook instrument-naming flags · team URL-pin/sign-off · settle [DECISION 1/2/3/3b].
-- [ ] (Later) repeat for the perturbed WannaCry scenario (Scenario A).
-
-### GDELT pipeline — upgrade the probe — Methodology Step 4a
-- [x] `pip install gdeltdoc`; re-pull JLR volume + tone (broad + cyber) with request spacing/backoff →
-      `scripts/gdelt_pipeline.py`. Cyber volume series now captured (no 429 loss). Data + stats +
-      `FINDINGS_gdeltdoc.md` saved under `data/gdelt/`.
-- [x] URLs deduped on the article samples. **A1–A6 resolved** (5 TRUE / 1 FALSE) →
-      `taxonomies/jlr_ground_truth.md`. Key fix: baseline = **median** (not mean) — August counts are
-      right-skewed; mean (15.2) pushed A1 to a false-negative, median (10) gives a clean 7.5× spike.
-- [ ] Still TODO: manually validate a **tone sample** before tone labels (A3–A5) are final-final.
-
-### Reddit ground truth — Methodology Step 4b
-- [ ] Pick relevant subreddits + months (Sept–Oct 2025: r/unitedkingdom, r/cars, r/cybersecurity, etc.).
-- [ ] Get the Academic Torrents dumps; parse with Watchful1/PushshiftDumps scripts.
-- [x] Written codebook → `taxonomies/reddit_codebook.md` (v0.1): multi-axis A0–A7, definitions + anchors +
-      non-examples + edge-case rules (sarcasm/quoting/mixed), full claim-token coverage, reliability protocol.
-- [ ] Hand-code a sample (stance / sentiment / opinion-shift) per the codebook;
-      Sayed + Gaith each code a shared reliability subset **independently** (don't discuss items first).
-      *Done when:* ~300–500 coded comments + an inter-coder reliability statistic (kappa/alpha).
-      *First:* run the codebook's ~30-comment **pilot** to revise to v0.2 before full coding.
+**What this changes:**
+- **MiroFish execution → ✂️ cut** (needs an LLM key *and* Zep Cloud; no offline substitute; and
+  ~555 calls/run on a 4GB-VRAM laptop is not viable in the remaining time). Reframed as
+  fully-specified, cost-modelled, demonstrated-ready future work.
+- **Single-model baseline → runs LOCALLY** on `qwen2.5:7b-instruct` via Ollama. Free, offline,
+  **and leakage-safe** (cutoff ~late 2023 « Aug 2025). Free frontier API tiers were rejected: their
+  cutoffs postdate Aug 2025, which would destroy the leakage-safe design.
+- **[DECISION 3] (sim horizon) and [DECISION 3b] (institutional agents)** are no longer live choices
+  — they become *specified-not-executed*, and the horizon finding becomes a **reported methodological
+  contribution** (see `discrimination_check.md` §6.2).
+- **Deadline: 2026-08-20.** Scenario A, the realism test, and the emergent-quality checklist are cut.
 
 ---
 
-## SOON — a few dollars of LLM budget
+## NOW — the 10-day critical path
 
-### Single-model baseline — Methodology Step 5
-- [ ] Give one directly-prompted LLM the JLR trigger document + the same claim taxonomy; score identically.
-      *This is the baseline MiroFish must beat to justify its cost. Either result is publishable.*
+### Stage 1 — Freeze the instrument *(no data needed)*
+- [ ] Reconcile the **3 codebook instrument-naming flags** into `jlr_claims.md`:
+      topic bucket `supply-chain-impact`(D1) vs `economic/jobs`(H1) · H4 sentiment referents (gov/JLR) ·
+      blame-name unification `blame-JLR-security`(B3) / `blame JLR management`(C4) / `blame-JLR`(H5).
+- [ ] **Pin the trigger corpus URLs** S1–S4 (`jlr_trigger_corpus.md` §2 [CONFIRM]) + archive on
+      web.archive.org; quote only ≤ 7 Sep passages (use the *as-published* text, not later updates).
+- [ ] Settle **[DECISION 1]** (baseline strength: (a) handed-the-questions as primary, recommended)
+      and **[DECISION 2]** (sampling: n=5, majority vote, ties → No).
+      Mark **[DECISION 3]/[3b]** as specified-not-executed.
+- [ ] **Pin the model** = local `qwen2.5:7b-instruct`; verify its cutoff on the official model card.
+- [ ] Flip `jlr_claims.md` header to **FROZEN v1.0**, dated. *Nothing changes after this timestamp.*
+
+### Stage 2 — Finish the ground truth
+- [x] **GDELT** (`gdeltdoc`) pulled and deduped; **A1–A6 resolved** (5 TRUE / 1 FALSE) →
+      `taxonomies/jlr_ground_truth.md`. Baseline = **median** (not mean) daily volume.
+- [ ] **GDELT tone spot-check** — manually validate a tone sample → finalises A3–A5.
+- [ ] **Statement archive** → resolve **E1–E7, F1–F4, G2, G3** (13 claims) from dated official
+      releases + ≥2 reputable sources each. *(Assign to Gaith — self-contained, web-only.)*
+- [ ] **Reddit dumps** — download (Arctic Shift download tool or Watchful1 Academic Torrents;
+      per-subreddit Sep–Nov 2025 files, not whole-site months). **Start this first — it is the
+      critical path.** Subreddits: r/unitedkingdom, r/cars, r/cybersecurity, r/JaguarLandRover,
+      r/UKJobs, r/CasualUK.
+- [ ] Parse + filter to a JLR-relevant coding pool; attach band (B1–B4) from `created_utc`.
+- [x] Written codebook → `taxonomies/reddit_codebook.md` (v0.1): multi-axis A0–A7, definitions +
+      anchors + non-examples + edge-case rules, full claim-token coverage, reliability protocol.
+- [ ] **30-comment pilot** (Sayed + Gaith independently, no discussion first) → revise to **v0.2**.
+- [ ] Code **~300 comments** (200 if behind); ~15–20% double-coded overlap.
+- [ ] Compute **κ / α** (target ≥ 0.67); Dr. Oula adjudicates disagreements.
+      *Solo fallback:* test–retest — recode a 50-comment subset ≥48 h later, report that instead,
+      and state it as a limitation.
+- [ ] Resolve the **22 Reddit-sourced claims** (B, C, D, G1, H) → `jlr_ground_truth.md`.
+
+### Stage 3 — Local single-model baseline + scoring *(Methodology Step 5 + 7)*
+- [ ] Install **Ollama**; pull `qwen2.5:7b-instruct` (fallback `qwen2.5:3b-instruct` if too slow on
+      the 16 GB / 4 GB-VRAM target machine). Verify offline operation.
+- [ ] Write `scripts/baseline_runner.py` — prompt = `jlr_trigger_corpus.md` §3 **verbatim** + the 38
+      claims; strict JSON `{claim_id: {label, evidence}}`; **n=5 samples, majority vote, ties → No**;
+      any missing id → **No**. Persist every raw output for the released artifact.
+- [ ] Write `scripts/score.py` — confusion matrix (TP/FP/FN/TN) → precision · recall · F1 · accuracy;
+      per-category breakdown; **and the key contrast: performance on the 8 strong discriminators
+      (H1–H5, G1, D2, D6) vs the guessable claims.**
+- [ ] Report the baseline's own **run-to-run variance across the 5 samples** — a partial demonstration
+      of the consistency dimension that needs no MiroFish run.
+
+### Stage 4 — Paper + release
+- [ ] Apply every edit in **`HANDBOOK.md` Part 8**. Must-fix: the [3] two-pass attribution bug; the
+      "23 action types" inflation; the abstract; Contribution 4; §Phase-4 prioritization; a
+      Limitations section.
+- [ ] Add the results section + promote **horizon–claim alignment** to a named contribution.
+- [ ] **VERIFICATION BACKLOG:** model cutoff dates against official model cards (Qwen2.5 first, since
+      it is now the pinned baseline model; plus Llama 4, DeepSeek-V3 as cited); verify all references,
+      especially **[16]** (CMC £1.9bn).
+- [ ] Clean the repo for public release (README, data dictionary, licence); optional Zenodo DOI.
+- [ ] Final read-through → submit by **2026-08-20**.
 
 ---
 
-## BLOCKED — 🔑 needs Dr. Oula's keys (expected ~2026-06-26)
+## ✂️ CUT FROM SCOPE — state as limitations, do not attempt
 
-### MiroFish runs — Methodology Step 6
-- [ ] 🔑 Set up Zep Cloud + LLM API key (pin the model; confirm its cutoff predates Aug 2025).
-- [ ] 🔑 Run JLR (and perturbed WannaCry) across multiple seeds; extract claims onto the taxonomy
-      per `taxonomies/extraction_rule.md`. **Budget-critical:** settle [DECISION 3] (sim horizon) first —
-      default 72-round ≈ 3-day run can't populate B2–B4; the ~1 round/day → R≈90 fix is **not** cost-neutral
-      (active agents `a→N` once the diurnal throttle lifts → cost unknown until an instrumented run) and is
-      also a validity trade (coarsening weakens the emergent H-signal). [DECISION 3b]: verify institutions
-      even post before trusting category E.
-- [ ] 🔑 Score all systems; repeated seeds also give the consistency measurement.
-      *Go/no-go decision on including MiroFish numbers: ~Week 5.*
+- ✂️ **MiroFish runs** (Methodology Step 6) — blocked on LLM key + Zep Cloud. Framework, cost model,
+      extraction rule, and horizon requirement are all fully specified → demonstrated-ready future work.
+- ✂️ **Scenario A** (counterfactually perturbed WannaCry) — specified, not executed.
+- ✂️ **Agent behaviour realism** (blinded judges) — needs simulated posts.
+- ✂️ **Emergent behaviour quality** checklist — needs simulated posts.
+- ✂️ **Consistency (MiroFish multi-seed)** — needs runs. Partially substituted by baseline sample variance.
+
+**Optional stretch — only if the paper is finished early:** Zep free tier + local Ollama endpoint,
+one minimal smoke run (small N, single platform, few rounds) purely to show the pipeline executes.
+**Label it a feasibility demonstration, never a benchmark result.**
 
 ---
 
-## VERIFICATION BACKLOG — before any submission
-- [ ] Verify model cutoff dates against official model cards (Llama 4, DeepSeek-V3, Qwen2.5).
-- [ ] Verify all references, especially the new ones Fable added (esp. [16], the CMC £1.9bn report).
+## Done (kept for context)
+
+### Phase 1 — Analyze MiroFish ✅
+- [x] Canonical repo resolved → `666ghj/MiroFish`, pinned commit `96096ea0ff42b1a30cbc41a1560b8c91090f9968`
+      (2026-05-24), cloned to `vendor/mirofish/`. Decisive discriminator = Zep Cloud.
+      `amadad/mirofish` is a separate Python-only reimplementation — not the system under test.
+- [x] 5 stages traced → `docs/phase1_mirofish_analysis.md` §2. **Correction found:** ingestion is
+      ontology-design (1 call) + **Zep-delegated** extraction, NOT a local "two-pass LLM process".
+      MiroFish uses 13 Reddit / 6 Twitter actions, not the headline 23. ReACT ReportAgent verified.
+- [x] Cost model → §3: `L_total ≈ 1 + (2+⌈N/15⌉) + N + P·R·a + (1+S·k)`; dominant term `P·R·a`
+      (active agents, NOT N×R). N=30 → ~555 calls; N=100 → ~1725.
+- [x] Reproducibility risks → §4. Biggest: **no random seed anywhere** + non-zero temperatures.
+
+### Instrument artifacts ✅
+- [x] `taxonomies/jlr_claims.md` — 38 claims, 8 categories, outcome-free, with coding rules.
+- [x] `taxonomies/jlr_trigger_corpus.md` — B1 leakage boundary + assembled briefing + verification
+      (9/9 stakeholder coverage; attacker identity confirmed public 3 Sep → safely in-trigger).
+- [x] `taxonomies/reddit_codebook.md` — multi-axis A0–A7 coding rulebook + reliability protocol.
+- [x] `taxonomies/extraction_rule.md` — binary label, symmetric silence→No, codebook reuse,
+      multi-seed majority; surfaced the **72-round ≈ 3-day horizon constraint**.
+- [x] `taxonomies/discrimination_check.md` — all 38 rated on guessability × addressability.
+      **8 strong + 6 moderate discriminators, contingent on the horizon.** C overclaimed; D5 out;
+      G1 promoted; H carries the discriminating load.
 
 ---
 
 ## Decisions & blockers log
-*Record choices and what's waiting on what, so a fresh session understands the state.*
-- 2026-06-19 — Confirmed Scenario B (JLR) feasible via GDELT probe. Proceeding with the two-scenario design.
-- 2026-06-19 — Waiting on Dr. Oula for API keys (emailed; reply ~Jun 26). Critical path deliberately avoids this dependency until Week 5.
+
+- **2026-08-10 — ROUTE CHANGE: no API keys.** Proceeding without paid API access. MiroFish execution
+  cut; single-model baseline moves to **local Ollama + Qwen2.5** (free, offline, leakage-safe).
+  Free frontier API tiers rejected — post-Aug-2025 cutoffs would invalidate the leakage design.
+  Deadline set to 2026-08-20. Full rationale: `HANDBOOK.md` Part 7.
+- 2026-06-21 — Discrimination check found the benchmark's separating power is contingent on the
+  simulation horizon; recorded as a methodological contribution rather than a blocked decision.
+- 2026-06-19 — Confirmed Scenario B (JLR) feasible via GDELT probe. Two-scenario design adopted.
+- 2026-06-19 — Emailed Dr. Oula for API keys (reply expected ~Jun 26). **Never arrived** → see 2026-08-10.

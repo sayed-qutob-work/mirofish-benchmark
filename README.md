@@ -8,9 +8,16 @@ panic, misinformation spread, and polarization — rather than attacker/defender
 earlier version was accepted at **PCSAI 2026**; this repository contains the work to strengthen it for a
 journal and further conferences.
 
-> **Status:** active research, private repo. Critical path is deliberately designed to run **without API
-> keys** (taxonomy + ground truth + single-model baseline first); full MiroFish runs are gated on a model
-> key + Zep Cloud account (go/no-go ~Week 5). Target completion ≈ mid-August 2026.
+> **Status (2026-08-10):** active research, private repo. Target completion **2026-08-20**.
+> The critical path was deliberately designed to run **without API keys**, and it is now running that
+> way: the taxonomy, ground truth, and single-model baseline complete with **no paid API access** —
+> the baseline runs locally on an open-weight model (Ollama + Qwen2.5), chosen partly because its
+> training cutoff provably predates the scenario. **Full MiroFish execution is out of scope** for this
+> version (it requires an LLM key *and* a Zep Cloud account) and is reported as fully-specified,
+> cost-modelled future work. See `HANDBOOK.md` Part 7.
+>
+> **New here? Read [`HANDBOOK.md`](HANDBOOK.md)** — a complete, from-scratch explanation of the project
+> that assumes no AI background.
 
 ---
 
@@ -26,7 +33,9 @@ journal and further conferences.
 - **Ground truth** = GDELT (media tone/volume) + Reddit (Academic Torrents dumps) + documented stakeholder
   statements. Twitter/X is excluded (no free tier) and stated as a limitation.
 - **Single-model baseline** — one directly-prompted LLM gets the same trigger document + same taxonomy,
-  scored identically. This is the baseline MiroFish must beat to justify its cost.
+  scored identically. This is the baseline MiroFish must beat to justify its cost. Executed **locally**
+  on an open-weight model (Ollama + `qwen2.5:7b-instruct`) so it is free, offline, exactly reproducible,
+  and provably uncontaminated by the scenario.
 - **Metrics honesty** — classification metrics for accuracy/realism/emergent-quality; cost–quality curves for
   scalability; agreement coefficients (kappa/alpha) for consistency.
 
@@ -34,8 +43,11 @@ journal and further conferences.
 
 | Path | What it is |
 |---|---|
-| `CLAUDE.md` | Living project tracker — stable *what / why / history* + dated Status Log. **Start here.** |
+| `HANDBOOK.md` | **Complete explainer — start here.** Assumes zero AI background: every concept, design decision, file, and finding, plus a glossary and a "new teammate, first hour" guide. |
+| `TIMELINE.md` | Remaining effort (~55 h), the day-by-day schedule to submission, the pre-agreed cut order, and a solo fallback plan. |
+| `CLAUDE.md` | Living project tracker — stable *what / why* + current-status block. |
 | `PLAN.md` | The forward execution plan (checkbox tasks). |
+| `STATUS_LOG.md` | Full dated technical history, newest first. |
 | `JOURNEY.md` | Plain-language story of the project for the team. |
 | `MiroFish_Benchmark_Paper_Revised.md` | Current paper draft. |
 | `Methodology_Step_by_Step.md` | Plain-language 8-step working plan. |
@@ -57,7 +69,8 @@ pip install gdeltdoc
 python scripts/gdelt_pipeline.py
 ```
 
-Read `CLAUDE.md` first for full context, then `PLAN.md` for the current task list.
+Read `HANDBOOK.md` first for full context, then `PLAN.md` for the current task list and
+`TIMELINE.md` for the schedule.
 
 ## Team
 
@@ -82,5 +95,11 @@ separately to avoid circularity.
   true-negative space). Provisional ground-truth labels are kept in a separate file from the instrument to
   protect pre-registration integrity.
 - Scenario B forecasting validity depends on the model's training cutoff predating Aug 2025 — verified per
-  model card and pinned to whichever model is used for the runs.
+  model card and pinned to whichever model is used for the runs. This is why free frontier API tiers were
+  **rejected**: their cutoffs postdate the scenario, which would invalidate the leakage-safe design.
 - Twitter/X data is unavailable and excluded; reported as a limitation.
+- **MiroFish is not executed in this version** (no LLM key / Zep Cloud account). Consequently the
+  *realism*, *emergent-quality*, and *multi-seed consistency* dimensions are specified but not executed;
+  *prediction accuracy* is executed on the single-model baseline, and *efficiency* is reported
+  analytically from the Phase-1 cost model. Stated explicitly rather than implied.
+- Scenario A (perturbed WannaCry) is specified but not executed in this version.

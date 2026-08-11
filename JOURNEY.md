@@ -28,23 +28,58 @@ leakage-safe" design)*.
 
 ## Where we are right now
 
+**Deadline: 20 August 2026.** No API keys ever arrived, so we are running the **no-keys plan** that was
+written into the project back in June as the safety net. It works.
+
 | Stage | Plain words | Status |
 |---|---|---|
 | Is this even possible? | Checked the JLR attack left real, measurable traces in the news | ✅ done |
 | Understand the tool | Read how MiroFish works and what it costs to run | ✅ done |
-| Write the predictions | Drafted 38 yes/no questions; finishing the "lock-in" checklist | 🟡 draft (4 of 6 checklist items done) |
-| Build the test materials | Reddit reading-rulebook ✅; starting briefing ✅; scoring rule still to write | 🟡 mostly done |
-| Collect what really happened | News-coverage answers done (6 questions); Reddit + official-statement answers still to do | 🟡 started |
-| Run MiroFish & grade it | Needs Dr. Oula's keys/budget | ⬜ waiting |
+| Write the predictions | 38 yes/no questions drafted; a few tidy-ups left before locking them | 🟡 nearly locked |
+| Build the test materials | Reading-rulebook ✅ · starting briefing ✅ · scoring rule ✅ · "can it tell good from cheap?" check ✅ | ✅ done |
+| Collect what really happened | News answers done (6) · Reddit answers (22) and official-statement answers (13) still to do | 🟡 the big remaining job |
+| Run the cheap AI yardstick & grade it | Now runs **free, on your own laptop** — no API, no bill | ⬜ next |
+| Run MiroFish & grade it | ✂️ **cut** — needs paid services we don't have. Written up as ready-to-run future work. | ✂️ cut, honestly |
 
-**You are roughly 3 of 5 steps in, and nothing is broken.** The "lock-in" checklist *(Freeze gate)* for
-the questions is now **mostly cleared** — all the **no-cost** items are done. What remains needs the team
-and Dr. Oula (pin the AI model; settle the flagged choices), exactly as planned.
+**You are about 3½ of 5 steps in, and nothing is broken.** The foundation is finished. What's left is
+mostly *reading and labelling real data*, then writing.
 
 
 ---
 
 ## Timeline (the story, session by session)
+
+### 10 Aug 2026 — Session 7: "No keys are coming. Here's how we finish anyway."
+- **In plain words:** Coming back to the project, the situation was unchanged: **the API keys
+  requested back in June never arrived.** So we stopped waiting and committed to the backup plan
+  that was written into this project from the start — **finish the whole paper without paying for
+  anything.**
+- **What that means, concretely:**
+  - **MiroFish itself cannot be run.** It needs two paid services (an AI subscription *and* a hosted
+    memory service called Zep), and one run makes roughly 555 AI requests. There's no free version and
+    no time. So we **cut it**, and write it up honestly as *"fully designed, costed, and ready to run —
+    we just couldn't afford to."* That's a legitimate thing to say in a paper. Pretending otherwise
+    isn't.
+  - **The cheap-AI yardstick now runs on your own laptop, for free.** We install a small open AI
+    model (Qwen2.5) that runs offline. No key, no bill, no internet needed.
+- **The clever part — the free option that looked obvious was actually a trap.** There *are* free AI
+  services online (Google, Groq and others give you a free allowance). But every one of those runs a
+  **new** model — and new models have already read the news about the JLR attack. Our whole paper rests
+  on the AI *not* knowing how the story ended. Using a free modern model would have quietly destroyed
+  the most novel part of our method. The small offline model is **older** (it stopped learning in late
+  2023), which is exactly what we need. **The "worse" model is the scientifically correct one.**
+- **Two new files for you (and anyone who joins):**
+  - **`HANDBOOK.md`** — the complete explainer, written for someone who knows *nothing* about AI.
+    What a language model actually is, what an "agent" is, how the scoring maths works (with real
+    numbers worked through), every design decision and why it exists, every file in the project, every
+    finding so far, a glossary, and a "your first hour" guide for a new teammate.
+  - **`TIMELINE.md`** — how long the rest takes, in plain words: **about 55 hours of work, 10 days**,
+    a day-by-day schedule, and — importantly — a **pre-agreed list of what to cut, in order**, if you
+    fall behind. Deciding that now stops panic decisions on day 8.
+- **The one urgent thing:** the Reddit data download is the bottleneck. Everything else can wait a day;
+  that can't. **Start it first.**
+- **Status:** replanned, documented, and back on track. The paper is still a strong contribution —
+  three of its four main contributions never needed MiroFish to run at all.
 
 ### 21 Jun 2026 — Session 6: "Check the test can actually tell good from cheap"
 - **In plain words:** Before we lock the questions, I had to confirm the test isn't pointless. The worry:
@@ -208,25 +243,32 @@ and Dr. Oula (pin the AI model; settle the flagged choices), exactly as planned.
 | **no random seed** | why the same run gives slightly different results each time |
 | **mean vs median** | mean = average (skewed by odd big days); median = the typical middle day |
 | **baseline** | what a "normal, quiet day" of news looks like, to measure the spike against |
+| **Ollama** | free software that runs an AI model on your own laptop — no key, no bill, no internet |
+| **training cutoff** | the date an AI stopped learning. Ours must be *before* Aug 2025, or it already knows the ending |
+| **specified but not executed** | "we designed it fully and showed exactly how to run it — we just couldn't afford to run it." An honest, normal thing to write in a paper |
 
 ---
 
 ## What's next (the short version)
 
-The news data ✅, the Reddit rulebook ✅, the starting briefing ✅, the scoring rule ✅, and the
-"can-it-be-guessed?" check ✅ are now all done. **The no-cost foundation is complete.** What's left to
-**lock the questions** now needs the team or Dr. Oula:
+The foundation is **complete**: news data ✅, Reddit rulebook ✅, starting briefing ✅, scoring rule ✅,
+"can-it-be-guessed?" check ✅. Nothing left on the foundation needs money or permission.
 
-1. **Pin the AI model** — confirm the model Dr. Oula provides "didn't read the ending" (its knowledge
-   cutoff is before Aug 2025). *(Waiting on her keys.)*
-2. **A few small team sign-offs** baked into the files above: pin the exact news-article links for the
-   briefing, and settle the flagged choices in the scoring rule — the biggest being the **"each round =
-   a day"** setting, which we now know is **make-or-break** for whether the test works (session 6), not
-   just a budget tweak.
-3. **Reconcile 3 wording flags** in the question sheet (the same idea named slightly differently in a
-   few places) — a tidy-up, no keys needed.
+**The remaining work, in order:**
 
-Then later (small budget): run the **simple-AI yardstick**; and (waiting on Dr. Oula): run **MiroFish**.
+1. **Start the Reddit download — today.** It's the bottleneck; everything downstream waits on it.
+2. **Lock the questions** (about half a day): tidy 3 wording flags, pin the exact news-article links
+   for the briefing, choose the AI model (decided: the small offline Qwen2.5), then stamp the file
+   **FROZEN** with the date. That timestamp is what proves we wrote the questions before seeing any
+   results.
+3. **Find the answers.** Two jobs running side by side:
+   - **Gaith:** the official-statements answers — 13 questions, resolved from dated press releases,
+     union statements and parliament records. Self-contained, web only.
+   - **Both of you:** read and label ~300 real Reddit comments, with about 60 labelled by *both* of
+     you separately so we can report how much you agree. This answers 22 of the 38 questions and is
+     the single biggest job left.
+4. **Run the free laptop AI** on the same briefing and the same 38 questions, five times, and score it.
+5. **Rewrite the paper** — fix the two errors we found in our own draft, add the results, and write an
+   honest limitations section saying exactly what we did and didn't run.
 
-**Suggested immediate step (no keys):** reconcile the 3 wording flags, or eyeball a sample of news
-articles to finalise the "tone" readings — both small, both need nothing from you.
+**Full schedule with hours: `TIMELINE.md`. Full explanation of anything above: `HANDBOOK.md`.**

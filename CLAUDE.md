@@ -53,15 +53,28 @@ Accepted at **PCSAI 2026**; now being strengthened for a journal + more conferen
 
 ## Key constraints
 
-- **No API keys yet.** Dr. Oula was emailed ~2026-06-19; reply expected ~2026-06-26.
-  Keys needed: an **LLM API key** (~$50–300 budget) and a **Zep Cloud account**. MiroFish
-  code itself is open-source/free; the cost is the LLM calls + memory ops it makes at runtime.
-- **Deadline:** ~8 weeks from June 2026 (≈ **mid-August 2026**).
-- **The critical path is designed to NOT need keys:** taxonomy + ground truth + single-model
-  baseline can all be built first. The go/no-go on full MiroFish runs is ~Week 5.
+- **NO API KEYS — final. (Decided 2026-08-10.)** The keys requested in mid-June never arrived.
+  The project now runs **entirely without paid API access**:
+  - **MiroFish execution is CUT** — it needs an LLM key *and* Zep Cloud (proprietary hosted, no
+    offline substitute), and ~555 LLM calls/run is not viable locally in the time left.
+    Reframed as fully-specified, cost-modelled, demonstrated-ready future work.
+  - **The single-model baseline runs LOCALLY** — Ollama + `qwen2.5:7b-instruct`. Free, offline,
+    and **leakage-safe** (cutoff ~late 2023 « Aug 2025).
+  - **Free frontier API tiers were rejected**: their cutoffs postdate Aug 2025, so they have read
+    about the JLR attack — using one would destroy the leakage-safe design (contribution #2).
+  - Full rationale + consequences per evaluation dimension: **`HANDBOOK.md` Part 7**.
+- **Deadline: 2026-08-20**, with part-time availability. Day-by-day plan with hour estimates:
+  **`TIMELINE.md`**.
+- **Also cut:** Scenario A (perturbed WannaCry), the realism test, the emergent-quality checklist —
+  all stated as limitations, not hidden.
 
 ## Files in this project
 
+- `HANDBOOK.md` — **the complete explainer.** Assumes zero AI background: every concept, every design
+  decision, every file, every finding, plus a glossary and a "new teammate, first hour" guide.
+  Point anyone joining the project here first.
+- `TIMELINE.md` — how much time the work needs, day-by-day to the 20 Aug deadline, plus the
+  cut-in-this-order list and a solo fallback plan.
 - `JOURNEY.md` — **plain-language story of the project** (what we did, in simple words, with the
   technical term next to each). Start here if the technical files feel heavy. Update it each session.
 - `MiroFish_Benchmark_Paper_Revised.md` — the current paper draft.
@@ -88,16 +101,18 @@ Accepted at **PCSAI 2026**; now being strengthened for a journal + more conferen
    ingestion is ontology-design + Zep-delegated extraction, NOT the local "two-pass LLM process" the draft
    attributes to [3] (`amadad`) — needs an edit. See `docs/phase1_mirofish_analysis.md` §1.
 2. **Model cutoff dates** (Llama 4 Aug 2024, DeepSeek-V3 Jul 2024, Qwen2.5 late 2023) are
-   load-bearing for the leakage claim and unverified — confirm against official model cards,
-   and pin to the model Dr. Oula actually provides.
+   load-bearing for the leakage claim and still unverified — confirm against **official model
+   cards**. Now higher priority: **`qwen2.5:7b-instruct` is the pinned baseline model**, so its
+   cutoff is the one the leakage claim actually rests on.
 3. **References to verify** before submission, especially new ones ([16] CMC report) Fable added.
 
 ## Next steps
 
-The detailed, checkbox execution plan lives in **`PLAN.md`** — read and work against it.
-In brief: the critical path is **Phase 1 (analyze MiroFish)** and the **JLR claim taxonomy**,
-both of which need no keys or money; the full GDELT + Reddit ground truth and the single-model
-baseline follow; MiroFish runs are last and gated on Dr. Oula's keys (go/no-go ~Week 5).
+The detailed, checkbox execution plan lives in **`PLAN.md`**; the schedule lives in **`TIMELINE.md`**;
+the *why* behind everything lives in **`HANDBOOK.md`**. In brief, the remaining critical path is:
+**(1)** freeze the instrument → **(2)** finish the ground truth (Reddit dumps + coding is the long
+pole; statement archive in parallel) → **(3)** run + score the **local** single-model baseline →
+**(4)** rewrite the paper honestly for what was and wasn't executed. MiroFish runs are cut.
 
 
 ---
@@ -107,20 +122,22 @@ baseline follow; MiroFish runs are last and gated on Dr. Oula's keys (go/no-go ~
 > One short summary of where we are, **overwritten each session** (do not append here —
 > the full dated history lives in **`STATUS_LOG.md`**).
 
-**As of 2026-06-21 (session 6):** Last analytic Freeze-gate item cleared — wrote
-`taxonomies/discrimination_check.md` (v0.1). Key finding: the benchmark's power to *separate*
-MiroFish from the single-model baseline is **contingent on [DECISION 3] (sim horizon)** — under a
-default 3-day run the discriminating claim set collapses to ~0; a coarse band-covering run yields
-~8 strong + ~6 moderate discriminators. Strongest reason yet to fund the coarse run (record against
-the Week-5 go/no-go). Strong discriminators: H1–H5 + G1 + D2/D6; C is overclaimed; D5 is out.
+**As of 2026-08-10 (session 7) — ROUTE CHANGE + full onboarding documentation.**
+Keys never arrived → **committed to the no-API route** (see Key constraints above and `HANDBOOK.md`
+Part 7). Wrote two new onboarding documents: **`HANDBOOK.md`** (complete from-scratch explainer for
+the team and any new collaborator — AI basics through to every design decision and finding) and
+**`TIMELINE.md`** (≈55 h of work remaining, 10 days, day-by-day schedule + cut order + solo
+fallback). `PLAN.md` rewritten around the no-API route with MiroFish/Scenario A/realism/emergent
+explicitly cut.
 
 **Freeze gate:** ✔ gdeltdoc · ✔ Reddit codebook · ✔ discrimination check ·
-~ trigger corpus (awaits URL-pin/sign-off) · ~ extraction rule (3 [DECISION]s open).
-**Still open:** pin model · settle [DECISION 1/2/3/3b] · reconcile 3 codebook instrument-naming
-flags into `jlr_claims.md` · team URL-pin + sign-off.
+~ trigger corpus (awaits URL-pin) · ~ extraction rule ([DECISION 1/2] to settle;
+[3]/[3b] now specified-not-executed).
+**Still open:** pin model (→ `qwen2.5:7b-instruct`, verify cutoff) · reconcile 3 codebook
+instrument-naming flags into `jlr_claims.md` · URL-pin the trigger corpus · then flip to FROZEN v1.0.
 
-**Next (no keys):** reconcile the 3 codebook instrument-naming flags into `jlr_claims.md`, and/or
-do the manual GDELT tone-sample spot-check (finalises A3–A5). Model-pinning + the [DECISION]s wait
-on Dr. Oula's keys.
+**Critical path (start today):** download the Reddit dumps — nothing else on the chain can start
+without them. In parallel: freeze the instrument, hand the statement archive (E/F/G2/G3) to Gaith,
+and install Ollama for the local baseline.
 
 **Full session-by-session history:** see **`STATUS_LOG.md`**.

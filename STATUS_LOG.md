@@ -10,6 +10,54 @@
 
 ---
 
+### 2026-08-10 (session 7) — ROUTE CHANGE: no API keys · onboarding docs · replanned to a 20 Aug deadline
+
+- **Context.** The API keys requested in mid-June never arrived. New hard deadline: **2026-08-20**
+  (10 days, part-time availability).
+- **DECISION — proceed with no paid API access.** Recorded in `PLAN.md` §Decisions and `CLAUDE.md`
+  §Key constraints; full rationale in `HANDBOOK.md` Part 7.
+  - **MiroFish execution CUT.** It requires an LLM key **and** Zep Cloud (proprietary hosted graph +
+    memory; no offline substitute in this codebase). Even pointing its LLM calls at local Ollama,
+    ~555 calls/run at N=30 with ~2–3k-token prompts on a 16 GB / 4 GB-VRAM machine is many hours per
+    run × seeds × 2 platforms — not viable alongside writing a paper in 10 days. Reframed as
+    fully-specified, cost-modelled, demonstrated-ready future work.
+  - **Single-model baseline moves LOCAL** — Ollama + **`qwen2.5:7b-instruct`** (fallback `:3b`).
+    Chosen because it is (a) free/offline, (b) **leakage-safe** — cutoff ~late 2023 « Aug 2025,
+    (c) already named in the paper as an open-weight model of this class, (d) exactly reproducible
+    by other groups (downloaded weights can't silently drift the way a hosted API can).
+    Workload is small: 38 claims × n=5 ≈ 190 short generations ≈ 1.5–2 h unattended.
+  - **Free frontier API tiers explicitly REJECTED.** Every current free-tier frontier model has a
+    training cutoff *after* Aug 2025 → it has read about the JLR attack → using one would destroy the
+    leakage-safe design, which is the paper's contribution #2. Free is not free if it invalidates
+    the method.
+  - **[DECISION 3] (sim horizon) / [3b] (institutional agents)** are no longer live forks — they
+    become *specified-not-executed*, and the horizon finding is promoted to a **reported
+    methodological contribution** ("horizon–claim alignment") rather than a blocked budget decision.
+- **Wrote `HANDBOOK.md`** — the complete from-scratch explainer, assuming **zero** AI background, for
+  the team and any new collaborator. 11 parts: the 60-second version · AI
+  fundamentals (LLMs, training cutoffs, agents, multi-agent simulation, MiroFish's 5 stages,
+  benchmarks, ground truth, **confusion matrix / precision / recall / F1 worked numerically**, why
+  the claim space must be closed, pre-registration, κ/α, leakage, baselines, discrimination) · what
+  the paper claims · the design piece-by-piece · **the 7 findings we already have** · a map of every
+  file · the no-API decision · **a concrete paper edit list (12 items)** · what's left · a 40-term
+  glossary · a "new teammate, first hour" onboarding path with three house rules.
+- **Wrote `TIMELINE.md`** — plain-words schedule: **≈55 h of work remaining vs ≈50 h available**;
+  13 jobs with hour estimates and owners; the critical path identified (**Reddit dumps → pool →
+  pilot → coding → κ → scoring → paper**); a day-by-day 10-day plan; a **pre-decided cut order**
+  (5 levels) so scope-cutting isn't improvised on day 8; three things that may never be cut
+  (pre-registration timestamp, double-coding + reliability, the limitations section); and a **Plan B
+  — solo** using **test–retest (intra-coder) reliability** if Gaith is unavailable.
+- **Rewrote `PLAN.md`** around the no-API route: 4 stages (freeze → ground truth → local baseline +
+  scoring → paper/release), an explicit ✂️ CUT section (MiroFish runs, Scenario A, realism test,
+  emergent-quality checklist), and completed work moved to a "Done" section.
+- **Dimension status under the new route** (must be stated plainly in the paper): prediction accuracy
+  ✅ executed (baseline) · efficiency ✅ reported analytically (Phase-1 cost model) · consistency 🟡
+  partial (baseline sample-to-sample variance) · realism ⬜ and emergent-quality ⬜ specified-not-executed.
+  Three of the paper's four contributions never needed a MiroFish run; the fourth is rewritten.
+- **Next:** start the Reddit dump download **today** (nothing else on the critical path can begin
+  without it); in parallel freeze the instrument (3 naming flags · URL-pin · pin model · flip to
+  FROZEN v1.0), hand the statement archive (E/F/G2/G3) to Gaith, and install Ollama.
+
 ### 2026-06-21 (session 6) — Discrimination check done (Freeze-gate item cleared)
 - **Wrote `taxonomies/discrimination_check.md` (v0.1)** — the last open analytic Freeze-gate item. Rated all
   **38 claims on two axes**: **G** = guessability from the §3 trigger *alone* (with a strict hindsight-bias
