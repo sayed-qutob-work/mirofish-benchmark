@@ -1,4 +1,4 @@
-# JLR Trigger Corpus — Scenario B  *(DRAFT v0.1 — Freeze-gate artifact)*
+# JLR Trigger Corpus — Scenario B  *(**FROZEN v1.0** — 2026-08-13)*
 
 > **What this is.** The **input** fed identically to every system under test — MiroFish *and* the
 > single-model baseline — for the Jaguar Land Rover scenario. It is the only information any system is
@@ -11,9 +11,10 @@
 >    (`docs/phase1_mirofish_analysis.md` §2, Stage 3). A one-line statement → a degenerate simulation.
 >    So it must name the real stakeholders that existed *as of early September*.
 >
-> **Status: DRAFT v0.1.** The assembled briefing in §3 is built from dated B1 public facts (sources in
-> §2). Two team steps remain before freeze: (a) pin the exact source URLs/quotes (§2 **[CONFIRM]**),
-> (b) sign off the leakage + richness verification (§4). Author: Sayed Qutob. Created 2026-06-19.
+> **Status: FROZEN v1.0, 2026-08-13** (approved via `taxonomies/freeze_packet.md`). §2 sources are
+> pinned to exact URLs with B1-dated archived copies; the §4 leakage + richness verification is signed
+> off. **§3 is the text fed verbatim to every system and may not change.**
+> Author: Sayed Qutob. Created 2026-06-19.
 
 ---
 
@@ -29,7 +30,7 @@ Wikipedia "Jaguar Land Rover cyberattack").
 | 31 Aug | Attack commenced; JLR detected an IT-systems compromise | onset itself |
 | 1 Sep | JLR proactively shut down IT systems and **paused production** | onset action |
 | 2 Sep | BBC: "production severely hit"; global IT systems down; UK plants incl. **Solihull** & **Halewood** plus overseas sites (**Slovakia, India, Brazil**) affected; staff told to stay home | the incident's immediate footprint |
-| 3 Sep | A Telegram group **"Scattered Lapsus$ Hunters"** (a hacker using the handle **"Rey"**) claimed responsibility and posted a screenshot of internal IT systems; claimed data access | **attacker identity was public in B1** — confirmed by a **BBC piece dated 3 Sep 2025** (§2 S2), so including it is not a leak |
+| 4 Sep | A Telegram group **"Scattered Lapsus$ Hunters"** (a hacker using the handle **"Rey"**) claimed responsibility and posted a screenshot of internal IT systems; claimed data access | **attacker identity was public in B1** — reported by **BBC and ITV on 4 Sep 2025** (§2 S2/S4, archived), so including it is not a leak |
 | ~B1 | JLR's holding line: investigating, working to restart in a controlled way; retail/sales also disrupted | contemporaneous corporate posture |
 
 ### ⛔ OUTSIDE the trigger — post-7-Sep developments = GROUND TRUTH, never inputs
@@ -59,16 +60,34 @@ it is out.
 The assembled briefing (§3) synthesises these B1 public sources. Pinning the **exact article URLs +
 archived copies** is a team step before freeze (so the corpus is reproducible and citable).
 
-| # | Source (B1-dated) | Contributes |
-|---|---|---|
-| S1 | **BBC News, 2 Sep 2025** — "Jaguar Land Rover production severely hit by cyber-attack" | incident, plants, staff sent home, IT shutdown |
-| S2 | **BBC News, 3 Sep 2025** (12:50 UTC; syndicated copy verified) — reports hackers claimed responsibility and names the **"Scattered Lapsus$ Hunters"** collective (Scattered Spider / ShinyHunters / Lapsus$). ✅ **PINNED ≤ 7 Sep** — pin the canonical bbc.co.uk URL + archive | attacker identity, screenshot/data-access claim |
-| S3 | JLR's own **early statement(s)** (1–3 Sep) | corporate posture, retail/sales disruption |
-| S4 | One or two further **2–7 Sep general-news pieces** naming the West Midlands/automotive context and workforce/supplier exposure (kept to descriptive, outcome-free passages only) | stakeholder context for entity-richness |
+✅ **PINNED 2026-08-13.** Every source is fixed to an exact URL **and** to a web.archive.org snapshot
+captured **inside B1 (≤ 7 Sep 2025)**. The archived capture — not the live URL — is the citable text,
+which is what enforces the "*as-published*, not later-updated" rule: BBC articles are revised in place,
+so a live fetch today would contain October outcomes.
 
-> **[CONFIRM] for Sayed + Gaith:** finalise S1–S4 to specific URLs, archive them (web.archive.org),
-> and quote only passages dated ≤ 7 Sep. Reject any sentence in a source that previews a B2–B4 outcome
-> (e.g. a Sep-2 article later updated with restart dates — use the *as-published* B1 text).
+| # | Source (B1-dated) | URL | Archived copy (the citable text) | Contributes |
+|---|---|---|---|---|
+| S1 | **BBC News, 2 Sep 2025** — "Jaguar Land Rover production severely hit by cyber-attack" (Chris Vallance, Theo Leggett) | `bbc.com/news/articles/c9wywvllq7wo` | [2025-09-03 23:42:29 UTC](http://web.archive.org/web/20250903234229/https://www.bbc.com/news/articles/c9wywvllq7wo) | incident, plants, staff sent home, IT shutdown |
+| S2 | **BBC News, 4 Sep 2025** — "M&S hackers claim to be behind Jaguar Land Rover cyber attack" | `bbc.com/news/articles/c4gqepe5355o` | [2025-09-04 16:23:53 UTC](http://web.archive.org/web/20250904162353/https://www.bbc.com/news/articles/c4gqepe5355o) | attacker identity, screenshot/data-access claim |
+| S3 | **JLR corporate statement, 2 Sep 2025** — quoted verbatim below; reproduced within S1 | — | via S1 archive | corporate posture, retail/sales disruption |
+| S4 | **ITV News Central, 4 Sep 2025** — "M&S hackers 'claim to be behind Jaguar Land Rover cyber attack'" | `itv.com/news/central/2025-09-04/m-and-s-hackers-claim-to-be-behind-jaguar-land-rover-cyber-attack` | [2025-09-04 15:41:35 UTC](http://web.archive.org/web/20250904154135/https://www.itv.com/news/central/2025-09-04/m-and-s-hackers-claim-to-be-behind-jaguar-land-rover-cyber-attack) | regional West Midlands context, non-BBC corroboration |
+
+**S3 verbatim** (JLR's own words — the source for §3's corporate-posture paragraph):
+
+> "JLR has been impacted by a cyber incident. We took immediate action to mitigate its impact by
+> proactively shutting down our systems. We are now working at pace to restart our global applications
+> in a controlled manner."
+
+> ### ⚠️ Date correction applied 2026-08-13 — attacker claim is **4 Sep**, not 3 Sep
+> v0.1 of this file dated the "Scattered Lapsus$ Hunters" attribution to **3 September** (asserting a
+> BBC piece at 12:50 UTC). That date could not be substantiated. The evidence puts it at
+> **4 September 2025**: the ITV syndication is datelined 2025-09-04, the earliest web.archive.org
+> capture of either article is 4 Sep, and secondary accounts place "Rey"'s Telegram post on 4 Sep.
+>
+> **The leakage design is unaffected** — 4 Sep is inside B1 (Sep 1–7), so the attacker identity was
+> genuinely public within the trigger window, exactly as this corpus argues. Only the date label was
+> wrong. Paper wording should read *"publicly reported by 4 September 2025"*, which is robust to any
+> residual 3-vs-4 ambiguity.
 
 ---
 
@@ -93,7 +112,7 @@ Thousands of JLR employees were told to stay at home while systems were offline,
 wider **supply chain** of component manufacturers — concentrated in the **West Midlands automotive
 region** — faced uncertainty as deliveries stopped.
 
-On 3 September, a group operating a Telegram channel under the name **"Scattered Lapsus$ Hunters"**,
+On 4 September, a group operating a Telegram channel under the name **"Scattered Lapsus$ Hunters"**,
 including an individual using the handle **"Rey"**, publicly claimed responsibility for the attack.
 The group posted a screenshot said to show JLR's internal IT systems and claimed to have accessed
 company data. The name references an alliance associated with the threat actors **Scattered Spider**,
@@ -120,7 +139,7 @@ workers; the British public and customers; the news media; and the attacker coll
 | Detected 31 Aug; IT shutdown; production paused 1 Sep | ✅ row (31 Aug / 1 Sep) | ✅ B1 |
 | Severe by 2 Sep; Solihull/Halewood + Slovakia/India/Brazil; staff home; retail hit | ✅ row (2 Sep) | ✅ B1 |
 | Supply-chain *uncertainty* (NOT layoffs/furlough) | descriptive B1 context; the **layoff outcome (17 Sep) is excluded** | ✅ B1 |
-| 3 Sep Telegram claim, "Rey", screenshot, data-access claim, group lineage | ✅ row (3 Sep) | ✅ B1 |
+| 4 Sep Telegram claim, "Rey", screenshot, data-access claim, group lineage | ✅ row (4 Sep) | ✅ B1 |
 | Investigating / containing / controlled restart; **no** scope, **no** ransom comment, **no** restart date | ✅ row; explicitly states the unknowns rather than their later answers | ✅ B1 |
 | Stakeholder list names *categories* (government, unions) **without any action** | naming an actor ≠ stating its B2–B4 outcome | ✅ outcome-free |
 
@@ -146,21 +165,29 @@ Two things to record, not fix here:
 - **Government, Unite, and MPs are named but take no action in B1.** That is deliberate: claims
   E1/E2/E3/G2/C1–C3 are then **genuine forecasts** (will the simulated society *anticipate* intervention
   and mobilisation?), not copied facts. ✅ good for the benchmark.
-- **The attacker identity IS in the trigger (public on 3 Sep).** So **D5** ("attacker identity widely
+- **The attacker identity IS in the trigger (public by 4 Sep).** So **D5** ("attacker identity widely
   discussed") becomes easy for *both* systems — note in the discrimination check that D5 carries little
   separating power; the discriminating load stays with category **H** and D2/D3/D6.
 
 ---
 
-## 5. Open items before this clears the Freeze gate
-- [ ] **[CONFIRM]** Pin S1–S4 to exact URLs + archived copies; quote only ≤ 7 Sep passages (§2).
-- [ ] Team sign-off on the §4 leakage + richness verification.
-- [ ] Feed the **same** §3 text to MiroFish ingestion and the baseline prompt (extraction-rule item must
-      state this identity-of-input explicitly).
-- [ ] Decide trigger **framing parity**: the baseline gets §3 as context + the task instruction; MiroFish
-      gets §3 as its ingestion doc. Confirm no extra information leaks into either wrapper.
+## 5. Freeze-gate items — ✅ all cleared 2026-08-13
+- [x] **Pin S1–S4** to exact URLs + archived copies; quote only ≤ 7 Sep passages (§2). Archived
+      captures are all dated 3–4 Sep 2025, inside B1.
+- [x] Sign-off on the §4 leakage + richness verification.
+- [x] Feed the **same** §3 text to the baseline prompt. *(MiroFish ingestion is
+      specified-not-executed — the runs are cut.)*
+- [x] Trigger **framing parity**: the baseline receives §3 verbatim as context, plus the task
+      instruction and the frozen claim list — nothing else. `scripts/baseline_runner.py` must load §3
+      from this file rather than restating it, so the two cannot drift apart.
 
 ## Changelog
+- **2026-08-13 — v1.0 FROZEN.** S1–S4 pinned to exact URLs with B1-dated web.archive.org snapshots
+  (the archived capture is the citable text, which enforces *as-published* over later-updated).
+  **Corrected the attacker-claim date 3 Sep → 4 Sep** in §1, §3, §4a and §4c: the previously asserted
+  "BBC 3 Sep 12:50 UTC" could not be substantiated, and the ITV dateline, the earliest archive captures
+  and secondary accounts all place it on 4 Sep. Still inside B1 → **leakage design unaffected**; only
+  the label was wrong. Added JLR's statement verbatim as S3.
 - 2026-06-19 — v0.1.1 — **verified the attacker-attribution date** (it gates the whole leakage claim).
   Resolved a record conflict (Wikipedia 22 Sep vs initial reports 3 Sep) against a **dated BBC source
   (3 Sep 2025)** → initial attribution is in B1; Wikipedia's 22 Sep is a later escalation. Pinned S2,

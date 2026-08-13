@@ -153,14 +153,20 @@ Run `m` seeds (the consistency-dimension design).
 
 ---
 
-## 6. Freeze checklist for THIS rule
-- [ ] Settle **[DECISION 1]** (baseline strength: a primary / b robustness).
-- [ ] Settle **[DECISION 2]** (sampling: `n` and vote rule) and pin the model.
-- [ ] Settle **[DECISION 3]** (simulation horizon): weigh **cost (a→N, unknown until measured)** *and*
-      **validity (coarsening removes the diurnal rhythm that drives the H-claims)** vs default 3-day +
-      B1-only. Tied to the budget and the Week-5 go/no-go.
-- [ ] **[DECISION 3b]** Verify institutions instantiate as **posting agents** before trusting category E;
-      if not, mark E out-of-scope for MiroFish. Then (only if yes) write the entity→agent lookup. Needs a run.
+## 6. Freeze checklist for THIS rule — ✅ settled 2026-08-13 (`taxonomies/freeze_packet.md`)
+- [x] **[DECISION 1] → variant (a)**, the strong baseline: the model is handed the frozen claim list
+      and answers each id directly. Variant (b) (free-generation + codebook extraction) is **cut** —
+      it was cut #1 on the `TIMELINE.md` cut-list, and with MiroFish not executed there is nothing to
+      be symmetric with. Recorded as specified-not-executed.
+- [x] **[DECISION 2] → n=5 samples, majority vote per claim, ties → No.** Ties→No matches the binding
+      silence→No convention. The disagreement rate across the 5 samples **is** the reported consistency
+      measurement (the dimension otherwise lost with the MiroFish runs).
+      **Model pinned:** `qwen2.5:7b-instruct`, local via Ollama, temperature per sampling above.
+- [x] **[DECISION 3]** (simulation horizon) → **specified-not-executed.** Requires a MiroFish run.
+      The finding itself — that the default 3-day horizon cannot populate B2–B4, so band/persistence
+      claims collapse — is promoted to a **reported methodological contribution**, not a blocked choice.
+- [x] **[DECISION 3b]** (do institutions instantiate as posting agents?) → **specified-not-executed.**
+      Requires an instrumented run. Category E's MiroFish scope stays conditional and is stated as such.
 - [ ] Decide scope for weak-analog claims (A media, F2/G3 operational): score-with-analog vs
       mark-out-of-scope-for-MiroFish (and say so in the paper).
 - [ ] Confirm the extractor uses `reddit_codebook.md` and reports cross-extractor agreement on a shared

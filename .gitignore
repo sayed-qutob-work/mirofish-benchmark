@@ -13,6 +13,7 @@ vendor/
 secrets.json
 config.local.*
 **/credentials*.json
+Claude-Rigorous_review_of_MiroFish_multi-agent_research_proposal.md
 
 # Python
 __pycache__/
@@ -30,8 +31,16 @@ Thumbs.db
 # Jupyter
 .ipynb_checkpoints/
 
-# Large raw data dumps (Reddit Academic Torrents, etc.) — handling TBD.
-# Decide when dumps arrive: gitignore raw + commit derived, share out-of-band, or Git LFS.
-# data/reddit/raw/
-# *.zst
-# *.bz2
+# Raw Reddit records — RESOLVED 2026-08-13 (dumps pulled by scripts/reddit_download.py).
+# Ignore the raw third-party bodies/author metadata; commit the derived + provenance files so the
+# pull stays reproducible (re-run the script to regenerate the JSONL from the same manifest).
+# Revisit at release: the usual academic practice is to publish comment IDs + assigned codes
+# rather than redistributing comment text.
+data/reddit/*.jsonl
+data/reddit/download_state.json
+!data/reddit/manifest.json
+!data/reddit/candidate_subreddit_probe.json
+!data/reddit/FINDINGS_reddit_download.md
+*.zst
+*.bz2
+

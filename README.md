@@ -94,9 +94,11 @@ separately to avoid circularity.
 - Classification metrics are valid **only** because the claim taxonomy is pre-registered (defines the
   true-negative space). Provisional ground-truth labels are kept in a separate file from the instrument to
   protect pre-registration integrity.
-- Scenario B forecasting validity depends on the model's training cutoff predating Aug 2025 — verified per
-  model card and pinned to whichever model is used for the runs. This is why free frontier API tiers were
-  **rejected**: their cutoffs postdate the scenario, which would invalidate the leakage-safe design.
+- Scenario B forecasting validity depends on the baseline model's training data predating Aug 2025.
+  **Verified 2026-08-13** (`docs/model_cutoff_verification.md`): no official knowledge-cutoff date is
+  published for Qwen2.5, so the claim rests on its **September 2024 release date** — ~11 months before the
+  incident — rather than a cutoff figure. This is why free frontier API tiers were **rejected**: their
+  training data postdates the scenario, which would invalidate the leakage-safe design.
 - Twitter/X data is unavailable and excluded; reported as a limitation.
 - **MiroFish is not executed in this version** (no LLM key / Zep Cloud account). Consequently the
   *realism*, *emergent-quality*, and *multi-seed consistency* dimensions are specified but not executed;

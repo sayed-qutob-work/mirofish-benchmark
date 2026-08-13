@@ -21,8 +21,9 @@ Rationale and full consequences: `HANDBOOK.md` Part 7.
   ~555 calls/run on a 4GB-VRAM laptop is not viable in the remaining time). Reframed as
   fully-specified, cost-modelled, demonstrated-ready future work.
 - **Single-model baseline → runs LOCALLY** on `qwen2.5:7b-instruct` via Ollama. Free, offline,
-  **and leakage-safe** (cutoff ~late 2023 « Aug 2025). Free frontier API tiers were rejected: their
-  cutoffs postdate Aug 2025, which would destroy the leakage-safe design.
+  **and leakage-safe** (**released Sep 2024** « Aug 2025 — cite the release date, not a cutoff; see
+  `docs/model_cutoff_verification.md`). Free frontier API tiers were rejected: their training data
+  postdates Aug 2025, which would destroy the leakage-safe design.
 - **[DECISION 3] (sim horizon) and [DECISION 3b] (institutional agents)** are no longer live choices
   — they become *specified-not-executed*, and the horizon finding becomes a **reported methodological
   contribution** (see `discrimination_check.md` §6.2).
@@ -41,7 +42,10 @@ Rationale and full consequences: `HANDBOOK.md` Part 7.
 - [ ] Settle **[DECISION 1]** (baseline strength: (a) handed-the-questions as primary, recommended)
       and **[DECISION 2]** (sampling: n=5, majority vote, ties → No).
       Mark **[DECISION 3]/[3b]** as specified-not-executed.
-- [ ] **Pin the model** = local `qwen2.5:7b-instruct`; verify its cutoff on the official model card.
+- [~] **Pin the model** = local `qwen2.5:7b-instruct`. ✅ **Cutoff verified 2026-08-13** →
+      `docs/model_cutoff_verification.md`: **no official Qwen2.5 cutoff date exists** ("late 2023" has
+      a broken citation chain), so the leakage claim rests on the **Sep 2024 release date** (~11 months
+      before the incident). Remaining: run the **empirical leakage probe** after Ollama is installed.
 - [ ] Flip `jlr_claims.md` header to **FROZEN v1.0**, dated. *Nothing changes after this timestamp.*
 
 ### Stage 2 — Finish the ground truth
@@ -81,9 +85,11 @@ Rationale and full consequences: `HANDBOOK.md` Part 7.
       "23 action types" inflation; the abstract; Contribution 4; §Phase-4 prioritization; a
       Limitations section.
 - [ ] Add the results section + promote **horizon–claim alignment** to a named contribution.
-- [ ] **VERIFICATION BACKLOG:** model cutoff dates against official model cards (Qwen2.5 first, since
-      it is now the pinned baseline model; plus Llama 4, DeepSeek-V3 as cited); verify all references,
-      especially **[16]** (CMC £1.9bn).
+- [~] **VERIFICATION BACKLOG:** ✅ model cutoff dates done (2026-08-13) →
+      `docs/model_cutoff_verification.md`. Qwen2.5 has **no official cutoff** → cite the Sep 2024
+      release date; Llama 4 (Aug 2024) officially sourced; DeepSeek-V3 (Jul 2024) weakly sourced,
+      soften or drop. Still to do: **§Scenario B paper edit** (wording in that file §3), the
+      **empirical leakage probe**, and verify all references, especially **[16]** (CMC £1.9bn).
 - [ ] Clean the repo for public release (README, data dictionary, licence); optional Zenodo DOI.
 - [ ] Final read-through → submit by **2026-08-20**.
 

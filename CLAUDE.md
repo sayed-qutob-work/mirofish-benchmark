@@ -59,7 +59,9 @@ Accepted at **PCSAI 2026**; now being strengthened for a journal + more conferen
     offline substitute), and ~555 LLM calls/run is not viable locally in the time left.
     Reframed as fully-specified, cost-modelled, demonstrated-ready future work.
   - **The single-model baseline runs LOCALLY** — Ollama + `qwen2.5:7b-instruct`. Free, offline,
-    and **leakage-safe** (cutoff ~late 2023 « Aug 2025).
+    and **leakage-safe** (**released Sep 2024**, ~11 months before the 31 Aug 2025 incident).
+    ⚠️ Cite the **release date, not a cutoff** — no official Qwen2.5 cutoff exists
+    (verified 2026-08-13 → `docs/model_cutoff_verification.md`).
   - **Free frontier API tiers were rejected**: their cutoffs postdate Aug 2025, so they have read
     about the JLR attack — using one would destroy the leakage-safe design (contribution #2).
   - Full rationale + consequences per evaluation dimension: **`HANDBOOK.md` Part 7**.
@@ -100,10 +102,13 @@ Accepted at **PCSAI 2026**; now being strengthened for a journal + more conferen
    `96096ea0`, cloned to `vendor/mirofish/`). Decided by the Zep Cloud dependency. ⚠️ Note for the paper:
    ingestion is ontology-design + Zep-delegated extraction, NOT the local "two-pass LLM process" the draft
    attributes to [3] (`amadad`) — needs an edit. See `docs/phase1_mirofish_analysis.md` §1.
-2. **Model cutoff dates** (Llama 4 Aug 2024, DeepSeek-V3 Jul 2024, Qwen2.5 late 2023) are
-   load-bearing for the leakage claim and still unverified — confirm against **official model
-   cards**. Now higher priority: **`qwen2.5:7b-instruct` is the pinned baseline model**, so its
-   cutoff is the one the leakage claim actually rests on.
+2. ~~**Model cutoff dates**~~ ✅ RESOLVED (2026-08-13) → `docs/model_cutoff_verification.md`.
+   **There is no official Qwen2.5 cutoff date** — the "late 2023" figure has a broken citation chain
+   (the GitHub issue the community list cites does not state it). The leakage claim now rests on the
+   **September 2024 release date** (~11 months before the incident), which *is* officially documented.
+   Llama 4 (Aug 2024) is officially sourced; DeepSeek-V3 (Jul 2024) is weakly sourced — soften or drop.
+   ⚠️ Remaining: run the **empirical leakage probe** (ask the local model about JLR, save the
+   transcript) once Ollama is installed — stronger evidence than any date citation.
 3. **References to verify** before submission, especially new ones ([16] CMC report) Fable added.
 
 ## Next steps
@@ -133,7 +138,8 @@ explicitly cut.
 **Freeze gate:** ✔ gdeltdoc · ✔ Reddit codebook · ✔ discrimination check ·
 ~ trigger corpus (awaits URL-pin) · ~ extraction rule ([DECISION 1/2] to settle;
 [3]/[3b] now specified-not-executed).
-**Still open:** pin model (→ `qwen2.5:7b-instruct`, verify cutoff) · reconcile 3 codebook
+**Still open:** pin model (→ `qwen2.5:7b-instruct`; ✅ cutoff verified 2026-08-13 — cite the
+Sep 2024 *release date*, no official cutoff exists) · reconcile 3 codebook
 instrument-naming flags into `jlr_claims.md` · URL-pin the trigger corpus · then flip to FROZEN v1.0.
 
 **Critical path (start today):** download the Reddit dumps — nothing else on the chain can start

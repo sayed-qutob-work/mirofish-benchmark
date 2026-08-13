@@ -264,11 +264,19 @@ to make a naming decision that should be confirmed back into `jlr_claims.md` bef
 ---
 
 ## 12. Open choices for the team  *(don't block on these — defaults noted)*
-- **[CONFIRM] Subreddit / month set.** Default from `jlr_claims.md`: r/unitedkingdom, r/cars,
-  r/cybersecurity, r/JaguarLandRover, r/UKJobs (Sept–Oct 2025; consider extending to Nov for B4).
+- ✅ **RESOLVED 2026-08-13 — Subreddit / window set (frozen).** r/unitedkingdom · r/cars ·
+  r/cybersecurity · r/UKJobs · r/CasualUK · **r/Jaguar** · **r/landrover**, over **Sep 1 – Nov 30 2025**
+  (extended to November so B4 is populated). *r/JaguarLandRover does not exist* — verified against the
+  Arctic Shift subreddit index; the two marque communities replace it. Retrieval is the Arctic Shift
+  API (`scripts/reddit_download.py`), not the Academic Torrents dumps — same archive, per-thread
+  selection. §0's source line should be read accordingly.
+- ✅ **RESOLVED 2026-08-13 — the three INSTRUMENT FLAGS** (§3, §5, §6) are now binding definitions in
+  `jlr_claims.md` → "Instrument naming". All three were adopted **as this codebook proposed them**.
 - **[CONFIRM] Sentiment granularity.** Default 5-point; fall back to 3-point if κ is low.
-- **[CONFIRM] Agreement threshold** (proposed κ/α ≥ 0.67).
-- **[CONFIRM] Resolve the three INSTRUMENT FLAGS** (§3, §5, §6) back into `jlr_claims.md` at freeze.
+- **[CONFIRM] Agreement threshold** (proposed κ/α ≥ 0.67). ⚠️ **Solo-coding note:** with no second
+  coder available, the reliability measure becomes **test–retest** (recode a ~50-comment subset ≥48 h
+  later, report intra-coder agreement) — pre-planned in `PLAN.md` as the solo fallback, and stated in
+  the paper as a limitation rather than presented as κ.
 
 ## Changelog
 - 2026-06-19 — v0.1 draft. Multi-axis structure (A0–A7) with definitions, anchors, non-examples,

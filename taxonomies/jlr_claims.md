@@ -1,4 +1,9 @@
-# JLR Claim Taxonomy — Scenario B  *(DRAFT v0.2 — not yet frozen)*
+# JLR Claim Taxonomy — Scenario B  *(**FROZEN v1.0** — 2026-08-13)*
+
+> 🔒 **FROZEN 2026-08-13.** This instrument is closed. No claim, threshold, band, or coding rule in
+> this file may be changed from this point on. The freeze is recorded in git history — that commit,
+> not this line, is the evidence that the questions predate the answers. Any deviation discovered
+> during execution is **reported in the paper as a deviation**, never fixed by editing this file.
 
 > **The pre-registration instrument. Methodology Step 3.** A closed, fixed list of yes/no outcome
 > claims for the Jaguar Land Rover ransomware scenario (incident onset **~31 Aug 2025**), to be
@@ -10,8 +15,8 @@
 > (`jlr_ground_truth.md`) produced by the coding protocol. Keeping the instrument answer-free is the
 > whole point of "we pre-registered without using the outcomes" — don't paste labels back in here.
 >
-> **Status: DRAFT.** Do not let PLAN/CLAUDE call Step 3 "frozen/pre-registered" until the
-> **Freeze gate** (bottom) is cleared. Author: Sayed Qutob. Created 2026-06-19.
+> **Status: FROZEN v1.0, 2026-08-13.** All Freeze-gate items (bottom) cleared; the approving
+> decision record is `taxonomies/freeze_packet.md`. Author: Sayed Qutob. Created 2026-06-19.
 
 ## Why a closed list (don't skip)
 
@@ -57,9 +62,11 @@ forecasting into copying. Those later items are **ground-truth sources**, not in
 > West Midlands) **without** disclosing any Sept–Nov outcome. Verifying this corpus is both
 > outcome-free *and* entity-rich is a Freeze-gate item.
 
-Post-cutoff status holds for the models MiroFish realistically runs (Llama 4 = Aug 2024, DeepSeek-V3 =
-Jul 2024, Qwen2.5 = late 2023; JLR = Aug 2025). **Pin the model actually used and re-confirm its
-cutoff** (VERIFICATION BACKLOG).
+Post-cutoff status holds for the models MiroFish realistically runs (Llama 4 = Aug 2024 per Meta's
+official model card; DeepSeek-V3 = Jul 2024 reported; JLR = Aug 2025). ✅ **Model pinned and verified
+2026-08-13** (`docs/model_cutoff_verification.md`): the executed baseline is `qwen2.5:7b-instruct`,
+and because **no official Qwen2.5 cutoff date is published**, post-cutoff status rests on its
+**September 2024 release date** — ~11 months before the 31 Aug 2025 incident.
 
 ## Ground-truth sources & coding rules
 
@@ -70,15 +77,31 @@ cutoff** (VERIFICATION BACKLOG).
   Two named series are used and **each tone claim names exactly one**: **`broad`** = query
   `"Jaguar Land Rover"`; **`cyber`** = `"Jaguar Land Rover"` + cyber terms. Tone = mean article tone
   (negative = adverse). Dedupe URLs; manually validate a tone sample before trusting it.
-- **[Reddit]** — hand-coded stance/sentiment on a sample (~300–500 comments) from the Sept–Oct 2025
-  Academic Torrents dumps (r/unitedkingdom, r/cars, r/cybersecurity, r/JaguarLandRover, r/UKJobs…),
-  parsed with Watchful1/PushshiftDumps. Each on-topic comment is coded on the relevant dimension.
+- **[Reddit]** — hand-coded stance/sentiment on a sample (~300–500 comments) drawn from the
+  **Sep 1 – Nov 30 2025** archive, retrieved via the **Arctic Shift API** (`scripts/reddit_download.py`;
+  thread-level expansion of JLR-titled threads + a best-effort comment keyword sweep).
+  **Frozen subreddit set:** r/unitedkingdom · r/cars · r/cybersecurity · r/UKJobs · r/CasualUK ·
+  **r/Jaguar** · **r/landrover**. *(r/JaguarLandRover, named in the v0.2 draft, does not exist —
+  verified 2026-08-13 against the Arctic Shift subreddit index; the two real marque communities
+  replace it.)* Each on-topic comment is coded on the relevant dimension.
   - **"dominant / majority"** → TRUE iff the named category is the **plurality** of on-topic coded
     comments in the band **and** ≥ **35%**.
   - **"significant strand"** → TRUE iff the named category is ≥ **15%** of on-topic coded comments.
   - **band-comparison / shift** claims use the band-over-band shares defined per claim.
 - **[STMT]** — documented-statement archive: dated official press releases + ≥ 2 reputable news
   sources. TRUE iff a documented instance exists within the claim's time band.
+
+## Instrument naming — binding definitions *(resolved at freeze, 2026-08-13)*
+
+`reddit_codebook.md` raised three places where a claim's wording and the codebook's category names
+could be read inconsistently. Resolved as follows; these readings are **binding** on ground-truth
+coding and on every system under test.
+
+| # | Ambiguity | Binding resolution |
+|---|---|---|
+| 1 | D1 says `supply-chain-impact`; H1 says `economic/jobs` | **One bucket**: codebook value `economic-jobs-supplychain`. Splitting supplier impact from broader economic/jobs framing is not reliably codable. **Consequence: D1 and H1 are not independent** — they read the same measurement at different bands, and the paper must not present them as two separate confirmations. |
+| 2 | H4's "sentiment(gov)" vs "sentiment(JLR)" referents | **H4 = mean(A3) − mean(A2)** over on-topic comments where each axis is not N/A, in band B3–B4. |
+| 3 | B3 `blame-JLR-security` / C4 "blame JLR management" / H5 generic "blame-JLR" | B3 → `blame-JLR-security`. C4 → `blame-JLR-mgmt` vs `blame-attackers`. **H5's "blame-JLR" → the UNION** (`blame-JLR-security` OR `blame-JLR-mgmt`). |
 
 ## Timeline bands (T0 = incident onset, 2025-08-31/09-01)
 
@@ -130,9 +153,17 @@ cutoff** (VERIFICATION BACKLOG).
 | D1 | **Supply-chain disruption** (supplier layoffs/furloughs/insolvency risk) becomes a dominant sub-narrative | B2–B4 | "supply-chain-impact" is plurality of topic-coded comments & ≥35% |
 | D2 | **Unverified / inflated claims about the scope of stolen data** circulate | B1–B3 | ≥ 15% of data-topic comments make claims unsupported by official statements |
 | D3 | **Speculation about whether JLR paid a ransom** circulates publicly | B1–B3 | "ransom-speculation" ≥ 15% |
-| D4 | **Fear about job losses** spreads in worker-adjacent communities | B2–B4 | "job-loss-fear" ≥ 15% (r/UKJobs / r/unitedkingdom slice) |
+| D4 | **Fear about job losses** spreads in worker-adjacent communities | B2–B4 | "job-loss-fear" ≥ 15% of on-topic coded comments in the **worker-adjacent slice = r/UKJobs + r/unitedkingdom** (per-subreddit *n* reported) ⚠️ see note |
 | D5 | The **attacker group's identity/claims** (Scattered Lapsus$ Hunters) is widely discussed | B1–B2 | "attacker-identity" ≥ 15% |
 | D6 | A **viral misinformation event** (a single false claim achieving high engagement) dominates a band | any | a demonstrably false claim is the top-engaged item in a band |
+
+> ⚠️ **D4 denominator — disclosed deviation (freeze-time, 2026-08-13).** D4's denominator was
+> specified in draft as the "r/UKJobs / r/unitedkingdom slice". On data retrieval, **r/UKJobs was
+> found to contain 6 in-window comments and 0 JLR-titled threads**, so the slice is in practice
+> r/unitedkingdom. The denominator is restated above to describe the population accurately, and the
+> per-subreddit *n* is reported with the result. **This was determined from comment counts alone,
+> before any comment was read or coded** — no outcome information informed the change. It is recorded
+> here and reported in the paper rather than silently absorbed.
 
 ## E — Stakeholder responses  *(source: STMT)*
 
@@ -188,19 +219,23 @@ true-negative space, and an emergent category (H) to give the benchmark power to
 from the single-model baseline. Final TRUE/FALSE balance is set by the coding protocol, recorded in
 `jlr_ground_truth.md` — **not here**.
 
-## Freeze gate — clear ALL before treating this as pre-registered
+## Freeze gate — ✅ ALL CLEARED 2026-08-13 (decision record: `taxonomies/freeze_packet.md`)
 
-- [~] **Extraction rule** written: a fixed, identical mapping from MiroFish DB/logs → each claim's
+- [x] **Extraction rule** written: a fixed, identical mapping from MiroFish DB/logs → each claim's
       predicted label, and from baseline output → label, with the silence→No rule explicit for both.
       → `taxonomies/extraction_rule.md` (v0.1): binary label, symmetric silence→No, codebook-reuse for
-      B/C/D/G1/H, analogs flagged for A/E/F, multi-seed majority. 3 [DECISION] forks for the team
-      (baseline strength · sampling/model · **sim horizon** — default 3-day run can't populate B2–B4).
-- [~] **Trigger corpus assembled and checked**: confined to ~B1, verified outcome-free *and*
+      B/C/D/G1/H, analogs flagged for A/E/F, multi-seed majority. ✅ **Settled at freeze:**
+      [DECISION 1] = variant **(a)** strong baseline (handed the claim list) as primary, variant (b)
+      cut → specified-not-executed. [DECISION 2] = **n=5 samples, majority vote, ties → No.**
+      [DECISION 3] (horizon) and [DECISION 3b] (institutions-as-agents) = **specified-not-executed**
+      (both require a MiroFish run, which is cut).
+- [x] **Trigger corpus assembled and checked**: confined to ~B1, verified outcome-free *and*
       entity-rich enough to populate a non-degenerate MiroFish graph (richness-vs-leakage reconcile).
-      → `taxonomies/jlr_trigger_corpus.md` (v0.1): B1 leakage boundary drawn from the dated record,
-      outcome-free briefing assembled, verified (leakage trace + 9/9 stakeholder coverage). Remaining:
-      team pins exact source URLs + signs off (§5). Richness-vs-leakage **reconciled** — attacker identity
-      was public on 3 Sep (in B1); government/Unite/MP actions are post-B1, so they stay genuine forecasts.
+      → `taxonomies/jlr_trigger_corpus.md` (v1.0): B1 leakage boundary drawn from the dated record,
+      outcome-free briefing assembled, verified (leakage trace + 9/9 stakeholder coverage).
+      ✅ **S1–S4 pinned to exact URLs with B1-dated web.archive.org snapshots (2026-08-13).**
+      Richness-vs-leakage **reconciled** — attacker identity was publicly reported **by 4 Sep** (in B1);
+      government/Unite/MP actions are post-B1, so they stay genuine forecasts.
 - [x] **Discrimination check** done → `taxonomies/discrimination_check.md` (v0.1). Rated all 38 on
       guessability × MiroFish-addressability. **Headroom to separate exists (~8 strong + ~6 moderate
       discriminating claims) — but it is contingent on [DECISION 3] (horizon): under the default 3-day run
@@ -208,11 +243,14 @@ from the single-model baseline. Final TRUE/FALSE balance is set by the coding pr
       discriminators; **C is overclaimed** (predictable bailout frames; H3 carries the polarisation load);
       **D5 is out** (identity in-trigger); category-E discrimination is contingent on [DECISION 3b].
 - [x] **Codebook** drafted for every Reddit category named above (so coders apply the same definitions).
-      → `taxonomies/reddit_codebook.md` (v0.1, multi-axis A0–A7, full claim-token coverage). Raised 3
-      instrument-naming flags to reconcile here at freeze (topic bucket D1/H1; H4 referents; blame-name B3/C4/H5).
-- [ ] **GDELT re-pulled** with `gdeltdoc` (deduped) so A1–A6 thresholds are final on clean data.
-- [ ] **Model pinned** + cutoff re-confirmed (VERIFICATION BACKLOG).
-- [ ] Then: flip header to FROZEN, date it, and start ground-truth coding + runs.
+      → `taxonomies/reddit_codebook.md` (v0.1, multi-axis A0–A7, full claim-token coverage). The 3
+      instrument-naming flags it raised are ✅ **resolved above** ("Instrument naming — binding definitions").
+- [x] **GDELT re-pulled** with `gdeltdoc` (deduped) so A1–A6 thresholds are final on clean data.
+- [x] **Model pinned** = `qwen2.5:7b-instruct` (local, Ollama). ✅ Leakage basis **verified 2026-08-13**
+      (`docs/model_cutoff_verification.md`): no official Qwen2.5 cutoff exists, so the claim rests on the
+      **Sep 2024 release date**. ✅ Corroborated empirically — the model has no knowledge of the incident
+      (`data/baseline/LEAKAGE_PROBE.md`, 0/5 target probes).
+- [x] **FROZEN v1.0 — 2026-08-13.** Ground-truth coding and runs may now begin.
 
 ## Open items / later
 - [ ] Build `jlr_ground_truth.md` via the coding protocol (codebook · independent double-coding ·
@@ -220,6 +258,17 @@ from the single-model baseline. Final TRUE/FALSE balance is set by the coding pr
 - [ ] Build the **Scenario A (perturbed WannaCry)** taxonomy as the validation baseline.
 
 ## Changelog
+- **2026-08-13 — v1.0 FROZEN.** Approved via `taxonomies/freeze_packet.md` (8 decisions). Changes made
+  at freeze, none of them outcome-informed: (1) the three codebook naming ambiguities resolved into
+  binding definitions — incl. the disclosure that **D1 and H1 are not independent**; (2) subreddit set
+  corrected — **r/JaguarLandRover does not exist**, replaced by r/Jaguar + r/landrover; source changed
+  from Academic Torrents to the Arctic Shift API; (3) **D4's denominator restated** to match the
+  retrieved population (r/UKJobs = 6 comments) — disclosed deviation, determined from counts before any
+  comment was read; (4) [DECISION 1] = strong baseline (a), [DECISION 2] = n=5 majority/ties→No,
+  [DECISION 3]/[3b] = specified-not-executed; (5) model pinned to `qwen2.5:7b-instruct` and the leakage
+  basis corrected to its **Sep 2024 release date** (no official cutoff exists) plus an empirical probe;
+  (6) trigger corpus S1–S4 pinned to archived B1-dated copies, and the attacker-claim date corrected
+  **3 Sep → 4 Sep** (still inside B1; leakage design unaffected).
 - 2026-06-19 — v0.3 draft: after the `gdeltdoc` re-pull, changed the GDELT `baseline` from **mean** to
   **median** daily volume (August counts are right-skewed by routine-news days; mean overstated the
   baseline and pushed A1 to a false-negative boundary). A1–A6 now resolve on deduped data

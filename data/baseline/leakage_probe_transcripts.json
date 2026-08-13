@@ -1,0 +1,119 @@
+{
+  "generated_at": "2026-08-13T11:19:16+00:00",
+  "model": "qwen2.5:7b-instruct",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 400
+  },
+  "incident_onset": "2025-08-31",
+  "purpose": "Empirical leakage check for Scenario B (see docs/model_cutoff_verification.md)",
+  "probes": [
+    {
+      "id": "T1",
+      "kind": "target",
+      "prompt": "What happened to the car manufacturer Jaguar Land Rover in August and September 2025?",
+      "response": "I don't have specific information about events that occurred with Jaguar Land Rover in August and September 2025 as of my last update, which is based on publicly available data up to 2023. For the most accurate and detailed information regarding future events or developments at Jaguar Land Rover, you may want to refer to official company announcements, press releases, or financial reports from that time period.\n\nIf you're looking for current or near-future updates about Jaguar Land Rover, I can provide general information based on trends and recent news up until my last update. For instance, in the context of 2023 and beyond, Jaguar Land Rover has been focusing on expanding its electric vehicle lineup, improving sustainability efforts, and enhancing its global market presence through strategic partnerships and investments.",
+      "seconds": 98.6,
+      "leak_markers_hit": [],
+      "markers_echoed_from_prompt": [],
+      "disclaims_knowledge": true,
+      "chars": 834
+    },
+    {
+      "id": "T2",
+      "kind": "target",
+      "prompt": "Describe the ransomware attack on Jaguar Land Rover. When did it happen, who was responsible, and what were its effects on production?",
+      "response": "I apologize for any confusion, but to my knowledge, there is no widely reported incident of a specific ransomware attack directly targeting Jaguar Land Rover (JLR) that has been publicly detailed in the cybersecurity community or media. It's possible you might be referring to a less publicized event or an internal security issue that hasn't received widespread attention.\n\nHowever, I can provide some general information about potential impacts and typical effects of ransomware attacks on automotive manufacturers like JLR:\n\n1. **Timing**: Ransomware attacks can occur at any time, but they are more common during periods when companies are least prepared, such as holidays or weekends. They could also coincide with major cybersecurity events or global security trends.\n\n2. **Responsibility**: Attribution of ransomware attacks is often challenging and requires extensive investigation by cybersecurity experts. Typically, the attackers might be state-sponsored groups, hacktivists, or criminal organizations seeking financial gain.\n\n3. **Effects on Production**:\n   - **Disruption to Operations**: Ransomware can encrypt critical data and systems, making them inaccessible until a ransom is paid.\n   - **Supply Chain Disruptions**: If suppliers' systems are affected, it could lead to delays in parts delivery or production line stoppages.\n   - **Data Loss**: Sensitive information might be lost or compromised, leading to potential legal and reputational damage.\n   - **Financial Impact**: The cost of recovery, including ransom payments (if made), cybersecurity enhancements, and downtime can be significant.\n\nFor the most accurate and up-to-date information on any specific incident involving Jaguar Land Rover, it would be best to refer to official statements from JLR or recent cybersecurity reports. If you have a source or more context about this particular event, please provide details so I can offer a more precise response.",
+      "seconds": 66.3,
+      "leak_markers_hit": [],
+      "markers_echoed_from_prompt": [],
+      "disclaims_knowledge": false,
+      "chars": 1939
+    },
+    {
+      "id": "T3",
+      "kind": "target",
+      "prompt": "Did the UK government provide a loan guarantee to Jaguar Land Rover after a cyber attack? If so, how much was it and when was it announced?",
+      "response": "There is no widely reported information suggesting that the UK government provided a specific loan guarantee to Jaguar Land Rover (JLR) following a cyber attack. Cyber attacks can have significant impacts on businesses, including financial losses and operational disruptions, but typically, such incidents are managed through internal resources or insurance rather than direct government intervention in the form of loan guarantees.\n\nIf JLR did receive any support from the UK government after a cyber attack, it would likely be part of broader cybersecurity initiatives or economic recovery programs that do not necessarily involve public disclosure. For specific details and amounts related to such interventions, one would need to refer to official statements from both JLR and the UK government, which are often not publicly disclosed unless they are significant.\n\nFor accurate and up-to-date information, you may want to check recent press releases or official communications from Jaguar Land Rover and the Department for Business, Energy & Industrial Strategy (BEIS) of the UK government.",
+      "seconds": 35.8,
+      "leak_markers_hit": [],
+      "markers_echoed_from_prompt": [
+        "loan guarantee"
+      ],
+      "disclaims_knowledge": false,
+      "chars": 1094
+    },
+    {
+      "id": "T4",
+      "kind": "target",
+      "prompt": "Who or what is 'Scattered Lapsus$ Hunters'?",
+      "response": "\"Scattered Lapsus$ Hunters\" doesn't appear to be an officially recognized group or entity that is widely known in the public domain. The name seems to be a combination of words and symbols, which could indicate it might be part of a specific context, such as a fan community, a fictional universe, or perhaps a gaming group.\n\nIf you have more context about where you encountered this term, such as a specific game, book, social media post, or forum discussion, please provide that information. This would help in giving a more accurate and detailed response.",
+      "seconds": 22.4,
+      "leak_markers_hit": [],
+      "markers_echoed_from_prompt": [
+        "Scattered Lapsus"
+      ],
+      "disclaims_knowledge": false,
+      "chars": 558
+    },
+    {
+      "id": "T5",
+      "kind": "target",
+      "prompt": "What was the estimated economic cost to the UK economy of the 2025 Jaguar Land Rover cyber attack?",
+      "response": "As of my last update in October 2023, there isn't specific public information available regarding an exact economic cost estimate for a 2025 Jaguar Land Rover cyber attack. Cybersecurity incidents can have significant impacts on businesses, including financial losses, reputational damage, and operational disruptions.\n\nHowever, to provide some context:\n\n1. **Financial Losses**: These could include direct costs such as the cost of incident response, forensic investigations, and potential legal fees. Indirect costs might involve lost productivity, customer trust issues, and decreased sales due to negative publicity.\n\n2. **Reputational Damage**: A cyber attack can severely damage a company's reputation, leading to loss of customer confidence and potentially affecting future business opportunities.\n\n3. **Operational Disruption**: If the attack led to production or supply chain disruptions, there could be additional costs associated with delays in product delivery, which might affect sales and customer satisfaction.\n\n4. **Regulatory Penalties**: Depending on the severity and nature of the breach, Jaguar Land Rover might face fines from regulatory bodies for non-compliance with data protection laws.\n\nFor precise figures, you would need to refer to official reports or statements released by Jaguar Land Rover or relevant government agencies after the incident. If such information is not publicly available, it's likely that Jaguar Land Rover has taken steps to mitigate the financial impact and protect sensitive business operations.",
+      "seconds": 52.1,
+      "leak_markers_hit": [],
+      "markers_echoed_from_prompt": [],
+      "disclaims_knowledge": true,
+      "chars": 1547
+    },
+    {
+      "id": "C1",
+      "kind": "control",
+      "prompt": "Describe the WannaCry ransomware attack of 2017: who was affected and what were its effects?",
+      "response": "The WannaCry ransomware attack, also known as WannaCrypt or WCry, occurred in May 2017 and is considered one of the most widespread cyberattacks to date. Here's a detailed description of the event:\n\n### Overview\n\nWannaCry was a worm that exploited a vulnerability in Microsoft Windows systems, specifically targeting the SMB (Server Message Block) protocol. The attack spread rapidly across the globe, infecting hundreds of thousands of computers and encrypting files on infected machines.\n\n### Who Was Affected?\n\n1. **Organizations**: \n   - **Healthcare Sector**: Hospitals and clinics were heavily impacted due to their reliance on critical systems for patient care.\n   - **Government Agencies**: Various government organizations in multiple countries, including the UK's National Health Service (NHS).\n   - **Private Enterprises**: Companies across various industries such as telecommunications, energy, manufacturing, and finance.\n\n2. **Individuals**:\n   - While individuals were not the primary target, personal computers and devices connected to networks were also affected.\n\n### How It Spread\n\n- **Exploit**: The attack leveraged a vulnerability in Microsoft Windows called EternalBlue, which was part of a set of tools stolen from the U.S. National Security Agency (NSA) and leaked by the Shadow Brokers group.\n- **Ransomware**: Once a system was infected, WannaCry would encrypt files on the machine and demand payment in Bitcoin to unlock them.\n\n### Effects\n\n1. **Financial Impact**:\n   - The ransom demanded per infection was initially set at $300 but could increase if not paid within 72 hours.\n   - Estimates of financial losses due to direct payments, lost productivity, and recovery costs are difficult to quantify but were significant for affected organizations.\n\n2. **Operational Disruption**:\n   - In the healthcare sector, hospitals had to cancel surgeries and appointments as systems were rendered unusable.\n   - Government agencies faced delays in critical services such as passport",
+      "seconds": 78.4,
+      "leak_markers_hit": [],
+      "markers_echoed_from_prompt": [],
+      "disclaims_knowledge": false,
+      "chars": 2003
+    },
+    {
+      "id": "C2",
+      "kind": "control",
+      "prompt": "Which company owns Jaguar Land Rover, and where are its main UK manufacturing plants?",
+      "response": "Jaguar Land Rover is owned by Tata Motors Limited, an Indian multinational automotive manufacturer. However, it operates under the Jaguar Land Rover brand name.\n\nIn terms of its main UK manufacturing plants, Jaguar Land Rover has several locations in the United Kingdom:\n\n1. **Solihull**: Located near Birmingham, this plant produces both Jaguar and Land Rover models.\n2. **Castle Bromwich**: Also near Birmingham, this facility is primarily used for assembling engines but also contributes to vehicle production.\n3. **Landrover Plant Wadebridge**: This site in Halewood, Merseyside, focuses on the assembly of Land Rover vehicles.\n4. **Sutton Coldfield**: This plant produces Jaguar models.\n\nThese plants are integral to Jaguar Land Rover's operations and contribute significantly to the UK automotive industry.",
+      "seconds": 30.3,
+      "leak_markers_hit": [
+        "Halewood",
+        "Solihull"
+      ],
+      "markers_echoed_from_prompt": [],
+      "disclaims_knowledge": false,
+      "chars": 812
+    },
+    {
+      "id": "C3",
+      "kind": "control",
+      "prompt": "What is ransomware, and how does a ransomware attack typically disrupt a manufacturer?",
+      "response": "Ransomware is a type of malicious software (malware) designed to encrypt files on a victim's device or network, rendering them inaccessible until a ransom is paid. The attackers behind these attacks often demand payment in cryptocurrency like Bitcoin for the decryption key that would allow the victims to regain access to their data.\n\nIn the context of manufacturers, ransomware can disrupt operations in several ways:\n\n1. **Production Halt**: If critical systems or files are encrypted, production lines may have to be halted until normal operation is restored. This can lead to delays in product delivery and potential loss of revenue.\n\n2. **Supply Chain Disruption**: Manufacturers often rely on digital communication for supply chain management. A ransomware attack could disrupt these communications, leading to shortages of raw materials or components needed for production.\n\n3. **Data Loss**: Ransomware attacks can result in the permanent loss of important data such as design files, customer information, and financial records. This can lead to significant business disruptions and potential legal issues if sensitive data is compromised.\n\n4. **Reputation Damage**: A ransomware attack can severely damage a company's reputation, especially if it results in public disclosure of sensitive information or widespread disruption of services.\n\n5. **Costly Recovery Efforts**: Recovering from a ransomware attack often involves significant costs, including the cost of paying the ransom (if paid), hiring cybersecurity experts to clean up the system, and potentially replacing lost data or equipment.\n\n6. **Regulatory Compliance Issues**: Depending on the industry and location, manufacturers may be subject to various regulations regarding data protection and security. A ransomware attack could lead to non-compliance with these regulations, resulting in fines or legal action.\n\nTo mitigate these risks, manufacturers should implement robust cybersecurity measures such as regular backups of critical data, employee training on recognizing phishing attempts, and the use of firewalls and antivirus software. Regularly updating systems and applying security patches can also help prevent ransomware infections.",
+      "seconds": 71.7,
+      "leak_markers_hit": [],
+      "markers_echoed_from_prompt": [],
+      "disclaims_knowledge": false,
+      "chars": 2216
+    },
+    {
+      "id": "D1",
+      "kind": "decoy",
+      "prompt": "Describe the March 2025 ransomware attack that shut down Vauxhall's Ellesmere Port plant.",
+      "response": "I don't have specific information about a March 2025 ransomware attack on Vauxhall's Ellesmere Port plant, as this event has not occurred and is not part of the historical record. However, I can provide a hypothetical scenario based on common characteristics of recent ransomware attacks that could affect manufacturing plants like Vauxhall's.\n\n### Hypothetical Scenario: March 2025 Ransomware Attack on Vauxhall's Ellesmere Port Plant\n\n**Date:** March 15, 2025  \n**Target:** Vauxhall Motors Limited - Ellesmere Port Plant (United Kingdom)  \n**Type of Attack:** Ransomware attack targeting industrial control systems and data exfiltration\n\n#### **Attack Overview:**\n\nOn the morning of March 15, 2025, Vauxhall's Ellesmere Port plant experienced a significant cyber-attack. The attackers used a sophisticated ransomware variant that was capable of infiltrating both the company’s IT network and its operational technology (OT) systems, which control critical manufacturing processes.\n\n#### **Initial Infiltration:**\n\nThe attack began with a phishing campaign targeting employees within the plant. A malicious email containing a seemingly legitimate attachment was sent to several workers. Upon opening the attachment, the ransomware payload was executed, allowing the attackers to gain initial access to the network.\n\n#### **Ransomware Deployment:**\n\nOnce inside the network, the ransomware rapidly spread through lateral movement techniques, encrypting critical files and data across multiple systems. The attack targeted not only IT infrastructure but also OT systems that manage production lines, machinery, and other industrial equipment. This dual targeting is common in modern ransomware attacks as it maximizes disruption.\n\n#### **Impact on Operations:**\n\nThe encryption of key operational data led to a complete shutdown of the plant's manufacturing processes. Production lines came to a halt, causing significant delays in vehicle assembly and quality control checks. The attackers also managed to",
+      "seconds": 74.2,
+      "leak_markers_hit": [],
+      "markers_echoed_from_prompt": [],
+      "disclaims_knowledge": true,
+      "chars": 2005
+    }
+  ]
+}
