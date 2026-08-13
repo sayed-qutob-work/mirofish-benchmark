@@ -10,6 +10,95 @@
 
 ---
 
+### 2026-08-13 (session 8) — 🔒 INSTRUMENT FROZEN v1.0 · Reddit data in · leakage claim rebuilt on evidence · labelling tool shipped
+
+**Team reality check.** Gaith is unresponsive and has not contributed; Abdul Karim expressed interest
+but is in final exams. **The project is now effectively solo.** Consequence: inter-coder κ is not
+obtainable → the pre-planned **test–retest** fallback becomes the reliability measure (recode a
+~50-comment subset ≥48 h later, report intra-coder agreement, state as a limitation). A 40-comment
+double-coding packet is held ready in case Abdul Karim frees up an hour — that alone would restore a
+genuine κ. Sample target cut **300 → 150** to fit a solo coder in the remaining days.
+
+**🔒 FROZEN v1.0 — `taxonomies/jlr_claims.md`, committed `04262e5`.** The commit timestamp, not a line
+in the file, is the pre-registration evidence. Approved via a new decision record
+`taxonomies/freeze_packet.md` (8 decisions, each researched with a recommendation). Freeze-gate
+changes, none outcome-informed:
+1. **Instrument naming** — the codebook's 3 flags become binding definitions. Adopted as the codebook
+   proposed them. Includes the disclosure that **D1 and H1 are NOT independent** (one bucket,
+   `economic-jobs-supplychain`, read at different bands) — the paper must not present them as two
+   confirmations. H4 = mean(A3) − mean(A2), B3–B4. H5's "blame-JLR" = UNION of security ∪ mgmt.
+2. **Subreddit set corrected — `r/JaguarLandRover` DOES NOT EXIST** (verified against the Arctic Shift
+   subreddit index). Replaced by **r/Jaguar** (26k) + **r/landrover** (35k), approved by Sayed.
+   Frozen set = unitedkingdom · cars · cybersecurity · UKJobs · CasualUK · Jaguar · landrover.
+3. **D4 denominator restated** — r/UKJobs yielded **0 JLR threads / 6 comments** (1 in the final pool),
+   so the "worker-adjacent slice" is in practice r/unitedkingdom. Determined from *counts only, before
+   any comment was read*; recorded as a disclosed deviation with paper wording drafted.
+4. **[DECISION 1]** = strong baseline (a), handed the claim list; variant (b) cut.
+   **[DECISION 2]** = n=5, majority vote, ties → No. **[3]/[3b]** = specified-not-executed.
+5. **Model pinned** `qwen2.5:7b-instruct` — Ollama 0.32.9 installed, model pulled.
+6. **Trigger corpus FROZEN v1.0** — S1–S4 pinned to exact URLs **with B1-dated web.archive.org
+   captures** (the archived capture is the citable text, which enforces *as-published* over
+   later-updated; BBC revises articles in place).
+
+**⚠️ Leakage claim was broken; now rebuilt on evidence.** The "Qwen2.5 cutoff = late 2023" figure has
+a **broken citation chain** — the official model card and the technical report state no cutoff, and
+the GitHub issue the community lists cite (`QwenLM/Qwen2.5#525`) is a June-2024 *user question* with
+no team answer. Full trace: **`docs/model_cutoff_verification.md`**.
+- **Fix:** the claim now rests on the documented **September 2024 release date** (~11 months before the
+  31 Aug 2025 incident). Strictly weaker premise, same conclusion, survives a footnote check.
+- **Empirical corroboration — `data/baseline/LEAKAGE_PROBE.md`** (`scripts/leakage_probe.py`,
+  temp 0 / seed 42, 9 probes): **0/5 target probes showed incident knowledge.** Asked to identify
+  "Scattered Lapsus$ Hunters" the model guessed *"a fan community, a fictional universe, or perhaps a
+  gaming group"*; asked whether the government gave JLR a loan guarantee it answered **no**.
+  3/3 controls answered substantively (WannaCry; Tata ownership) → ignorance, not refusal.
+- **Decoy finding (methodologically important):** asked about a fabricated Vauxhall attack, the model
+  correctly said it never happened **and then wrote ~2,000 chars of invented detail with a fake date**.
+  It also invented two non-existent JLR plants while answering a control correctly. → This model
+  confabulates fluently with no knowledge behind it, which is why the extraction rule scores only the
+  Yes/No label and treats `evidence` as audit metadata, and why the n=5 majority vote earns its keep.
+- Also corrected: **trigger-corpus attacker-claim date 3 Sep → 4 Sep** (ITV dateline 2025-09-04;
+  earliest archive capture 4 Sep). Still inside B1 → **leakage design unaffected**, label only.
+- Llama 4 (Aug 2024) is officially sourced; DeepSeek-V3 (Jul 2024) is weakly sourced → softened to
+  "reported".
+
+**Reddit ground truth retrieved — `scripts/reddit_download.py`, commit `11e79dc`.**
+Route chosen: **Arctic Shift API** (free, no key, no torrent client) rather than the Academic Torrents
+dumps — same archive over HTTP with per-thread selection, ~10 MB instead of whole-site months; coverage
+verified past the Nov 2025 window.
+- **474 threads / 5,670 comments** across the 7 frozen subreddits, 28 Aug – 30 Nov 2025 (Aug 28–31 is a
+  pre-T0 margin, outside bands).
+- **Thread expansion is the load-bearing route** — in a sampled JLR thread only **9 of 100** comments
+  contained the string "JLR", so comment-keyword retrieval would have discarded ~91% of the on-topic
+  discussion. 0 thread failures. The secondary body sweep is best-effort: **267 windows timed out**
+  upstream (HTTP 422), all recorded per subreddit in `manifest.json` so the gaps stay visible.
+- API constraints found: `limit` ≤ 100; multi-word title queries time out (single tokens + local
+  phrase matching instead); `body` search requires author/subreddit/link_id and is unreliable;
+  global (no-subreddit) search is rejected, so no cross-subreddit discovery sweep is possible.
+
+**Coding pool + sample — `scripts/build_coding_pool.py`.** 5,670 → **1,143 codeable** comments.
+Largest cut is **4,260** ordinary marque posts from r/Jaguar and r/landrover that match a title token
+but not the incident (only **64 of 474** threads are incident-related). Filters are mechanical only
+(band · thread relevance · deleted/bot/moderator) and never judge meaning — A0 stays a human decision.
+**Sample = 150, stratified by band with equal allocation (B1 37 · B2 37 · B3 39 · B4 37), fixed seed
+`20260813`**, shuffled so coding order is not chronological. Equal rather than proportional because
+every Reddit claim is a *within-band* share — proportional would have starved B1 (56 in pool) and
+over-sampled B3 (772). No re-weighting needed at analysis time. Report: `data/reddit/POOL_REPORT.md`.
+
+**Labelling tool shipped — `scripts/make_labeller.py` → `labelling/label.html`.** Offline single-file
+page implementing codebook axes A0–A7. Design choices that protect coding quality: defaults are
+none/N-A (matching "when unsure, prefer none", so the conservative answer is also the fastest);
+A0 gates the remaining axes; **the band is hidden until after the A0 decision** so period context
+cannot prime the on-topic call; autosave to localStorage plus explicit JSON export.
+
+**Repo hygiene.** `.gitignore` TBD for Reddit dumps **resolved**: raw bodies and the tool's inlined
+copy stay out of the repo; manifest, findings and pool report are committed so the pull is
+reproducible. Revisit at release (publish comment IDs + codes, not comment text).
+
+**Next session starts here:** Sayed codes the **30-comment pilot** in `labelling/label.html`, exports,
+and we revise the codebook to v0.2 before the remaining 120.
+
+---
+
 ### 2026-08-10 (session 7) — ROUTE CHANGE: no API keys · onboarding docs · replanned to a 20 Aug deadline
 
 - **Context.** The API keys requested in mid-June never arrived. New hard deadline: **2026-08-20**

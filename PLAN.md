@@ -33,44 +33,54 @@ Rationale and full consequences: `HANDBOOK.md` Part 7.
 
 ## NOW — the 10-day critical path
 
-### Stage 1 — Freeze the instrument *(no data needed)*
-- [ ] Reconcile the **3 codebook instrument-naming flags** into `jlr_claims.md`:
-      topic bucket `supply-chain-impact`(D1) vs `economic/jobs`(H1) · H4 sentiment referents (gov/JLR) ·
-      blame-name unification `blame-JLR-security`(B3) / `blame JLR management`(C4) / `blame-JLR`(H5).
-- [ ] **Pin the trigger corpus URLs** S1–S4 (`jlr_trigger_corpus.md` §2 [CONFIRM]) + archive on
-      web.archive.org; quote only ≤ 7 Sep passages (use the *as-published* text, not later updates).
-- [ ] Settle **[DECISION 1]** (baseline strength: (a) handed-the-questions as primary, recommended)
-      and **[DECISION 2]** (sampling: n=5, majority vote, ties → No).
-      Mark **[DECISION 3]/[3b]** as specified-not-executed.
-- [~] **Pin the model** = local `qwen2.5:7b-instruct`. ✅ **Cutoff verified 2026-08-13** →
-      `docs/model_cutoff_verification.md`: **no official Qwen2.5 cutoff date exists** ("late 2023" has
-      a broken citation chain), so the leakage claim rests on the **Sep 2024 release date** (~11 months
-      before the incident). Remaining: run the **empirical leakage probe** after Ollama is installed.
-- [ ] Flip `jlr_claims.md` header to **FROZEN v1.0**, dated. *Nothing changes after this timestamp.*
+### Stage 1 — Freeze the instrument ✅ **DONE 2026-08-13** — commit `04262e5`
+Decision record: **`taxonomies/freeze_packet.md`** (8 decisions, all approved).
+- [x] Reconcile the **3 codebook instrument-naming flags** → now binding definitions in
+      `jlr_claims.md` §"Instrument naming". All adopted as the codebook proposed them.
+      ⚠️ Surfaced: **D1 and H1 are not independent** (one topic bucket) — disclose in the paper.
+- [x] **Pin the trigger corpus URLs** S1–S4 + web.archive.org captures, all dated inside B1, so the
+      citable text is *as-published*. ⚠️ Corrected the attacker-claim date **3 Sep → 4 Sep**
+      (still inside B1 → leakage design unaffected; the label was simply wrong).
+- [x] **[DECISION 1]** = strong baseline (a), handed the claim list; variant (b) cut.
+      **[DECISION 2]** = n=5, majority vote, ties → No. **[DECISION 3]/[3b]** = specified-not-executed.
+- [x] **Pin the model** = local `qwen2.5:7b-instruct` (Ollama 0.32.9 installed, model pulled).
+      ✅ **No official Qwen2.5 cutoff exists** → leakage claim rests on the **Sep 2024 release date**
+      (`docs/model_cutoff_verification.md`) **+ empirical probe** (`data/baseline/LEAKAGE_PROBE.md`:
+      0/5 target probes knew the incident, 3/3 controls answered).
+      ⚠️ Probe finding: the model **confabulates fluently** when it lacks knowledge → score the
+      Yes/No label only; treat `evidence` as audit metadata.
+- [x] `jlr_claims.md` **and** `jlr_trigger_corpus.md` flipped to **FROZEN v1.0**, dated, committed.
 
 ### Stage 2 — Finish the ground truth
 - [x] **GDELT** (`gdeltdoc`) pulled and deduped; **A1–A6 resolved** (5 TRUE / 1 FALSE) →
       `taxonomies/jlr_ground_truth.md`. Baseline = **median** (not mean) daily volume.
 - [ ] **GDELT tone spot-check** — manually validate a tone sample → finalises A3–A5.
 - [ ] **Statement archive** → resolve **E1–E7, F1–F4, G2, G3** (13 claims) from dated official
-      releases + ≥2 reputable sources each. *(Assign to Gaith — self-contained, web-only.)*
-- [ ] **Reddit dumps** — download (Arctic Shift download tool or Watchful1 Academic Torrents;
-      per-subreddit Sep–Nov 2025 files, not whole-site months). **Start this first — it is the
-      critical path.** Subreddits: r/unitedkingdom, r/cars, r/cybersecurity, r/JaguarLandRover,
-      r/UKJobs, r/CasualUK.
-- [ ] Parse + filter to a JLR-relevant coding pool; attach band (B1–B4) from `created_utc`.
+      releases + ≥2 reputable sources each. *(Was Gaith's — he never contributed. Claude takes it.)*
+- [x] **Reddit dumps** — pulled via the **Arctic Shift API** (`scripts/reddit_download.py`), not
+      torrents: same archive over HTTP with per-thread selection. **474 threads / 5,670 comments**,
+      28 Aug – 30 Nov 2025, 0 thread failures (267 best-effort body-sweep windows timed out, all
+      recorded in `manifest.json`). ⚠️ **r/JaguarLandRover does not exist** → r/Jaguar + r/landrover.
+      Thread expansion was load-bearing: only **9 of 100** comments in a JLR thread contained "JLR".
+- [x] Parse + filter to a JLR-relevant coding pool; band attached from `created_utc`
+      (`scripts/build_coding_pool.py`). 5,670 → **1,143 codeable**; 4,260 cut as ordinary marque chat
+      (only 64 of 474 threads are incident-related). **Sample = 150**, band-stratified equal
+      allocation (37–39 each), fixed seed `20260813`, shuffled. → `data/reddit/POOL_REPORT.md`.
 - [x] Written codebook → `taxonomies/reddit_codebook.md` (v0.1): multi-axis A0–A7, definitions +
       anchors + non-examples + edge-case rules, full claim-token coverage, reliability protocol.
-- [ ] **30-comment pilot** (Sayed + Gaith independently, no discussion first) → revise to **v0.2**.
-- [ ] Code **~300 comments** (200 if behind); ~15–20% double-coded overlap.
-- [ ] Compute **κ / α** (target ≥ 0.67); Dr. Oula adjudicates disagreements.
-      *Solo fallback:* test–retest — recode a 50-comment subset ≥48 h later, report that instead,
-      and state it as a limitation.
+- [x] **Labelling tool** → `scripts/make_labeller.py` → `labelling/label.html` (offline, A0–A7,
+      none-by-default, A0 gates the rest, band hidden until after the gate, autosave + JSON export).
+- [ ] **30-comment pilot** → revise codebook to **v0.2**. *(Solo: Sayed alone. The pilot still earns
+      its keep — it surfaces definitions that are ambiguous to the coder himself.)*
+- [ ] Code the remaining **120** comments (150 total; cut from 300 for a solo coder).
+- [ ] **Reliability — solo route:** test–retest, recode a **50-comment** subset ≥48 h later and report
+      intra-coder agreement, stated as a limitation. *(A 40-comment double-coding packet is held ready
+      if Abdul Karim frees up an hour — that alone would restore a genuine κ.)*
 - [ ] Resolve the **22 Reddit-sourced claims** (B, C, D, G1, H) → `jlr_ground_truth.md`.
 
 ### Stage 3 — Local single-model baseline + scoring *(Methodology Step 5 + 7)*
-- [ ] Install **Ollama**; pull `qwen2.5:7b-instruct` (fallback `qwen2.5:3b-instruct` if too slow on
-      the 16 GB / 4 GB-VRAM target machine). Verify offline operation.
+- [x] Install **Ollama** (0.32.9) + pull `qwen2.5:7b-instruct`. Verified offline; ~20–100 s per
+      generation on this machine, fine for ~190 short generations. Fallback `:3b` unused so far.
 - [ ] Write `scripts/baseline_runner.py` — prompt = `jlr_trigger_corpus.md` §3 **verbatim** + the 38
       claims; strict JSON `{claim_id: {label, evidence}}`; **n=5 samples, majority vote, ties → No**;
       any missing id → **No**. Persist every raw output for the released artifact.

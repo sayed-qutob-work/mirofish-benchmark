@@ -31,23 +31,98 @@ leakage-safe" design)*.
 **Deadline: 20 August 2026.** No API keys ever arrived, so we are running the **no-keys plan** that was
 written into the project back in June as the safety net. It works.
 
+**You are doing this alone now.** Gaith never contributed and hasn't replied; Abdul Karim wanted to
+help but has final exams. That costs one thing — see "the one thing being alone costs you" below —
+and everything else is absorbed.
+
 | Stage | Plain words | Status |
 |---|---|---|
 | Is this even possible? | Checked the JLR attack left real, measurable traces in the news | ✅ done |
 | Understand the tool | Read how MiroFish works and what it costs to run | ✅ done |
-| Write the predictions | 38 yes/no questions drafted; a few tidy-ups left before locking them | 🟡 nearly locked |
-| Build the test materials | Reading-rulebook ✅ · starting briefing ✅ · scoring rule ✅ · "can it tell good from cheap?" check ✅ | ✅ done |
-| Collect what really happened | News answers done (6) · Reddit answers (22) and official-statement answers (13) still to do | 🟡 the big remaining job |
-| Run the cheap AI yardstick & grade it | Now runs **free, on your own laptop** — no API, no bill | ⬜ next |
+| Write the predictions | **38 yes/no questions LOCKED and dated** — nothing can change now | ✅ **locked 13 Aug** |
+| Build the test materials | Reading-rulebook ✅ · starting briefing ✅ (sources pinned + archived) · scoring rule ✅ · "can it tell good from cheap?" check ✅ | ✅ done |
+| Get the Reddit conversations | 5,670 comments downloaded → filtered to **1,143 worth reading** → **150 picked** | ✅ done |
+| **Read and label 150 comments** | The one job only a human can do | 🟡 **your turn — start here** |
+| Collect the rest of what happened | News answers done (6) · official-statement answers (13) — Claude is taking these | 🟡 in hand |
+| Run the cheap AI yardstick & grade it | Runs **free, on your own laptop**. Already installed and tested. | ⬜ after labelling |
 | Run MiroFish & grade it | ✂️ **cut** — needs paid services we don't have. Written up as ready-to-run future work. | ✂️ cut, honestly |
 
-**You are about 3½ of 5 steps in, and nothing is broken.** The foundation is finished. What's left is
-mostly *reading and labelling real data*, then writing.
+**You are 4 of 5 steps in.** The foundation is finished and the data is on your disk. What's left for
+*you* is about **10 hours total**: label comments, then read and correct a paper draft.
+
+### The one thing being alone costs you
+
+The plan was: you and Gaith label the same comments separately, then we measure how often you agree
+*(inter-coder agreement, "kappa")*. That number tells a reader "his labels aren't just one person's
+opinion." With no second person, we can't produce it.
+
+The backup — written into this project months ago — is that **you label 50 comments, wait two days,
+and label the same 50 again without looking**. If you agree with yourself, your rulebook is
+consistent *(test–retest reliability)*. It's weaker than two people, we say so plainly in the paper,
+and reviewers accept it. If Abdul Karim ever finds one spare hour, he labels 40 comments and we get
+the real number back.
 
 
 ---
 
 ## Timeline (the story, session by session)
+
+### 13 Aug 2026 — Session 8: "The questions are locked. The data is in. Now read."
+
+- **The big moment: we locked the 38 questions.** Up to now they were a draft anyone could tweak.
+  Now they're **frozen and saved into the project's history with a timestamp** *(pre-registration)*.
+  This matters more than it sounds: it's the proof that you wrote the questions **before** you knew
+  the answers. Without it, a reviewer can always suspect you shaped the questions to fit results you'd
+  already seen. The timestamp makes that suspicion impossible to sustain.
+
+- **We caught a mistake that would have embarrassed you.** The paper argued the AI can't have "read
+  about" the JLR attack because its knowledge stopped in *late 2023*. We went to check that fact —
+  and **it isn't true anywhere official**. The company never published a cutoff date; everyone repeats
+  a number that traces back to a web page which doesn't actually say it. A reviewer who followed that
+  footnote would have found nothing, and that footnote holds up one of your main contributions.
+  - **The fix is stronger than what we had.** We don't need the cutoff date at all. The AI's files
+    were **released in September 2024**, and the attack happened in **August 2025**. Something
+    published in September 2024 cannot contain news from eleven months later. That fact *is* official.
+  - **Then we did better than arguing — we tested it.** We asked the AI directly about the attack.
+    It has never heard of it. Asked who "Scattered Lapsus$ Hunters" are — the hackers who were in
+    every British newspaper — it guessed they might be *"a fan community, a fictional universe, or
+    perhaps a gaming group."* Asked whether the government gave JLR a rescue loan, it said no.
+    (It did.) We saved the whole conversation as evidence.
+  - **A control check makes it count.** A machine that answers nothing proves nothing — so we also
+    asked things it *should* know. It explained the 2017 WannaCry attack fine and correctly named
+    Tata as JLR's owner. So the blanks are genuine ignorance, not a machine refusing to talk.
+
+- **A warning about this AI, worth knowing before you trust any of its answers.** We asked it to
+  describe a ransomware attack we **invented** — one that never happened. It correctly said the event
+  didn't exist… and then wrote two pages of confident detail about it anyway, complete with a made-up
+  date. It also invented two JLR factories that don't exist. **This machine sounds equally certain
+  whether it knows something or not.** That's why we only score its yes/no answers and ignore its
+  explanations, and why we ask it everything five times.
+
+- **We got the Reddit conversations.** 5,670 comments from seven communities across September to
+  November 2025. Two useful discoveries:
+  - **r/JaguarLandRover doesn't exist.** It was in the plan for months. We swapped in the real
+    Jaguar and Land Rover owner communities, which you approved.
+  - **Searching for the word "JLR" would have been a disaster.** In a typical discussion thread about
+    the attack, only **9 comments in 100** actually contain the letters "JLR" — everyone else is
+    replying to the conversation. So we grabbed **whole conversations**, not matching comments, and
+    kept ~91% of the discussion that keyword searching would have thrown away.
+
+- **We narrowed 5,670 comments down to 150 for you to read.** Most of the cut is ordinary car-owner
+  chatter from the Jaguar and Land Rover communities that mentions the brand but not the attack.
+  The 150 are spread evenly across the four time periods, picked by a fixed random rule so nobody can
+  say they were hand-picked, and shuffled so you don't read them in date order (which would let the
+  story drift your judgement as you go).
+
+- **You now have a purpose-built tool for the reading job.** `labelling/label.html` — open it in your
+  browser, offline. One comment at a time, buttons for each judgement, saves as you go. Everything
+  starts at "none", so you only click what actually applies — which is both faster and matches the
+  rulebook's "if unsure, choose none". It also hides the date until *after* you've decided whether a
+  comment is on-topic, so knowing "this is bailout season" can't nudge you.
+
+- **Where this leaves you:** the questions are locked, the AI is installed and proven ignorant of the
+  attack, and the reading list is sitting on your disk. **Your next hour: open the tool and label the
+  first 30 comments** — that's the practice round.
 
 ### 10 Aug 2026 — Session 7: "No keys are coming. Here's how we finish anyway."
 - **In plain words:** Coming back to the project, the situation was unchanged: **the API keys
@@ -251,24 +326,30 @@ mostly *reading and labelling real data*, then writing.
 
 ## What's next (the short version)
 
-The foundation is **complete**: news data ✅, Reddit rulebook ✅, starting briefing ✅, scoring rule ✅,
-"can-it-be-guessed?" check ✅. Nothing left on the foundation needs money or permission.
+The foundation is **complete and locked**: news data ✅, Reddit rulebook ✅, starting briefing ✅
+(sources pinned and archived), scoring rule ✅, "can-it-be-guessed?" check ✅, **38 questions FROZEN**
+✅, Reddit conversations downloaded and narrowed to a 150-comment reading list ✅, laptop AI installed
+and proven not to know about the attack ✅.
 
-**The remaining work, in order:**
+**What's left splits cleanly into your work and Claude's work.**
 
-1. **Start the Reddit download — today.** It's the bottleneck; everything downstream waits on it.
-2. **Lock the questions** (about half a day): tidy 3 wording flags, pin the exact news-article links
-   for the briefing, choose the AI model (decided: the small offline Qwen2.5), then stamp the file
-   **FROZEN** with the date. That timestamp is what proves we wrote the questions before seeing any
-   results.
-3. **Find the answers.** Two jobs running side by side:
-   - **Gaith:** the official-statements answers — 13 questions, resolved from dated press releases,
-     union statements and parliament records. Self-contained, web only.
-   - **Both of you:** read and label ~300 real Reddit comments, with about 60 labelled by *both* of
-     you separately so we can report how much you agree. This answers 22 of the 38 questions and is
-     the single biggest job left.
-4. **Run the free laptop AI** on the same briefing and the same 38 questions, five times, and score it.
-5. **Rewrite the paper** — fix the two errors we found in our own draft, add the results, and write an
-   honest limitations section saying exactly what we did and didn't run.
+### Yours — about 10 hours, spread over the days you have
+
+1. **Label the 30 practice comments** (~1 h). Open `labelling/label.html`. Export when done.
+   This is the next thing to do, and nothing else waits on anything else.
+2. **Label the remaining 120** (~4 h). Break it up however suits you.
+3. **Re-label 50 of them, at least two days later** (~1 h). Don't look at your first answers.
+   This is what replaces having a second person.
+4. **Read and correct the paper draft** (~3 h). Claude writes it; you make it yours and check
+   every claim is one you'd defend.
+
+### Claude's — everything else
+
+- The **official-statements answers** (13 questions) — this was Gaith's job.
+- Turning your labels into the **22 Reddit-based answers**, plus the agreement statistics.
+- Running the **laptop AI** on the same briefing and same 38 questions, five times, and scoring it.
+- Every table, the confusion matrix, the run-to-run variation.
+- Checking every reference, cleaning the repo for release, and drafting the rewrite —
+  including the honest limitations section about what was and wasn't run.
 
 **Full schedule with hours: `TIMELINE.md`. Full explanation of anything above: `HANDBOOK.md`.**

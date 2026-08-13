@@ -127,23 +127,32 @@ pole; statement archive in parallel) → **(3)** run + score the **local** singl
 > One short summary of where we are, **overwritten each session** (do not append here —
 > the full dated history lives in **`STATUS_LOG.md`**).
 
-**As of 2026-08-10 (session 7) — ROUTE CHANGE + full onboarding documentation.**
-Keys never arrived → **committed to the no-API route** (see Key constraints above and `HANDBOOK.md`
-Part 7). Wrote two new onboarding documents: **`HANDBOOK.md`** (complete from-scratch explainer for
-the team and any new collaborator — AI basics through to every design decision and finding) and
-**`TIMELINE.md`** (≈55 h of work remaining, 10 days, day-by-day schedule + cut order + solo
-fallback). `PLAN.md` rewritten around the no-API route with MiroFish/Scenario A/realism/emergent
-explicitly cut.
+**As of 2026-08-13 (session 8) — 🔒 INSTRUMENT FROZEN · Reddit data in · ready to code.**
 
-**Freeze gate:** ✔ gdeltdoc · ✔ Reddit codebook · ✔ discrimination check ·
-~ trigger corpus (awaits URL-pin) · ~ extraction rule ([DECISION 1/2] to settle;
-[3]/[3b] now specified-not-executed).
-**Still open:** pin model (→ `qwen2.5:7b-instruct`; ✅ cutoff verified 2026-08-13 — cite the
-Sep 2024 *release date*, no official cutoff exists) · reconcile 3 codebook
-instrument-naming flags into `jlr_claims.md` · URL-pin the trigger corpus · then flip to FROZEN v1.0.
+**The project is now SOLO.** Gaith never contributed and is unresponsive; Abdul Karim is in final
+exams. → No inter-coder κ: use the pre-planned **test–retest** fallback (recode ~50 comments ≥48 h
+later, report intra-coder agreement, state as a limitation). A **40-comment double-coding packet** is
+held ready if Abdul Karim frees up an hour — that alone restores a real κ. Sample cut **300 → 150**.
 
-**Critical path (start today):** download the Reddit dumps — nothing else on the chain can start
-without them. In parallel: freeze the instrument, hand the statement archive (E/F/G2/G3) to Gaith,
-and install Ollama for the local baseline.
+**🔒 FROZEN v1.0** — `taxonomies/jlr_claims.md` + `jlr_trigger_corpus.md`, commit **`04262e5`**.
+That commit timestamp *is* the pre-registration evidence. Decision record:
+**`taxonomies/freeze_packet.md`**. All 8 freeze decisions applied; notable ones: D1/H1 share one topic
+bucket (**not independent** — say so in the paper) · r/JaguarLandRover doesn't exist → r/Jaguar +
+r/landrover · D4's denominator restated (r/UKJobs = 1 pool comment) as a disclosed deviation ·
+baseline = strong variant (a), n=5 majority, ties→No · trigger sources pinned to B1-dated archives.
+
+**⚠️ Leakage claim rebuilt.** "Qwen2.5 cutoff late 2023" has a **broken citation chain** — no official
+cutoff exists (`docs/model_cutoff_verification.md`). Now rests on the **Sep 2024 release date**, and is
+corroborated empirically: **`data/baseline/LEAKAGE_PROBE.md`** — 0/5 target probes showed incident
+knowledge, 3/3 controls answered. ⚠️ The decoy probe showed the model **confabulates fluently** when it
+lacks knowledge → score the Yes/No label only, never the `evidence` string.
+
+**Data ready.** 474 threads / **5,670 comments** pulled via the Arctic Shift API →
+**1,143 codeable pool** → **150 sampled**, band-stratified (37–39 each), seed `20260813`.
+Ollama 0.32.9 + `qwen2.5:7b-instruct` installed and working.
+
+**Critical path — Sayed's next action:** open **`labelling/label.html`** and code the **30-comment
+pilot** (~1 h), then export. Everything after that is mine: codebook → v0.2, the remaining 120,
+κ/test–retest, the statement archive (13 claims), the baseline run, scoring, and the paper draft.
 
 **Full session-by-session history:** see **`STATUS_LOG.md`**.
