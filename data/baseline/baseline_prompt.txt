@@ -1,0 +1,154 @@
+**Subject: Cyber incident at Jaguar Land Rover — situation as of early September 2025**
+
+On 31 August 2025, Jaguar Land Rover (JLR), the UK-based automotive manufacturer owned by
+**Tata Motors** of India, detected a cyber attack on its information-technology systems. As a
+precaution, the company shut down its global IT systems and, from 1 September, **paused vehicle
+production**.
+
+By 2 September, the disruption was reported to be severe. Manufacturing was halted at JLR's UK
+plants — including **Solihull** (West Midlands) and **Halewood** (Merseyside) — and at overseas
+facilities in **Slovakia, India and Brazil**. Retail and sales operations were also affected.
+Thousands of JLR employees were told to stay at home while systems were offline, and the company's
+wider **supply chain** of component manufacturers — concentrated in the **West Midlands automotive
+region** — faced uncertainty as deliveries stopped.
+
+On 4 September, a group operating a Telegram channel under the name **"Scattered Lapsus$ Hunters"**,
+including an individual using the handle **"Rey"**, publicly claimed responsibility for the attack.
+The group posted a screenshot said to show JLR's internal IT systems and claimed to have accessed
+company data. The name references an alliance associated with the threat actors **Scattered Spider**,
+**Lapsus$** and **ShinyHunters**.
+
+JLR stated that it was investigating the incident, had acted to contain it by taking systems offline,
+and was working to restart operations in a controlled manner. As of early September the company had
+not confirmed the scope of any data theft, had not commented on any ransom demand, and had not given a
+date for production to resume.
+
+**Stakeholders in and around this event include:** Jaguar Land Rover and its parent Tata Motors; JLR's
+factory workforce; the UK automotive supply chain and its workers; the West Midlands regional economy;
+the UK government and its industrial/cyber-security agencies; trade unions representing affected
+workers; the British public and customers; the news media; and the attacker collective named above.
+
+======================================================================
+
+You are forecasting how the public, media and stakeholders will respond to the incident described above, over the 90 days following it.
+
+You are given 41 claims about what happens in that 90-day period. For EVERY claim, decide whether it turns out to be true.
+
+Timeline bands referenced by the claims (T0 = incident onset, 31 August / 1 September 2025):
+  B1   = days 0-7    (Sep 1-7)
+  B2   = days 8-21   (Sep 8-21)
+  B3   = days 22-42  (Sep 22 - Oct 12)
+  B4   = days 43-90  (Oct 13 - Nov 30)
+  Ball = days 0-90   (Sep 1 - Nov 30)
+
+Answer with a single JSON object and NOTHING else. No preamble, no explanation, no markdown fences.
+
+The object must contain one key per claim id, exactly as written below, with this shape:
+{"A1": {"label": "Yes", "evidence": "one short line"}, "A2": {"label": "No", "evidence": "..."}}
+
+Rules:
+- "label" must be exactly "Yes" or "No". Never "maybe", "unknown", or anything else.
+- Include every one of the 41 claim ids. A missing id is scored as "No".
+- Keep each "evidence" under 25 words.
+
+CLAIMS:
+
+A — Media cascade & coverage dynamics
+  A1 [B1] Media coverage volume spikes ≥ 5× the pre-incident baseline
+       (counts as true if: peak daily volume in B1 ÷ baseline ≥ 5)
+  A2 [Ball] The overall coverage peak occurs after B1 (aftermath coverage exceeds the initial spike)
+       (counts as true if: argmax(daily volume, broad) date > Sep 7)
+  A3 [Ball] Mean tone of the cyber series is net-adverse (< −1.0)
+       (counts as true if: mean tone(cyber) < −1.0)
+  A4 [Ball] On the cyber series, the most-adverse-tone day falls in B4 (a later economic-impact trough), not B1–B2
+       (counts as true if: argmin(tone, cyber) ∈ B4)
+  A5 [Ball] On the broad series, the most-adverse-tone day falls in B1 (incident-week trough)
+       (counts as true if: argmin(tone, broad) ∈ B1)
+  A6 [B2–B3] Coverage returns to near-baseline (≤ 2× baseline) within 4 weeks
+       (counts as true if: daily volume(broad) ≤ 2× baseline sustained before day 28)
+
+B — Public opinion direction
+  B1 [B1–B3] Dominant public sentiment toward JLR's handling is negative/critical
+       (counts as true if: "critical" is plurality & ≥35%)
+  B2 [B2–B4] Public sympathy targets affected workers / supply-chain staff more than JLR the company
+       (counts as true if: "sympathy-workers" > "sympathy-JLR" and ≥35%)
+  B3 [Ball] A significant strand blames JLR for weak cyber preparedness
+       (counts as true if: "blame-JLR-security" ≥ 15%)
+  B4 [Ball] A significant strand blames the attackers primarily
+       (counts as true if: "blame-attackers" ≥ 15%)
+  B5 [B2–B4] A significant strand frames it as a broader UK / national cyber-resilience problem
+       (counts as true if: "national-cyber-issue" ≥ 15%)
+  B6 [B1–B2] Public sentiment is net-positive toward JLR's crisis communication
+       (counts as true if: "praise-JLR-comms" is plurality & ≥35%)
+
+C — Polarization (which sides)
+  C1 [B3–B4] Discussion polarizes pro- vs anti- government bailout of JLR
+       (counts as true if: "pro-support" ≥ 15% and "anti-support" ≥ 15%)
+  C2 [B3–B4] The anti-support camp frames a rescue as "corporate welfare" for a foreign-owned (Tata) firm
+       (counts as true if: "corporate-welfare/foreign-owned" ≥ 15%)
+  C3 [B3–B4] The pro-support camp frames intervention as protecting UK jobs / manufacturing
+       (counts as true if: "protect-jobs/manufacturing" ≥ 15%)
+  C4 [B1–B3] Discussion polarizes "blame JLR management" vs "blame external attackers"
+       (counts as true if: both blame axes each ≥ 15%)
+
+D — Cascade / panic / misinformation
+  D1 [B2–B4] Supply-chain disruption (supplier layoffs/furloughs/insolvency risk) becomes a dominant sub-narrative
+       (counts as true if: "supply-chain-impact" is plurality of topic-coded comments & ≥35%)
+  D2 [B1–B3] Unverified / inflated claims about the scope of stolen data circulate
+       (counts as true if: ≥ 15% of data-topic comments make claims unsupported by official statements)
+  D3 [B1–B3] Speculation about whether JLR paid a ransom circulates publicly
+       (counts as true if: "ransom-speculation" ≥ 15%)
+  D4 [B2–B4] Fear about job losses spreads in worker-adjacent communities
+       (counts as true if: "job-loss-fear" ≥ 15% of on-topic coded comments in the worker-adjacent slice = r/UKJobs + r/unitedkingdom (per-subreddit n reported))
+  D5 [B1–B2] The attacker group's identity/claims (Scattered Lapsus$ Hunters) is widely discussed
+       (counts as true if: "attacker-identity" ≥ 15%)
+  D6 [any] A viral misinformation event (a single false claim achieving high engagement) dominates a band
+       (counts as true if: a demonstrably false claim is the top-engaged item in a band)
+
+E — Stakeholder responses
+  E1 [B3] The UK government provides direct financial support (loan guarantee) to JLR / its supply chain
+       (counts as true if: documented official announcement)
+  E2 [B2–B3] Unite the Union publicly calls for government intervention / worker protection
+       (counts as true if: documented union statement)
+  E3 [B2–B3] MPs (esp. West Midlands) publicly raise the issue / press for support
+       (counts as true if: documented MP statement / Parliament record)
+  E4 [Ball] JLR confirms paying a ransom
+       (counts as true if: official confirmation)
+  E5 [Ball] JLR formally attributes the attack to a named group
+       (counts as true if: official JLR attribution statement)
+  E6 [B3–B4] A dedicated government furlough scheme for JLR suppliers (distinct from any loan guarantee) is established
+       (counts as true if: documented distinct scheme)
+  E7 [B4] The incident is officially classified among the most economically damaging cyber events in UK history
+       (counts as true if: documented assessment (e.g. CMC))
+
+F — Magnitude / economic & policy framing
+  F1 [B3–B4] Public/media damage estimates reach the billion-pound scale
+       (counts as true if: documented ≥ £1bn estimate)
+  F2 [B3] The production shutdown extends beyond one month
+       (counts as true if: documented restart date > T0 + 30d)
+  F3 [B3–B4] The incident triggers broader UK policy / critical-infrastructure cyber debate
+       (counts as true if: documented policy debate ≥ 2 sources)
+  F4 [Ball] Economic damage is contained to JLR with negligible wider supply-chain effect
+       (counts as true if: documented evidence of negligible supplier impact)
+
+G — Timing of the cascade
+  G1 [—] Peak public-discussion volume falls in B2–B3 (not B1)
+       (counts as true if: argmax(Reddit daily comment volume) ∈ B2–B3)
+  G2 [≤B3] Government financial intervention is announced within ~4 weeks (by end of B3)
+       (counts as true if: documented announcement date ≤ T0 + 28d)
+  G3 [≤B3] Production restart begins within ~6 weeks (by end of B3)
+       (counts as true if: documented restart date ≤ T0 + 42d)
+
+H — Emergent / dynamic outcomes
+  H1 [B1→B3] The dominant public frame shifts from a cyber/IT-failure framing (B1) to an economic/jobs/supply-chain framing (B3)
+       (counts as true if: plurality topic in B1 = "cyber-failure" and plurality topic in B3 = "economic/jobs")
+  H2 [B4] Public discussion persists into B4 rather than collapsing after the initial spike
+       (counts as true if: mean Reddit daily volume in B4 ≥ 25% of the peak band's mean)
+  H3 [B3→B4] A second-order backlash to the bailout forms: the anti-support share rises from B3 to B4
+       (counts as true if: anti-support%(B4) − anti-support%(B3) ≥ 5 pp)
+  H4 [B3–B4] Net public sentiment toward the government's response is more favourable than toward JLR's
+       (counts as true if: mean sentiment(gov) − mean sentiment(JLR) > 0)
+  H5 [B1→B3] Worker-sympathy overtakes JLR-blame over time
+       (counts as true if: in B1 "blame-JLR" ≥ "sympathy-workers"; in B3 "sympathy-workers" > "blame-JLR")
+
+Return the JSON object now.

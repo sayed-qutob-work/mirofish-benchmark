@@ -2,7 +2,7 @@
 Single-model baseline runner — Scenario B (JLR).
 
 Executes the baseline defined by the frozen instrument: one directly-prompted LLM is given the
-trigger corpus and the 38 claims, and answers each one Yes/No. This is [DECISION 1] variant (a),
+trigger corpus and the 41 claims, and answers each one Yes/No. This is [DECISION 1] variant (a),
 the "strong baseline" — the model is handed the exam paper, making it the toughest cheap competitor
 a multi-agent system would have to beat.
 
@@ -62,7 +62,7 @@ OLLAMA_EXE = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "Ollam
 
 SEEDS = [101, 102, 103, 104, 105]      # fixed -> reproducible; distinct -> genuinely different samples
 TEMPERATURE = 0.7
-NUM_PREDICT = 6000                     # 38 claims x ~60 tokens + slack; truncation would read as "No"
+NUM_PREDICT = 6000                     # 41 claims x ~60 tokens + slack; truncation would read as "No"
 
 CATEGORY_TITLES = {
     "A": "Media cascade & coverage dynamics", "B": "Public opinion direction",
@@ -190,17 +190,35 @@ def ensure_server():
     return False
 
 
-def generate(prompt, seed):
+def generate(prompt, seed, attempts=3):
+    """One sample, retrying if the local server drops the connection.
+
+    A 7B model on a 16 GB / 4 GB-VRAM laptop competing with a browser will occasionally take the
+    Ollama server down mid-generation (observed: RemoteDisconnected on the 4th sample of a 5-sample
+    run). Retrying with a server restart costs minutes; losing the whole run costs half an hour.
+    The seed is unchanged across retries, so a successful retry is the same sample it would have
+    been — reproducibility is not weakened by the recovery.
+    """
     body = json.dumps({
         "model": MODEL, "prompt": prompt, "stream": False,
         "options": {"temperature": TEMPERATURE, "seed": seed, "num_predict": NUM_PREDICT},
     }).encode()
-    req = urllib.request.Request(HOST + "/api/generate", data=body,
-                                 headers={"Content-Type": "application/json"})
-    t0 = time.time()
-    with urllib.request.urlopen(req, timeout=3600) as r:
-        data = json.load(r)
-    return data.get("response", ""), round(time.time() - t0, 1)
+    for attempt in range(attempts):
+        req = urllib.request.Request(HOST + "/api/generate", data=body,
+                                     headers={"Content-Type": "application/json"})
+        t0 = time.time()
+        try:
+            with urllib.request.urlopen(req, timeout=3600) as r:
+                return json.load(r).get("response", ""), round(time.time() - t0, 1)
+        except Exception as e:
+            if attempt == attempts - 1:
+                raise
+            print(f"\n      ({type(e).__name__} after {round(time.time()-t0)}s; "
+                  f"restarting server and retrying seed {seed})", end="", flush=True)
+            time.sleep(10)
+            ensure_server()
+            time.sleep(5)
+    raise RuntimeError("unreachable")
 
 
 def parse_labels(text, ids):
@@ -261,6 +279,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="print the prompt, call nothing")
     ap.add_argument("--n", type=int, default=len(SEEDS), help="samples (default 5, the frozen value)")
+    ap.add_argument("--regenerate", action="store_true",
+                    help="ignore cached raw responses and call the model again")
     args = ap.parse_args()
 
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -283,9 +303,18 @@ def main():
     samples = []
     for k, seed in enumerate(seeds, 1):
         print(f"  sample {k}/{len(seeds)} (seed {seed}) ...", end="", flush=True)
-        text, secs = generate(prompt, seed)
-        with open(os.path.join(OUT_DIR, f"baseline_raw_{seed}.txt"), "w", encoding="utf-8") as f:
-            f.write(text)
+        raw_path = os.path.join(OUT_DIR, f"baseline_raw_{seed}.txt")
+        # Resume: a completed sample is deterministic given (model, prompt, seed, temperature), so
+        # reusing its saved output is identical to regenerating it — and a crashed run does not
+        # cost the samples that already succeeded. --regenerate forces a fresh call.
+        if os.path.exists(raw_path) and not args.regenerate:
+            text = read(raw_path)
+            secs = 0.0
+            print(" [cached]", end="")
+        else:
+            text, secs = generate(prompt, seed)
+            with open(raw_path, "w", encoding="utf-8") as f:
+                f.write(text)
         labels, evid, missing, diag = parse_labels(text, ids)
         yes = sum(1 for v in labels.values() if v == "Yes")
         malformed = diag["sequential_renumbering"] or len(missing) > len(ids) // 4
@@ -304,6 +333,35 @@ def main():
 
     unstable = [c for c in ids if 0 < votes[c]["yes"] < len(samples)]
 
+    # A malformed sample votes "No" on every claim, so it registers as disagreement everywhere and
+    # inflates the instability count toward 100%. The consistency dimension has to be measured on
+    # samples the model actually answered, or it measures the parser, not the model.
+    wf_samples = [s for s in samples if not s["malformed"]]
+    unstable_wf = [c for c in ids
+                   if 0 < sum(1 for s in wf_samples if s["labels"][c] == "Yes") < len(wf_samples)] \
+        if len(wf_samples) > 1 else []
+
+    # SENSITIVITY (secondary, never the headline). A malformed sample contributes "No" to all 41
+    # claims under the frozen rule, so it pushes every vote toward No — a claim then needs 3 of the
+    # 4 well-formed samples rather than 3 of 5. Recomputing over well-formed samples only shows how
+    # much of the result is that artefact rather than the model's position. The frozen rule stays
+    # the reported figure; this is disclosed alongside it, never in place of it.
+    wf = [s for s in samples if not s["malformed"]]
+    sensitivity = None
+    if wf and len(wf) < len(samples):
+        alt = {}
+        for cid in ids:
+            y = sum(1 for s in wf if s["labels"][cid] == "Yes")
+            alt[cid] = "Yes" if y > len(wf) / 2 else "No"
+        sensitivity = {
+            "note": "SECONDARY. Majority over well-formed samples only. The frozen rule "
+                    "(all samples, missing->No) is the reported result; this quantifies how much "
+                    "the malformed sample(s) moved it.",
+            "n_wellformed": len(wf), "seeds": [s["seed"] for s in wf],
+            "predictions": alt,
+            "differs_on": sorted(c for c in ids if alt[c] != predictions[c]),
+        }
+
     with open(os.path.join(OUT_DIR, "baseline_samples.json"), "w", encoding="utf-8") as f:
         json.dump({"model": MODEL, "temperature": TEMPERATURE, "seeds": seeds,
                    "prompt_sha256_16": digest, "samples": samples}, f, indent=2, ensure_ascii=False)
@@ -315,17 +373,35 @@ def main():
             "vote_rule": "majority of n samples; ties -> No; missing id -> No",
             "prompt_sha256_16": digest,
             "predictions": predictions, "votes": votes,
+            "malformed_samples": [s["seed"] for s in samples if s["malformed"]],
+            "sensitivity_wellformed_only": sensitivity,
         }, f, indent=2)
 
-    write_report(prompt, digest, ids, samples, predictions, votes, unstable)
+    write_report(prompt, digest, ids, samples, predictions, votes, unstable, sensitivity, unstable_wf)
     yes = sum(1 for v in predictions.values() if v == "Yes")
     print(f"\n  final: {yes} Yes / {len(ids) - yes} No")
     print(f"  run-to-run unstable claims: {len(unstable)}/{len(ids)} — {', '.join(unstable) or 'none'}")
     print(f"  -> {os.path.abspath(OUT_DIR)}")
 
 
-def write_report(prompt, digest, ids, samples, predictions, votes, unstable):
+def write_report(prompt, digest, ids, samples, predictions, votes, unstable,
+                 sensitivity=None, unstable_wf=None):
     n = len(samples)
+    sens_block = ""
+    if sensitivity:
+        d = sensitivity["differs_on"]
+        sens_block = f"""
+## Sensitivity: excluding malformed samples *(secondary — not the reported result)*
+
+Recomputing the majority over the **{sensitivity['n_wellformed']} well-formed** samples
+(seeds {sensitivity['seeds']}) changes **{len(d)} of {len(ids)}** claims:
+{', '.join(d) if d else 'none'}.
+
+The reported result remains the frozen rule — majority over all {n} samples, missing → No. This
+table exists so the effect of the malformed sample is visible rather than buried: it contributes
+"No" to every claim, so it can only ever push the result toward No. If a claim flips here, the
+headline label for it is partly an artefact of a formatting failure, not a forecast.
+"""
     rows = "\n".join(
         f"| {c} | {votes[c]['yes']}/{n} | **{predictions[c]}** |"
         f"{' ⚠️ split' if c in unstable else ''} |" for c in ids)
@@ -335,6 +411,9 @@ def write_report(prompt, digest, ids, samples, predictions, votes, unstable):
         f"{'⚠️ renumbered ids' if s['diagnostics']['sequential_renumbering'] else 'ok'} |"
         for s in samples)
     pct = 100 * len(unstable) / len(ids)
+    nwf = len([s for s in samples if not s["malformed"]])
+    pctwf = 100 * len(unstable_wf or []) / len(ids)
+    wflist = ", ".join(unstable_wf or []) or "none"
     bad = [s for s in samples if s["malformed"]]
     validity = f"""
 ## ⚠️ Response validity — read this before the numbers
@@ -379,17 +458,26 @@ from the pre-registered instrument. The exact text is saved as `baseline_prompt.
 
 ## Run-to-run consistency
 
-**{len(unstable)} of {len(ids)} claims ({pct:.0f}%) changed answer across the {n} samples.**
+| Measured over | Claims that changed answer |
+|---|---|
+| All {n} samples | {len(unstable)} of {len(ids)} ({pct:.0f}%) |
+| **Well-formed samples only ({nwf})** | **{len(unstable_wf or [])} of {len(ids)} ({pctwf:.0f}%)** — the figure to report |
+
+**The well-formed figure is the consistency measurement.** A malformed sample votes "No" on every
+claim, so including it registers disagreement everywhere and inflates instability toward 100% — that
+number measures the output format, not the model's stability.
 
 This is the consistency dimension, partially recovered. The MiroFish multi-seed consistency test was
 cut with the runs; this measures the same property for the baseline — how much of its answer is
-stable belief and how much is sampling noise. Claims marked ⚠️ below are where the model does not
-hold a settled position.
+stable belief and how much is sampling noise.
+
+Unstable across well-formed samples: {wflist}
 
 Read it alongside the leakage probe's decoy finding: this model produces fluent, confident text with
 no knowledge behind it. A claim that flips across seeds was never a forecast, whatever the evidence
 string said.
 
+{sens_block}
 ## Final predictions (majority vote)
 
 | Claim | Yes votes | Prediction | |

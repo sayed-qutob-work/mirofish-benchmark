@@ -103,6 +103,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--predictions", default=PRED_PATH)
     ap.add_argument("--name", default="single-model baseline")
+    # Distinct outputs per run, so scoring a second system or a sensitivity variant cannot
+    # silently overwrite the primary result.
+    ap.add_argument("--out-prefix", default="",
+                    help="prefix for scores.json / SCORES.md, e.g. 'wellformed_'")
     args = ap.parse_args()
 
     gt, unresolved = parse_ground_truth(GT_PATH)
@@ -156,9 +160,10 @@ def main():
         "ground_truth_balance": {"true": sum(1 for c in scored if gt[c]),
                                  "false": sum(1 for c in scored if not gt[c])},
     }
-    with open(os.path.join(OUT_DIR, "scores.json"), "w", encoding="utf-8") as f:
+    prefix = args.out_prefix
+    with open(os.path.join(OUT_DIR, f"{prefix}scores.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, indent=2)
-    write_report(result, gt, pred, scored)
+    write_report(result, gt, pred, scored, prefix)
 
     print(f"{args.name} — scored on {len(scored)} resolved claims "
           f"({len(unresolved)} still unresolved)")
@@ -170,10 +175,10 @@ def main():
         print(f"  strong discriminators ({len(strong)}): "
               f"accuracy {disc['strong_discriminators']['accuracy']}  "
               f"vs guessable {disc['guessable_remainder']['accuracy']}")
-    print(f"  -> {os.path.join(OUT_DIR, 'scores.json')}")
+    print(f"  -> {os.path.join(OUT_DIR, prefix + 'scores.json')}")
 
 
-def write_report(r, gt, pred, scored):
+def write_report(r, gt, pred, scored, prefix=""):
     o, an, ay = r["overall"], r["trivial_baselines"]["always_no"], r["trivial_baselines"]["always_yes"]
     beats = o["accuracy"] > max(an["accuracy"], ay["accuracy"])
 
@@ -288,7 +293,7 @@ two rows next to the headline is what stops the headline being read as more than
 - `evidence` strings from the model are never consulted. The leakage probe showed this model
   confabulates fluently; only the label is scored.
 """
-    with open(os.path.join(OUT_DIR, "SCORES.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT_DIR, f"{prefix}SCORES.md"), "w", encoding="utf-8") as f:
         f.write(md)
 
 

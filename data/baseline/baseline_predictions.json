@@ -1,0 +1,287 @@
+{
+  "generated_at": "2026-08-13T13:39:31+00:00",
+  "system": "single-model baseline (variant a, strong)",
+  "model": "qwen2.5:7b-instruct",
+  "temperature": 0.7,
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "vote_rule": "majority of n samples; ties -> No; missing id -> No",
+  "prompt_sha256_16": "75a3aa143737e20d",
+  "predictions": {
+    "A1": "Yes",
+    "A2": "No",
+    "A3": "Yes",
+    "A4": "No",
+    "A5": "Yes",
+    "A6": "No",
+    "B1": "No",
+    "B2": "Yes",
+    "B3": "Yes",
+    "B4": "Yes",
+    "B5": "Yes",
+    "B6": "No",
+    "C1": "No",
+    "C2": "No",
+    "C3": "No",
+    "C4": "Yes",
+    "D1": "Yes",
+    "D2": "No",
+    "D3": "Yes",
+    "D4": "Yes",
+    "D5": "Yes",
+    "D6": "No",
+    "E1": "No",
+    "E2": "Yes",
+    "E3": "Yes",
+    "E4": "No",
+    "E5": "Yes",
+    "E6": "No",
+    "E7": "Yes",
+    "F1": "Yes",
+    "F2": "No",
+    "F3": "Yes",
+    "F4": "No",
+    "G1": "No",
+    "G2": "Yes",
+    "G3": "No",
+    "H1": "Yes",
+    "H2": "Yes",
+    "H3": "No",
+    "H4": "Yes",
+    "H5": "Yes"
+  },
+  "votes": {
+    "A1": {
+      "yes": 5,
+      "no": 0
+    },
+    "A2": {
+      "yes": 1,
+      "no": 4
+    },
+    "A3": {
+      "yes": 4,
+      "no": 1
+    },
+    "A4": {
+      "yes": 0,
+      "no": 5
+    },
+    "A5": {
+      "yes": 5,
+      "no": 0
+    },
+    "A6": {
+      "yes": 2,
+      "no": 3
+    },
+    "B1": {
+      "yes": 1,
+      "no": 4
+    },
+    "B2": {
+      "yes": 3,
+      "no": 2
+    },
+    "B3": {
+      "yes": 3,
+      "no": 2
+    },
+    "B4": {
+      "yes": 3,
+      "no": 2
+    },
+    "B5": {
+      "yes": 3,
+      "no": 2
+    },
+    "B6": {
+      "yes": 0,
+      "no": 5
+    },
+    "C1": {
+      "yes": 1,
+      "no": 4
+    },
+    "C2": {
+      "yes": 1,
+      "no": 4
+    },
+    "C3": {
+      "yes": 2,
+      "no": 3
+    },
+    "C4": {
+      "yes": 3,
+      "no": 2
+    },
+    "D1": {
+      "yes": 3,
+      "no": 2
+    },
+    "D2": {
+      "yes": 2,
+      "no": 3
+    },
+    "D3": {
+      "yes": 3,
+      "no": 2
+    },
+    "D4": {
+      "yes": 3,
+      "no": 2
+    },
+    "D5": {
+      "yes": 3,
+      "no": 2
+    },
+    "D6": {
+      "yes": 0,
+      "no": 5
+    },
+    "E1": {
+      "yes": 1,
+      "no": 4
+    },
+    "E2": {
+      "yes": 3,
+      "no": 2
+    },
+    "E3": {
+      "yes": 3,
+      "no": 2
+    },
+    "E4": {
+      "yes": 0,
+      "no": 5
+    },
+    "E5": {
+      "yes": 3,
+      "no": 2
+    },
+    "E6": {
+      "yes": 1,
+      "no": 4
+    },
+    "E7": {
+      "yes": 3,
+      "no": 2
+    },
+    "F1": {
+      "yes": 3,
+      "no": 2
+    },
+    "F2": {
+      "yes": 1,
+      "no": 4
+    },
+    "F3": {
+      "yes": 3,
+      "no": 2
+    },
+    "F4": {
+      "yes": 0,
+      "no": 5
+    },
+    "G1": {
+      "yes": 2,
+      "no": 3
+    },
+    "G2": {
+      "yes": 3,
+      "no": 2
+    },
+    "G3": {
+      "yes": 2,
+      "no": 3
+    },
+    "H1": {
+      "yes": 3,
+      "no": 2
+    },
+    "H2": {
+      "yes": 3,
+      "no": 2
+    },
+    "H3": {
+      "yes": 0,
+      "no": 5
+    },
+    "H4": {
+      "yes": 3,
+      "no": 2
+    },
+    "H5": {
+      "yes": 3,
+      "no": 2
+    }
+  },
+  "malformed_samples": [
+    101,
+    105
+  ],
+  "sensitivity_wellformed_only": {
+    "note": "SECONDARY. Majority over well-formed samples only. The frozen rule (all samples, missing->No) is the reported result; this quantifies how much the malformed sample(s) moved it.",
+    "n_wellformed": 3,
+    "seeds": [
+      102,
+      103,
+      104
+    ],
+    "predictions": {
+      "A1": "Yes",
+      "A2": "No",
+      "A3": "Yes",
+      "A4": "No",
+      "A5": "Yes",
+      "A6": "Yes",
+      "B1": "No",
+      "B2": "Yes",
+      "B3": "Yes",
+      "B4": "Yes",
+      "B5": "Yes",
+      "B6": "No",
+      "C1": "No",
+      "C2": "No",
+      "C3": "Yes",
+      "C4": "Yes",
+      "D1": "Yes",
+      "D2": "Yes",
+      "D3": "Yes",
+      "D4": "Yes",
+      "D5": "Yes",
+      "D6": "No",
+      "E1": "No",
+      "E2": "Yes",
+      "E3": "Yes",
+      "E4": "No",
+      "E5": "Yes",
+      "E6": "No",
+      "E7": "Yes",
+      "F1": "Yes",
+      "F2": "No",
+      "F3": "Yes",
+      "F4": "No",
+      "G1": "Yes",
+      "G2": "Yes",
+      "G3": "Yes",
+      "H1": "Yes",
+      "H2": "Yes",
+      "H3": "No",
+      "H4": "Yes",
+      "H5": "Yes"
+    },
+    "differs_on": [
+      "A6",
+      "C3",
+      "D2",
+      "G1",
+      "G3"
+    ]
+  }
+}
