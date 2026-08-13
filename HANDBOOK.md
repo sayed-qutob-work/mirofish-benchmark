@@ -97,13 +97,22 @@ Three consequences matter for us:
 Every LLM was trained on text collected up to a certain date and then frozen. That date is its
 **training cutoff** (also called the **knowledge cutoff**).
 
-- Qwen2.5 → cutoff around **late 2023**
+- Llama 4 → cutoff **August 2024** ✅ *(official Meta model card)*
+- DeepSeek-V3 → cutoff **July 2024** ⚠️ *(reported, weakly sourced)*
 - Llama 3.1 → cutoff around **December 2023**
-- DeepSeek-V3 → cutoff around **July 2024**
-- Llama 4 → cutoff around **August 2024**
+- Qwen2.5 → **no official cutoff date exists** ⚠️ — see below
 
-*(These are the numbers our paper currently states. Confirming them against the official model cards
-is still on our to-do list — see Part 9.)*
+> **⚠️ Verified 2026-08-13 — read this before citing any cutoff date.**
+> There is **no officially published knowledge cutoff for Qwen2.5**, the model we actually run. The
+> "late 2023" figure everyone repeats traces back to a GitHub issue that says nothing of the kind.
+> Neither the official model card nor the technical report states a date.
+>
+> **So we use the release date instead:** Qwen2.5 was **released September 2024**. Weights published
+> in September 2024 cannot contain news from **31 August 2025** — about **eleven months** of
+> clearance. That is officially documented, and it proves the same point.
+>
+> Full evidence chain, the exact wording to use in the paper, and the empirical probe that makes this
+> even stronger: **`docs/model_cutoff_verification.md`**.
 
 **Why this is load-bearing.** Imagine we tested MiroFish on WannaCry (the famous 2017 NHS cyberattack).
 Every model on earth has read thousands of articles about WannaCry. If the simulation "predicts" that
@@ -111,7 +120,7 @@ the NHS was disrupted and the public blamed under-investment — it did not pred
 **remembered**. That is called **data leakage** or **benchmark contamination**, and it invalidates
 the result.
 
-So we deliberately chose an event — **JLR, August 2025** — that happened *after* those cutoffs.
+So we deliberately chose an event — **JLR, August 2025** — that happened *after* the model existed.
 The model genuinely cannot know how it ended. Anything it says about it is a real forecast.
 
 This single choice is one of the paper's main claims to novelty: *we are not aware of prior
@@ -182,7 +191,7 @@ A benchmark needs four parts. Ours are:
 | Part | Ours |
 |---|---|
 | A fixed set of tasks | 2 scenarios (JLR 2025, perturbed WannaCry 2017) |
-| A fixed question set | 38 pre-registered yes/no claims |
+| A fixed question set | 41 pre-registered yes/no claims |
 | A fixed correct answer | ground truth coded from GDELT + Reddit + official statements |
 | A fixed scoring rule | the extraction rule + confusion-matrix metrics |
 
@@ -220,16 +229,16 @@ From these four counts:
 - **Precision** = TP ÷ (TP + FP) — *"When it said something would happen, how often was it right?"*
 - **Recall** = TP ÷ (TP + FN) — *"Of the things that actually happened, how many did it catch?"*
 - **F1** = the harmonic mean of the two = 2·P·R ÷ (P+R) — *one number balancing both.*
-- **Accuracy** = (TP + TN) ÷ all — *"Overall, how many of the 38 did it get right?"*
+- **Accuracy** = (TP + TN) ÷ all — *"Overall, how many of the 41 did it get right?"*
 
-**Worked example.** Suppose of our 38 claims, 20 are actually TRUE and 18 actually FALSE. A system
+**Worked example.** Suppose of our 41 claims, 21 are actually TRUE and 20 actually FALSE. A system
 predicts "Yes" on 15 claims, of which 12 are genuinely TRUE.
 
-- TP = 12, FP = 3, FN = 20 − 12 = 8, TN = 18 − 3 = 15
+- TP = 12, FP = 3, FN = 21 − 12 = 9, TN = 20 − 3 = 17
 - Precision = 12/15 = **0.80**
-- Recall = 12/20 = **0.60**
-- F1 = 2(0.80)(0.60)/(0.80+0.60) = **0.686**
-- Accuracy = (12+15)/38 = **0.711**
+- Recall = 12/21 = **0.571**
+- F1 = 2(0.80)(0.571)/(0.80+0.571) = **0.667**
+- Accuracy = (12+17)/41 = **0.707**
 
 **Why precision and recall are both needed.** A system that predicts "Yes" to everything gets recall
 1.0 and looks perfect on recall alone — but its precision collapses. A system that predicts "Yes"
@@ -244,8 +253,8 @@ system could have predicted but correctly didn't**. If the system can say anythi
 of "things it correctly didn't say" is infinite. TN is undefined. Accuracy is undefined. And
 precision becomes gameable: *predict less, look better.*
 
-**Solution:** fix the list of candidate outcomes **before** anything runs. Our 38 claims are the
-entire universe of possible predictions. Every system must answer all 38. Now TN is a real,
+**Solution:** fix the list of candidate outcomes **before** anything runs. Our 41 claims are the
+entire universe of possible predictions. Every system must answer all 41. Now TN is a real,
 countable number, and all four metrics become mathematically valid.
 
 **A crucial design consequence:** the list must deliberately contain claims we expect to be **FALSE**,
@@ -293,7 +302,7 @@ and re-code. That is why we run a **30-comment pilot first**.
 ## 2.12 The baseline — and why it decides whether the paper is interesting
 
 A **baseline** is the cheap, boring alternative you compare against. Ours: **take one ordinary LLM,
-give it the exact same starting document and the exact same 38 questions, and ask it to answer them
+give it the exact same starting document and the exact same 41 questions, and ask it to answer them
 directly.** No agents, no simulation, no graph, no Zep, seconds instead of hours, pennies instead of
 dollars.
 
@@ -305,7 +314,7 @@ reporting either outcome. That commitment is what makes the comparison honest.
 
 One more subtlety, and it produced our most important finding so far.
 
-Suppose all 38 questions were guessable from the starting briefing by simple common sense
+Suppose all 41 questions were guessable from the starting briefing by simple common sense
 ("*a company was hacked → will the media cover it a lot?* Obviously yes"). Then a cheap LLM and a
 perfect simulation would score identically, and the benchmark would measure **nothing**.
 
@@ -314,7 +323,7 @@ So a benchmark needs claims that are:
 1. **Hard to guess** from the trigger document alone, **AND**
 2. **Actually answerable** by the system under test.
 
-Only the **intersection** counts. We checked all 38 claims on both axes — that's
+Only the **intersection** counts. We checked all 41 claims on both axes — that's
 `taxonomies/discrimination_check.md`, and Part 5 reports what it found.
 
 ---
@@ -340,7 +349,7 @@ affect the scores?
 
 | Dimension                      | Plain words                                                           | How measured                                                                                           |
 | ------------------------------ | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Prediction accuracy**        | Did it get the outcomes right?                                        | Confusion matrix on the 38 claims → P/R/F1/accuracy                                                    |
+| **Prediction accuracy**        | Did it get the outcomes right?                                        | Confusion matrix on the 41 claims → P/R/F1/accuracy                                                    |
 | **Agent behaviour realism**    | Do the simulated posts look human?                                    | Blinded judges try to tell simulated posts from real ones; the judges' confusion matrix *is* the score |
 | **Emergent behaviour quality** | Did the right *phenomena* appear (echo chambers, cascades, factions)? | Checklist coded present/absent in both simulation and reality                                          |
 | **Consistency**                | Does it say the same thing if you run it again?                       | Multiple seeds; each run scored against the cross-run majority; agreement coefficients                 |
@@ -390,7 +399,7 @@ For each piece: what it is, why it exists, which file, current status.
 > **Practical note:** if time runs short, Scenario A is the first thing to cut. The paper can specify
 > it as designed-and-ready without executing it. That is already the plan (Part 9).
 
-## 4.2 The claim taxonomy — 38 yes/no claims
+## 4.2 The claim taxonomy — 41 yes/no claims
 
 **File:** `taxonomies/jlr_claims.md` (DRAFT v0.2/v0.3, **not yet frozen**).
 
@@ -471,7 +480,7 @@ first-week facts, which nonetheless names **all 9 stakeholder classes** the taxo
 widely discussed") became easy for *both* systems — it lost its discriminating power. We recorded
 that honestly rather than hiding it.
 
-## 4.4 Ground truth — three sources
+## <mark> 4.4 Ground truth — three sources </mark>
 
 ### (a) GDELT — the media side ✅ mostly done
 
@@ -547,7 +556,7 @@ physically cannot populate B2–B4; every one of those claims would come back "N
 
 ## 4.6 The discrimination check
 
-**File:** `taxonomies/discrimination_check.md` (v0.1). All 38 claims rated on two axes:
+**File:** `taxonomies/discrimination_check.md` (v0.1). All 41 claims rated on two axes:
 
 - **G = guessability** from the trigger alone — with a strict **hindsight-bias guardrail**: we
   already know what really happened, and none of that was allowed to enter the rating. The question
@@ -570,9 +579,9 @@ finding 1, for the result.
             │                               │
             └────── extraction_rule.md ─────┘
                             │
-                   38 predicted labels each
+                   41 predicted labels each
                             │
-      GDELT + Reddit + statements ──► 38 ground-truth labels
+      GDELT + Reddit + statements ──► 41 ground-truth labels
                             │
                             ▼
               confusion matrix per system
@@ -726,7 +735,7 @@ characters; and the ReACT report is a narrative synthesis, not raw behaviour.
 
 | File | What it is | Status |
 |---|---|---|
-| `jlr_claims.md` | **The 38 pre-registered claims.** Outcome-free by design. | DRAFT — Freeze gate not fully cleared |
+| `jlr_claims.md` | **The 41 pre-registered claims.** Outcome-free by design. | DRAFT — Freeze gate not fully cleared |
 | `jlr_ground_truth.md` | The **answers**, kept in a separate file. | A1–A6 resolved; the rest pending |
 | `jlr_trigger_corpus.md` | The input document fed to every system. | Drafted + verified; needs URL pinning |
 | `reddit_codebook.md` | The shared labelling rules for Reddit coding. | v0.1; needs a 30-comment pilot → v0.2 |
@@ -771,12 +780,12 @@ Why this specific choice is not a compromise but arguably *better*:
 | Requirement | How local Qwen2.5 satisfies it |
 |---|---|
 | Zero cost, no API key | Runs entirely offline. |
-| **Leakage-safe** | Qwen2.5's training cutoff is ~late 2023 — comfortably before Aug 2025. It **cannot** know how JLR ended. (Verify on the official model card — Part 9.) |
+| **Leakage-safe** | Qwen2.5 was **released September 2024** — ~11 months before the incident (31 Aug 2025), so it **cannot** know how JLR ended. ⚠️ Cite the *release date*, not a cutoff: no official Qwen2.5 cutoff date exists (verified 2026-08-13 — `docs/model_cutoff_verification.md`). |
 | Consistent with the paper | Qwen2.5 is **already named in the paper** as one of the open-weight models this class of system runs on. |
 | Reproducible for other researchers | Anyone can download the same model weights and reproduce our baseline exactly. A hosted API can silently change under you; a downloaded model cannot. |
 | Runs on consumer hardware | Target machine: quad-core i7, 16 GB RAM, 4 GB VRAM. A 7B model at 4-bit quantisation (~4.7 GB) runs, partly on CPU. Expect a few tokens/second. |
 
-**Is that fast enough?** Yes, easily — the workload is tiny. 38 claims × 5 samples = 190 short
+**Is that fast enough?** Yes, easily — the workload is tiny. 41 claims × 5 samples = 205 short
 generations, each ~60 output tokens. Estimated **1.5–2 hours total**, and it can run unattended.
 If it feels slow, fall back to `qwen2.5:3b-instruct` and say so in the paper.
 
@@ -858,7 +867,7 @@ These edits are required. Work through them in order.
 7. **A results section** with: the confusion matrix and P/R/F1/accuracy for the baseline; a
    per-category breakdown (especially: how the baseline performs on the 8 strong discriminators
    versus the guessable claims — this is the interesting number); the inter-coder reliability
-   statistic; and the final TRUE/FALSE balance of the 38 claims.
+   statistic; and the final TRUE/FALSE balance of the 41 claims.
 8. **Promote Finding 1 into a named methodological contribution.** *"Horizon–claim alignment: a
    simulation's time horizon must cover the claim bands, or the evaluation is degenerate."* We
    quantified it (8+6 discriminators → ~0). This is novel, generalisable, and costs nothing to
@@ -870,8 +879,12 @@ These edits are required. Work through them in order.
 
 ### Verification backlog (do not submit without these)
 
-11. Confirm model cutoff dates against **official model cards** (Qwen2.5 at minimum, since it is now
-    the baseline model; plus Llama 4, DeepSeek-V3 as cited).
+11. ✅ **DONE 2026-08-13** — model cutoff dates checked against the official model cards.
+    **Result: no official Qwen2.5 cutoff date exists**; the leakage claim now rests on the
+    **September 2024 release date** (~11 months' clearance) instead. Llama 4 (Aug 2024) is officially
+    sourced and fine; DeepSeek-V3 (Jul 2024) is weakly sourced — soften or drop the figure.
+    Evidence chain + paper wording: `docs/model_cutoff_verification.md`.
+    **Still to do:** run the empirical leakage probe (§4 of that file) once Ollama is installed.
 12. Verify every reference, especially **[16]** (the Cyber Monitoring Centre £1.9bn report) and the
     other references added during the review.
 
@@ -896,7 +909,7 @@ view; `PLAN.md` holds the live checkboxes.
 
 ### Stage 3 — Run and score the baseline
 - [ ] Install Ollama, pull the model, verify it runs
-- [ ] Write the baseline runner (trigger §3 + the 38 claims → strict JSON Yes/No, n=5, majority vote, ties → No)
+- [ ] Write the baseline runner (trigger §3 + the 41 claims → strict JSON Yes/No, n=5, majority vote, ties → No)
 - [ ] Run it; keep all raw outputs for the artifact
 - [ ] Write the scoring script → confusion matrix, P/R/F1/accuracy, per-category breakdown
 
@@ -923,7 +936,7 @@ view; `PLAN.md` holds the live checkboxes.
 | **Band (B1–B4)** | Our four time windows after the incident: week 1, weeks 2–3, weeks 4–6, weeks 7–13. |
 | **Benchmark** | A standard test with fixed tasks, fixed questions, fixed answers, and a fixed scoring rule. |
 | **Cascade** | Information spreading rapidly through a population. |
-| **Claim taxonomy** | Our fixed list of 38 yes/no questions. |
+| **Claim taxonomy** | Our fixed list of 41 yes/no questions. |
 | **Closed / open prediction space** | Closed = the system may only predict from a fixed list. Required for true negatives to exist. |
 | **Coding / codebook** | Reading text and assigning labels / the rulebook that says how. |
 | **Confusion matrix** | The 2×2 table of TP/FP/FN/TN. |
@@ -965,12 +978,12 @@ Welcome. Here is the fastest honest path into this project.
 **Minutes 0–15.** Read Part 1 of this handbook, then `JOURNEY.md`. You now know what we are building
 and roughly why.
 
-**Minutes 15–35.** Read `taxonomies/jlr_claims.md` — the actual 38 questions. This is the centre of
+**Minutes 15–35.** Read `taxonomies/jlr_claims.md` — the actual 41 questions. This is the centre of
 the project; everything else exists to serve it. Notice that it contains no answers. That is
 deliberate.
 
 **Minutes 35–45.** Read `taxonomies/jlr_trigger_corpus.md` §3 — the briefing every system gets. Ask
-yourself: *given only this, which of the 38 could I confidently answer?* That instinct is exactly
+yourself: *given only this, which of the 41 could I confidently answer?* That instinct is exactly
 what `discrimination_check.md` formalises.
 
 **Minutes 45–60.** Read Part 7 of this handbook (the no-keys decision) and then `TIMELINE.md`, so

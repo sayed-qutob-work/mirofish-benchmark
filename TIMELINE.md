@@ -39,7 +39,7 @@ produces a slightly smaller paper with one extra stated limitation.
 | 6 | **Label ~300 comments** — split between you, with ~60 double-labelled so we can report agreement | 10 | **split** | needs #5 |
 | 7 | **Compute agreement + resolve 22 questions** from the labels (B, C, D, G1, H) | 4 | Sayed | needs #6 |
 | 8 | **Set up the local AI** — install Ollama, download Qwen2.5, check it runs | 1 | Sayed | nothing (offline) |
-| 9 | **Write + run the yardstick test** — feed it the briefing + the 38 questions, 5 times, take the majority answer | 4 | Sayed | needs #1, #8 |
+| 9 | **Write + run the yardstick test** — feed it the briefing + the 41 questions, 5 times, take the majority answer | 4 | Sayed | needs #1, #8 |
 | 10 | **Score everything** — write the script that produces the hits-and-misses table and the final numbers | 4 | Sayed | needs #3, #7, #9 |
 | 11 | **Rewrite the paper** — the corrections + the new results + the honest limitations (full list in `HANDBOOK.md` Part 8) | 14 | Sayed | needs #10 |
 | 12 | **Check every reference + model cutoff date** | 2 | Gaith | web only |
@@ -159,7 +159,7 @@ That version is still a publishable paper. It just carries one more honest limit
 You are finished when all of these are true:
 
 - ✅ `taxonomies/jlr_claims.md` says **FROZEN**, with a date earlier than any run
-- ✅ All 38 questions have a ground-truth answer with evidence attached (or an explicit
+- ✅ All 41 questions have a ground-truth answer with evidence attached (or an explicit
   "insufficient evidence" with a reason)
 - ✅ A reliability statistic (κ, α, or test–retest) is reported for the hand-coded part
 - ✅ The local yardstick AI has been run and scored → a confusion matrix and P/R/F1/accuracy exist

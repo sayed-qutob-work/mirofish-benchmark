@@ -39,7 +39,7 @@ and everything else is absorbed.
 |---|---|---|
 | Is this even possible? | Checked the JLR attack left real, measurable traces in the news | ✅ done |
 | Understand the tool | Read how MiroFish works and what it costs to run | ✅ done |
-| Write the predictions | **38 yes/no questions LOCKED and dated** — nothing can change now | ✅ **locked 13 Aug** |
+| Write the predictions | **41 yes/no questions LOCKED and dated** — nothing can change now | ✅ **locked 13 Aug** |
 | Build the test materials | Reading-rulebook ✅ · starting briefing ✅ (sources pinned + archived) · scoring rule ✅ · "can it tell good from cheap?" check ✅ | ✅ done |
 | Get the Reddit conversations | 5,670 comments downloaded → filtered to **1,143 worth reading** → **150 picked** | ✅ done |
 | **Read and label 150 comments** | The one job only a human can do | 🟡 **your turn — start here** |
@@ -69,7 +69,7 @@ the real number back.
 
 ### 13 Aug 2026 — Session 8: "The questions are locked. The data is in. Now read."
 
-- **The big moment: we locked the 38 questions.** Up to now they were a draft anyone could tweak.
+- **The big moment: we locked the 41 questions.** Up to now they were a draft anyone could tweak.
   Now they're **frozen and saved into the project's history with a timestamp** *(pre-registration)*.
   This matters more than it sounds: it's the proof that you wrote the questions **before** you knew
   the answers. Without it, a reviewer can always suspect you shaped the questions to fit results you'd
@@ -158,9 +158,9 @@ the real number back.
 
 ### 21 Jun 2026 — Session 6: "Check the test can actually tell good from cheap"
 - **In plain words:** Before we lock the questions, I had to confirm the test isn't pointless. The worry:
-  if every one of our 38 questions can be **guessed correctly just from the starting briefing**, then a
+  if every one of our 41 questions can be **guessed correctly just from the starting briefing**, then a
   cheap simple-AI scores the same as the fancy crowd-simulator, and the whole paper proves nothing. So I
-  went through **all 38 questions** and rated each on two things: *(1)* could you guess the answer from the
+  went through **all 41 questions** and rated each on two things: *(1)* could you guess the answer from the
   briefing alone? and *(2)* can MiroFish actually answer it? A question only "earns its keep" if it's
   **hard to guess AND MiroFish can genuinely answer it** — both, not just one.
 - **The honesty trap I had to avoid:** I already *know* what really happened to JLR (it's written all over
@@ -186,7 +186,7 @@ the real number back.
 
 ### 19 Jun 2026 — Session 5c: "Write the scoring rule (and find a size problem)"
 - **In plain words:** I wrote the **exact recipe for grading** — how to turn each system's output into a
-  yes/no on every one of the 38 questions, using the *same* rule for MiroFish and for the simple-AI
+  yes/no on every one of the 41 questions, using the *same* rule for MiroFish and for the simple-AI
   yardstick so neither gets an unfair edge. Key fairness rule: **if a system never brings something up,
   that counts as "no"** — for both, equally. For MiroFish, we read its answers from the **raw record of
   what its simulated people posted** (a database), *not* from the tidy summary it writes at the end
@@ -234,7 +234,7 @@ the real number back.
 - **Technical name:** the *Reddit codebook* → `taxonomies/reddit_codebook.md`. The agreement check
   *(inter-coder reliability — Cohen's kappa / Krippendorff's alpha)* is what proves your labels aren't
   just personal opinion.
-- **Why it mattered:** this single rulebook **unblocks ~24 of the 38 questions** (everything answered
+- **Why it mattered:** this single rulebook **unblocks ~24 of the 41 questions** (everything answered
   from public discussion). I also caught **three places where the question sheet names the same thing in
   different words** (e.g. "blame JLR" vs "blame JLR's security" vs "blame management") and flagged them
   to reconcile when we lock the questions — rather than quietly guessing which was meant.
@@ -254,11 +254,11 @@ the real number back.
   which ignores those odd outliers) fixed it. This is the kind of small-but-important judgment that
   keeps a fussy reviewer from poking a hole — and it's exactly why we re-check the numbers *before*
   locking the questions. (Glossary: **mean = average; median = the typical/middle value.**)
-- **Status:** 6 of the 38 questions now have confirmed answers. One small to-do: eyeball a sample of
+- **Status:** 6 of the 41 questions now have confirmed answers. One small to-do: eyeball a sample of
   articles to confirm the "tone" reading is trustworthy.
 
 ### 19 Jun 2026 — Session 3: "Write down the predictions to grade"
-- **In plain words:** I wrote a list of **38 simple yes/no questions** about the JLR attack — e.g.
+- **In plain words:** I wrote a list of **41 simple yes/no questions** about the JLR attack — e.g.
   *Did the public sympathize with workers or blame the company? Did people split into "bail out JLR"
   vs "don't waste taxpayer money" camps? Did the government step in with money?*
 - **Technical name:** the *JLR claim taxonomy* → `taxonomies/jlr_claims.md`.
@@ -327,7 +327,7 @@ the real number back.
 ## What's next (the short version)
 
 The foundation is **complete and locked**: news data ✅, Reddit rulebook ✅, starting briefing ✅
-(sources pinned and archived), scoring rule ✅, "can-it-be-guessed?" check ✅, **38 questions FROZEN**
+(sources pinned and archived), scoring rule ✅, "can-it-be-guessed?" check ✅, **41 questions FROZEN**
 ✅, Reddit conversations downloaded and narrowed to a 150-comment reading list ✅, laptop AI installed
 and proven not to know about the attack ✅.
 
@@ -347,7 +347,7 @@ and proven not to know about the attack ✅.
 
 - The **official-statements answers** (13 questions) — this was Gaith's job.
 - Turning your labels into the **22 Reddit-based answers**, plus the agreement statistics.
-- Running the **laptop AI** on the same briefing and same 38 questions, five times, and scoring it.
+- Running the **laptop AI** on the same briefing and same 41 questions, five times, and scoring it.
 - Every table, the confusion matrix, the run-to-run variation.
 - Checking every reference, cleaning the repo for release, and drafting the rewrite —
   including the honest limitations section about what was and wasn't run.

@@ -79,7 +79,7 @@ than only in the codebook.
 
 ## Decision 4 — Baseline strength *(was [DECISION 1] in `extraction_rule.md`)*
 
-**✅ Recommend: variant (a) as primary — hand the model the 38 questions and have it answer each one.**
+**✅ Recommend: variant (a) as primary — hand the model the 41 questions and have it answer each one.**
 
 This is the *toughest cheap competitor*: if a simulation can't beat a model that was literally handed
 the exam paper, that's a real finding. If it does beat it, the result is strong.

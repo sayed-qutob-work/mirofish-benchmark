@@ -103,7 +103,7 @@ misread as a design flaw.
 
 ---
 
-## 3. Per-claim rating (all 38, both axes)
+## 3. Per-claim rating (all 41, both axes)
 
 G = guessability from trigger only (bracketing known outcomes). M = MiroFish addressability.
 **Disc?** = discriminates ⇔ (G-Low/Med) ∩ (M in-scope) ∩ (band simulated under chosen horizon).
@@ -180,7 +180,7 @@ Legend: ✔✔ strong discriminator · ✔ moderate · ~ power exists but blunte
 ## 5. Pressure-tests (treating the pre-flagged set as a hypothesis, not a conclusion)
 
 The pre-flag in `jlr_claims.md` §H/§freeze nominated **C, D2/D3/D6, H** as the discriminators. Rating all
-38 honestly *partly confirms and partly corrects* that:
+41 honestly *partly confirms and partly corrects* that:
 
 - **H — confirmed, and it's the core.** All five H-claims are G-Low ∩ M-core: frame shifts, persistence,
   second-order backlash, cross-target comparison, temporal crossover. These are exactly the dynamics a
@@ -235,7 +235,7 @@ evidence. It is a robustness nicety for the SOON phase, **not** a freeze blocker
   of the trigger corpus; reconcile the 3 codebook instrument-naming flags; settle **[DECISION 1/2/3/3b]**.
 
 ## Changelog
-- 2026-06-21 — v0.1 draft. Rated all 38 claims on G (guessability, outcomes bracketed) × M (MiroFish
+- 2026-06-21 — v0.1 draft. Rated all 41 claims on G (guessability, outcomes bracketed) × M (MiroFish
   addressability). Key findings: (1) separating power is real but **contingent on [DECISION 3] horizon** —
   collapses to ~0 under the default 3-day run; (2) **H1–H5 + G1 + D2/D6** are the strong discriminators;
   (3) **C is overclaimed** (predictable bailout frames) — H3 carries the polarisation load; **D5 is out**

@@ -81,9 +81,14 @@ Decision record: **`taxonomies/freeze_packet.md`** (8 decisions, all approved).
 ### Stage 3 — Local single-model baseline + scoring *(Methodology Step 5 + 7)*
 - [x] Install **Ollama** (0.32.9) + pull `qwen2.5:7b-instruct`. Verified offline; ~20–100 s per
       generation on this machine, fine for ~190 short generations. Fallback `:3b` unused so far.
-- [ ] Write `scripts/baseline_runner.py` — prompt = `jlr_trigger_corpus.md` §3 **verbatim** + the 38
+- [x] Write `scripts/baseline_runner.py` — prompt = `jlr_trigger_corpus.md` §3 **verbatim** + the 41
       claims; strict JSON `{claim_id: {label, evidence}}`; **n=5 samples, majority vote, ties → No**;
-      any missing id → **No**. Persist every raw output for the released artifact.
+      any missing id → **No**. Persists every raw output for the released artifact. The prompt is
+      *assembled from the frozen files at run time*, never restated in the script, so it cannot drift;
+      its sha256 is recorded with the results. Temperature **0.7** (not 0) — at 0 all five samples are
+      identical and the consistency measurement would be vacuous.
+      ⚠️ **This script caught the 38-vs-41 miscount** by refusing to run when the parsed row count
+      disagreed with the instrument's stated total.
 - [ ] Write `scripts/score.py` — confusion matrix (TP/FP/FN/TN) → precision · recall · F1 · accuracy;
       per-category breakdown; **and the key contrast: performance on the 8 strong discriminators
       (H1–H5, G1, D2, D6) vs the guessable claims.**
@@ -134,13 +139,13 @@ one minimal smoke run (small N, single platform, few rounds) purely to show the 
 - [x] Reproducibility risks → §4. Biggest: **no random seed anywhere** + non-zero temperatures.
 
 ### Instrument artifacts ✅
-- [x] `taxonomies/jlr_claims.md` — 38 claims, 8 categories, outcome-free, with coding rules.
+- [x] `taxonomies/jlr_claims.md` — 41 claims, 8 categories, outcome-free, with coding rules.
 - [x] `taxonomies/jlr_trigger_corpus.md` — B1 leakage boundary + assembled briefing + verification
       (9/9 stakeholder coverage; attacker identity confirmed public 3 Sep → safely in-trigger).
 - [x] `taxonomies/reddit_codebook.md` — multi-axis A0–A7 coding rulebook + reliability protocol.
 - [x] `taxonomies/extraction_rule.md` — binary label, symmetric silence→No, codebook reuse,
       multi-seed majority; surfaced the **72-round ≈ 3-day horizon constraint**.
-- [x] `taxonomies/discrimination_check.md` — all 38 rated on guessability × addressability.
+- [x] `taxonomies/discrimination_check.md` — all 41 rated on guessability × addressability.
       **8 strong + 6 moderate discriminators, contingent on the horizon.** C overclaimed; D5 out;
       G1 promoted; H carries the discriminating load.
 

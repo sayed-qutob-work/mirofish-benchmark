@@ -213,7 +213,18 @@ discriminating power. (Most A–G TRUEs are guessable from "carmaker hit by rans
 
 ## Count & balance
 
-**38 claims** (A:6, B:6, C:4, D:6, E:7, F:4, G:3, H:5) — within the 20–40 target. By design the set
+**41 claims** (A:6, B:6, C:4, D:6, E:7, F:4, G:3, H:5).
+
+> ⚠️ **Count corrected 2026-08-13 (arithmetic only — no claim was added, removed or altered).**
+> This file said "38 claims" from v0.2 onward while listing the breakdown above, which sums to **41**.
+> The error entered in the v0.2 changelog: category H added 5 claims to a base of **36** (A–G), not 33,
+> so the total became 41, not 38. Every downstream file inherited the wrong figure.
+> **The claim set itself has always been these 41 rows and is unchanged by this correction** — the
+> freeze is not broken, because a miscount is a description of the instrument, not part of it.
+> Detected when `scripts/baseline_runner.py` parsed the frozen file and refused to run on a mismatch.
+> The paper's "typically 20–40" phrasing should read **20–45**, or simply state the instance count.
+
+By design the set
 includes plausible-but-likely-false claims (e.g. A6, B6, D6, E4, E5, E6, F4) to populate the
 true-negative space, and an emergent category (H) to give the benchmark power to *separate* MiroFish
 from the single-model baseline. Final TRUE/FALSE balance is set by the coding protocol, recorded in
@@ -258,6 +269,10 @@ from the single-model baseline. Final TRUE/FALSE balance is set by the coding pr
 - [ ] Build the **Scenario A (perturbed WannaCry)** taxonomy as the validation baseline.
 
 ## Changelog
+- **2026-08-13 — v1.0.1 — COUNT CORRECTION: the taxonomy has 41 claims, not 38.** Arithmetic only;
+  no claim added, removed or reworded, so the freeze holds. The v0.2 changelog computed 33 + 5 = 38
+  when the A–G base was 36, giving 41. Every file that repeated "38" is corrected; `STATUS_LOG.md`
+  entries predating today are left alone as historical record.
 - **2026-08-13 — v1.0 FROZEN.** Approved via `taxonomies/freeze_packet.md` (8 decisions). Changes made
   at freeze, none of them outcome-informed: (1) the three codebook naming ambiguities resolved into
   binding definitions — incl. the disclosure that **D1 and H1 are not independent**; (2) subreddit set
