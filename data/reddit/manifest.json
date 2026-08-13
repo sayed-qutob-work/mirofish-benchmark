@@ -1,0 +1,153 @@
+{
+  "generated_at": "2026-08-13T08:40:26+00:00",
+  "source": "Arctic Shift API (https://arctic-shift.photon-reddit.com/)",
+  "window": {
+    "after": "2025-08-28",
+    "before": "2025-12-01",
+    "note": "Aug 28-31 is a pre-T0 margin, outside bands B1-B4."
+  },
+  "title_tokens": [
+    "jlr",
+    "jaguar",
+    "rover",
+    "landrover"
+  ],
+  "notes": [
+    "r/JaguarLandRover (named in PLAN.md) does not exist; r/Jaguar + r/landrover substituted.",
+    "Nothing is filtered on relevance here - see _retrieval flags on posts."
+  ],
+  "subreddits": {
+    "unitedkingdom": {
+      "posts": 23,
+      "posts_incident_relevant": 20,
+      "comments": 773,
+      "comments_from_body_sweep": 40,
+      "band_histogram": {
+        "pre-T0": 87,
+        "post-window": 1,
+        "B1": 2,
+        "B2": 109,
+        "B3": 452,
+        "B4": 122
+      },
+      "bytes": {
+        "posts": 95979,
+        "comments": 1629285
+      },
+      "thread_failures": [],
+      "body_sweep_failed_windows": 39
+    },
+    "cars": {
+      "posts": 30,
+      "posts_incident_relevant": 7,
+      "comments": 964,
+      "comments_from_body_sweep": 169,
+      "band_histogram": {
+        "pre-T0": 16,
+        "B1": 64,
+        "B2": 128,
+        "B3": 461,
+        "B4": 294,
+        "post-window": 1
+      },
+      "bytes": {
+        "posts": 105953,
+        "comments": 2047534
+      },
+      "thread_failures": [],
+      "body_sweep_failed_windows": 38
+    },
+    "cybersecurity": {
+      "posts": 15,
+      "posts_incident_relevant": 15,
+      "comments": 289,
+      "comments_from_body_sweep": 12,
+      "band_histogram": {
+        "B1": 22,
+        "B3": 218,
+        "B2": 25,
+        "B4": 24
+      },
+      "bytes": {
+        "posts": 71147,
+        "comments": 611538
+      },
+      "thread_failures": [],
+      "body_sweep_failed_windows": 39
+    },
+    "UKJobs": {
+      "posts": 0,
+      "posts_incident_relevant": 0,
+      "comments": 6,
+      "comments_from_body_sweep": 6,
+      "band_histogram": {
+        "B2": 1,
+        "B4": 5
+      },
+      "bytes": {
+        "posts": 0,
+        "comments": 13028
+      },
+      "thread_failures": [],
+      "body_sweep_failed_windows": 37
+    },
+    "CasualUK": {
+      "posts": 1,
+      "posts_incident_relevant": 0,
+      "comments": 12,
+      "comments_from_body_sweep": 11,
+      "band_histogram": {
+        "B3": 1,
+        "B1": 1,
+        "B2": 5,
+        "B4": 5
+      },
+      "bytes": {
+        "posts": 2937,
+        "comments": 28664
+      },
+      "thread_failures": [],
+      "body_sweep_failed_windows": 40
+    },
+    "Jaguar": {
+      "posts": 223,
+      "posts_incident_relevant": 18,
+      "comments": 2397,
+      "comments_from_body_sweep": 292,
+      "band_histogram": {
+        "pre-T0": 45,
+        "B4": 999,
+        "B1": 203,
+        "B2": 445,
+        "B3": 682,
+        "post-window": 23
+      },
+      "bytes": {
+        "posts": 1162847,
+        "comments": 5006596
+      },
+      "thread_failures": [],
+      "body_sweep_failed_windows": 38
+    },
+    "landrover": {
+      "posts": 182,
+      "posts_incident_relevant": 9,
+      "comments": 1229,
+      "comments_from_body_sweep": 51,
+      "band_histogram": {
+        "pre-T0": 16,
+        "B1": 92,
+        "B3": 254,
+        "B2": 214,
+        "B4": 640,
+        "post-window": 13
+      },
+      "bytes": {
+        "posts": 1178650,
+        "comments": 2537916
+      },
+      "thread_failures": [],
+      "body_sweep_failed_windows": 36
+    }
+  }
+}

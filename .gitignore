@@ -38,6 +38,9 @@ Thumbs.db
 # rather than redistributing comment text.
 data/reddit/*.jsonl
 data/reddit/download_state.json
+# The labelling tool inlines 150 comment bodies — same content, same reasoning. Regenerate with
+# `python scripts/make_labeller.py`. Coder output (the labels) is NOT ignored: that is our data.
+labelling/label.html
 !data/reddit/manifest.json
 !data/reddit/candidate_subreddit_probe.json
 !data/reddit/FINDINGS_reddit_download.md
