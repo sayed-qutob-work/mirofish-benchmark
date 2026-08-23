@@ -103,6 +103,10 @@ def main():
     ap.add_argument("--sample", type=int, default=150, help="comments to draw for coding")
     ap.add_argument("--pilot", type=int, default=30, help="pilot subset (first N of the sample)")
     ap.add_argument("--seed", type=int, default=20260813, help="fixed seed for a reproducible draw")
+    ap.add_argument("--exclude-body-sweep", action="store_true",
+                    help="drop best-effort body_sweep comments (robustness check; default: keep)")
+    ap.add_argument("--verify-ids", metavar="JSON",
+                    help="compare the rebuilt pool/sample against a committed ID manifest and exit")
     args = ap.parse_args()
 
     posts = {p["id"]: p for p in load("posts_*.jsonl")}
@@ -112,10 +116,19 @@ def main():
     relevant_threads = {pid for pid, p in posts.items() if thread_is_relevant(p)}
     print(f"  {len(relevant_threads)}/{len(posts)} threads are JLR-incident relevant")
 
-    stats = {"total": len(comments), "no_band": 0, "off_topic_thread": 0,
-             "uncodeable": {}, "kept": 0}
+    stats = {"total": len(comments), "body_sweep": 0, "no_band": 0, "off_topic_thread": 0,
+             "uncodeable": {}, "kept": 0, "exclude_body_sweep": args.exclude_body_sweep}
     pool = []
     for c in comments:
+        # RETRIEVAL-PROVENANCE. body_sweep comments are KEPT by default: they are ~10% of the
+        # corpus and are specifically the spillover discussion (JLR talk inside threads that are
+        # not about JLR) that D4 and H1 target. Their route is recorded on every pool record so a
+        # with/without robustness check is one flag away. Reproducibility is guaranteed by the
+        # committed ID manifest, not by re-executing a flaky upstream index — see the report note.
+        if args.exclude_body_sweep and \
+                (c.get("_retrieval", {}) or {}).get("route") == "body_sweep":
+            stats["body_sweep"] += 1
+            continue
         band = band_of(c["created_utc"])
         if not band:
             stats["no_band"] += 1
@@ -181,8 +194,15 @@ def main():
         c["coding_order"] = i
         c["pilot"] = i <= args.pilot
 
+    if args.verify_ids:
+        ok = verify_ids(args.verify_ids, pool, sample)
+        raise SystemExit(0 if ok else 1)
+
     write(os.path.join(IN_DIR, "coding_pool.jsonl"), pool)
     write(os.path.join(IN_DIR, "coding_sample.jsonl"), sample)
+    man = id_manifest(pool, sample, args, stats)
+    with open(os.path.join(IN_DIR, "coding_ids.json"), "w", encoding="utf-8") as f:
+        json.dump(man, f, indent=2)
     report(stats, pool, sample, args, shortfall, len(relevant_threads), len(posts))
 
     print(f"\n  sample: {len(sample)} comments (first {args.pilot} = pilot)")
@@ -202,6 +222,51 @@ def counts(rows, key):
     return dict(sorted(out.items(), key=lambda kv: -kv[1]))
 
 
+ID_FIELDS = ("id", "subreddit", "band", "created_utc", "route")
+
+
+def id_manifest(pool, sample, args, stats):
+    """The reproducibility record: comment IDs and provenance, no comment text.
+
+    The raw bodies are third-party content and are gitignored; these manifests are committed.
+    They pin the exact pool and the exact draw, so the sample can be verified years later even
+    though the upstream API is non-deterministic. Publishing IDs + codes rather than redistributing
+    text is the standard practice for Reddit corpora.
+    """
+    return {
+        "generated_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+        "seed": args.seed, "sample_size": args.sample, "pilot_size": args.pilot,
+        "exclude_body_sweep": bool(args.exclude_body_sweep),
+        "instrument": "taxonomies/jlr_claims.md (FROZEN v1.0, 2026-08-13)",
+        "counts": {"pool": len(pool), "sample": len(sample),
+                   "pool_from_body_sweep": sum(1 for c in pool if c.get("route") == "body_sweep")},
+        "pool": sorted(c["id"] for c in pool),
+        "sample": [{**{k: c.get(k) for k in ID_FIELDS},
+                    "coding_order": c["coding_order"], "pilot": c["pilot"]} for c in sample],
+    }
+
+
+def verify_ids(path, pool, sample):
+    """Compare a rebuild against a committed manifest. Reports drift instead of hiding it."""
+    with open(path, encoding="utf-8") as f:
+        ref = json.load(f)
+    ref_pool, now_pool = set(ref["pool"]), {c["id"] for c in pool}
+    ref_samp = [r["id"] for r in ref["sample"]]
+    now_samp = [c["id"] for c in sample]
+    print(f"verifying against {path} (generated {ref.get('generated_at')})")
+    print(f"  pool   : reference {len(ref_pool)}, rebuilt {len(now_pool)}")
+    print(f"           missing now: {len(ref_pool - now_pool)}, new: {len(now_pool - ref_pool)}")
+    print(f"  sample : reference {len(ref_samp)}, rebuilt {len(now_samp)}")
+    same_order = ref_samp == now_samp
+    print(f"           identical and in the same coding order: {same_order}")
+    if not same_order:
+        overlap = len(set(ref_samp) & set(now_samp))
+        print(f"           overlap: {overlap}/{len(ref_samp)} comments")
+    ok = ref_pool == now_pool and same_order
+    print("  RESULT :", "IDENTICAL" if ok else "DRIFTED — the committed manifest is authoritative")
+    return ok
+
+
 def report(stats, pool, sample, args, shortfall, rel_threads, all_threads):
     pb, sb = counts(pool, "band"), counts(sample, "band")
     ps, ss = counts(pool, "subreddit"), counts(sample, "subreddit")
@@ -214,6 +279,10 @@ def report(stats, pool, sample, args, shortfall, rel_threads, all_threads):
                        for b, v in shortfall.items())
              if shortfall else "None — every band had enough comments to fill its quota.")
     unc = "\n".join(f"| {k} | {v} |" for k, v in stats["uncodeable"].items()) or "| — | 0 |"
+    sweep_row = (f"| Body-sweep records (`--exclude-body-sweep`) | {stats['body_sweep']:,} | "
+                 "robustness check — normally 0, sweep comments are kept |\n"
+                 if stats["exclude_body_sweep"] else "")
+    n_sweep = sum(1 for c in pool if c.get("route") == "body_sweep")
 
     md = f"""# Reddit Coding Pool — Scenario B (JLR)
 
@@ -227,7 +296,7 @@ reads. The instrument was frozen (v1.0, 2026-08-13) **before** this pool was dra
 
 | Stage | Removed | Reason |
 |---|---|---|
-| Outside bands B1–B4 | {stats['no_band']:,} | pre-T0 margin or after 30 Nov — no claim covers them |
+{sweep_row}| Outside bands B1–B4 | {stats['no_band']:,} | pre-T0 margin or after 30 Nov — no claim covers them |
 | Not about the incident | {stats['off_topic_thread']:,} | thread isn't JLR-incident related *and* the comment doesn't mention it |
 | Mechanically uncodeable | {sum(stats['uncodeable'].values()):,} | see below |
 | **Kept in pool** | **{stats['kept']:,}** | |
@@ -238,6 +307,28 @@ reads. The instrument was frozen (v1.0, 2026-08-13) **before** this pool was dra
 
 {rel_threads} of {all_threads} downloaded threads were JLR-incident relevant. The rest are ordinary
 marque chat from r/Jaguar and r/landrover, which match a title token but not the incident.
+
+> **Retrieval routes and how this pool is made reproducible.** The download has two routes.
+> **Thread expansion** is deterministic — given the frozen subreddit set and date window it returns
+> the same comments on every run (verified 2026-08-19: r/unitedkingdom returned 733 for 733 after a
+> full re-pull following a machine loss). The **body sweep** is a best-effort comment full-text
+> search whose upstream index times out at random — 267 windows failed on 2026-08-13 and more on
+> 2026-08-19 — so **it does not return the same comments twice**.
+>
+> The sweep is nonetheless **kept** ({n_sweep:,} of the {stats['kept']:,} pool comments came from it).
+> It is not a random 10% of the corpus: it is specifically JLR discussion occurring *inside threads
+> that are not about JLR* — megathreads, job-market threads — which is exactly the worker-adjacent
+> spillover that **D4 and H1** are about. Dropping it would thin the evidence for those claims and
+> would remove r/UKJobs from the pool entirely.
+>
+> **Reproducibility is therefore guaranteed by the committed ID manifest, not by re-execution.**
+> `coding_pool_ids.json` and `coding_sample_ids.json` pin the exact comment IDs and are committed to
+> git; `--verify-ids` checks any rebuild against them and reports drift. This follows the standard
+> academic practice of publishing comment IDs rather than redistributing comment text. Every pool
+> record also carries its `route`, so a with/without-sweep robustness check is one flag away
+> (`--exclude-body-sweep`).
+> *(Recorded 2026-08-19 after the machine loss; the instrument was frozen 2026-08-13 and is
+> untouched by any of this.)*
 
 > **What these filters do NOT do.** They never judge what a comment *means*. The A0 on-topic gate,
 > sentiment, blame and all other axes stay human decisions per `reddit_codebook.md`. A comment can sit
@@ -275,6 +366,9 @@ stops a coder's sense of "how the story went" drifting their labels over a sessi
 - `coding_pool.jsonl` — the full filtered pool ({stats['kept']:,} comments).
 - `coding_sample.jsonl` — the {len(sample)} drawn for coding, in `coding_order`; the first
   {args.pilot} carry `pilot: true` and are the pilot round.
+- `coding_ids.json` — **committed to git.** The reproducibility record: every pool ID and the
+  full sample with its coding order, provenance only, no comment text. Verify a rebuild with
+  `python3 scripts/build_coding_pool.py --verify-ids data/reddit/coding_ids.json`.
 - `POOL_REPORT.md` — this file.
 """
     with open(os.path.join(IN_DIR, "POOL_REPORT.md"), "w", encoding="utf-8") as f:

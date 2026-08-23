@@ -31,6 +31,30 @@ Rationale and full consequences: `HANDBOOK.md` Part 7.
 
 ---
 
+## ⚠️ MACHINE LOSS — 2026-08-18: OS reinstalled, in-progress labels destroyed
+
+The Windows 11 machine was lost and rebuilt as **Fedora Linux**. Everything ever **committed
+survived** (the working tree matches `origin/main` exactly). What was lost was precisely the
+`.gitignore`d local state:
+
+- `data/reddit/*.jsonl` (474 threads / 5,670 comments) — **regenerable**, re-pulled 2026-08-19.
+- `labelling/label.html` — **regenerable** from `scripts/make_labeller.py`.
+- **The in-progress Reddit labels — GONE and unrecoverable.** `label.html` autosaved only to
+  browser `localStorage` and wrote a file only on an explicit Export, which was never pressed.
+  No export exists anywhere on disk.
+- Ollama + `qwen2.5:7b-instruct`, and the `gdeltdoc` package.
+
+**Fix applied — `make_labeller.py` now writes a real JSON file to the download folder every 10
+coded comments**, and shows a red staleness warning in the header. A future machine loss costs at
+most 10 comments. *(This is why the coder output was never `.gitignore`d — but "not ignored" only
+helps once the file exists.)*
+
+**Not on the critical path:** Ollama and `gdeltdoc` are **not** being reinstalled. The baseline
+predictions and all 5 raw generations are committed, and `score.py` re-scores those files as more
+claims resolve. Every remaining script is pure stdlib on stock Python 3.14.
+
+---
+
 ## NOW — the 10-day critical path
 
 ### Stage 1 — Freeze the instrument ✅ **DONE 2026-08-13** — commit `04262e5`
@@ -55,8 +79,10 @@ Decision record: **`taxonomies/freeze_packet.md`** (8 decisions, all approved).
 - [x] **GDELT** (`gdeltdoc`) pulled and deduped; **A1–A6 resolved** (5 TRUE / 1 FALSE) →
       `taxonomies/jlr_ground_truth.md`. Baseline = **median** (not mean) daily volume.
 - [ ] **GDELT tone spot-check** — manually validate a tone sample → finalises A3–A5.
-- [ ] **Statement archive** → resolve **E1–E7, F1–F4, G2, G3** (13 claims) from dated official
-      releases + ≥2 reputable sources each. *(Was Gaith's — he never contributed. Claude takes it.)*
+- [x] **Statement archive** → **E1–E7, F1–F4, G2, G3 RESOLVED** (13 claims, **9 TRUE / 4 FALSE**),
+      each with a dated primary source + ≥2 corroborations → `taxonomies/statement_archive.md`
+      (commit `5438d2d`). *(Was Gaith's — he never contributed; absorbed rather than dropped.)*
+      → Ground truth now **19 of 41 resolved**, running balance **14 TRUE / 5 FALSE**.
 - [x] **Reddit dumps** — pulled via the **Arctic Shift API** (`scripts/reddit_download.py`), not
       torrents: same archive over HTTP with per-thread selection. **474 threads / 5,670 comments**,
       28 Aug – 30 Nov 2025, 0 thread failures (267 best-effort body-sweep windows timed out, all
@@ -89,11 +115,22 @@ Decision record: **`taxonomies/freeze_packet.md`** (8 decisions, all approved).
       identical and the consistency measurement would be vacuous.
       ⚠️ **This script caught the 38-vs-41 miscount** by refusing to run when the parsed row count
       disagreed with the instrument's stated total.
-- [ ] Write `scripts/score.py` — confusion matrix (TP/FP/FN/TN) → precision · recall · F1 · accuracy;
+- [x] Write `scripts/score.py` — confusion matrix (TP/FP/FN/TN) → precision · recall · F1 · accuracy;
       per-category breakdown; **and the key contrast: performance on the 8 strong discriminators
-      (H1–H5, G1, D2, D6) vs the guessable claims.**
-- [ ] Report the baseline's own **run-to-run variance across the 5 samples** — a partial demonstration
-      of the consistency dimension that needs no MiroFish run.
+      (H1–H5, G1, D2, D6) vs the guessable claims.** Both inputs are *parsed from their source files*,
+      never restated. Unresolved claims are **excluded, not scored as negatives**.
+- [x] **Baseline executed and scored** (commit `42c8cc9`) on the **19 resolved claims**:
+      P **0.900** · R **0.643** · F1 **0.750** · Acc **0.684** → `data/baseline/SCORES.md`.
+      ⚠️ **"Always answer Yes" scores 0.737 accuracy on this subset — better than the model.** The
+      resolved subset is 14T/5F, so constant-Yes is strong *by construction*. Report it next to the
+      headline; never quote the subset result standalone.
+      ⚠️ **The discriminator table is still EMPTY** — all 8 strong discriminators are Reddit-coded.
+      This is the single most important table in the results and the hand-coding is its only unblock.
+- [x] Report the baseline's own **run-to-run variance across the 5 samples** — a partial demonstration
+      of the consistency dimension that needs no MiroFish run. → `data/baseline/BASELINE_RUN.md`
+      §"Run-to-run consistency" + `SCORES.md` §"Metric stability". F1 range **0.353–0.815**
+      (**0.769–0.815** excluding the 2 malformed samples); both figures given so neither reading is
+      hidden. A spread this size means any system gap smaller than it is not a real difference.
 
 ### Stage 4 — Paper + release
 - [ ] Apply every edit in **`HANDBOOK.md` Part 8**. Must-fix: the [3] two-pass attribution bug; the
@@ -152,6 +189,15 @@ one minimal smoke run (small N, single platform, few rounds) purely to show the 
 ---
 
 ## Decisions & blockers log
+
+- **2026-08-18 — MACHINE LOST, OS reinstalled** (Windows 11 → Fedora Linux). Committed work
+  survived intact; the uncommitted Reddit labels did not. Labelling tool hardened with automatic
+  file checkpoints so this cannot recur. See the banner at the top of this file.
+- **2026-08-19 — deadline reality check.** The 20 Aug date was set by a committee two months ago
+  that has since gone silent (website offline, no posts). The Reddit critical path
+  (`#4 → #5 → #6 → #7`) has **not started** — 0 of 150 comments coded — so the full-scope paper
+  cannot land on 20 Aug. PCSAI 2026 acceptance is already banked and is not at risk. Action:
+  confirm the date with Dr. Oula / the committee before spending the remaining time against it.
 
 - **2026-08-10 — ROUTE CHANGE: no API keys.** Proceeding without paid API access. MiroFish execution
   cut; single-model baseline moves to **local Ollama + Qwen2.5** (free, offline, leakage-safe).

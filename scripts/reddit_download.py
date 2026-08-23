@@ -81,6 +81,10 @@ INCIDENT_RE = re.compile(
 
 PAUSE = 3          # seconds between requests; upstream throttles hard
 MAX_RETRIES = 6
+# Title search is the PRIMARY retrieval route: a token that fails here silently removes whole
+# threads (and all their comments) from the corpus, unlike a failed body-sweep window which only
+# costs a best-effort supplement. It therefore gets a much larger budget and a longer ceiling.
+TITLE_RETRIES = 12
 PAGE = 100         # API hard cap
 
 # Timeline bands from taxonomies/jlr_claims.md (for the coverage histogram only — bands are
@@ -130,11 +134,11 @@ def api(path, retries=MAX_RETRIES, **params):
                 raise ApiError(f"{type(e).__name__} {e}") from e
             print(f"      ({type(e).__name__}; backing off {delay}s)")
         time.sleep(delay)
-        delay = min(delay * 2, 90)
+        delay = min(delay * 2, 240)
     raise ApiError("unreachable")
 
 
-def paginate(path, after=AFTER, before=BEFORE, **params):
+def paginate(path, after=AFTER, before=BEFORE, retries=MAX_RETRIES, **params):
     """Page through a search endpoint in ascending time order, deduped by record id.
 
     Pagination is by `after` = last seen created_utc. Records sharing one timestamp would stall
@@ -143,7 +147,8 @@ def paginate(path, after=AFTER, before=BEFORE, **params):
     seen = {}
     cursor = after
     while True:
-        rows = api(path, after=cursor, before=before, limit=PAGE, sort="asc", **params)
+        rows = api(path, retries=retries, after=cursor, before=before,
+                   limit=PAGE, sort="asc", **params)
         new = [r for r in rows if r.get("id") not in seen]
         for r in new:
             seen[r["id"]] = r
@@ -172,13 +177,21 @@ def flag_post(post):
 
 
 def search_posts(sub):
-    """All posts in `sub` whose title matches any JLR token, deduped across tokens."""
-    found = {}
+    """All posts in `sub` whose title matches any JLR token, deduped across tokens.
+
+    Returns (posts, failed_tokens). A failed token is NOT swallowed: it silently removes whole
+    threads and every comment in them, so the caller records it in the manifest and refuses to
+    mark the subreddit complete. (Discovered 2026-08-19: title='jaguar' failed on r/Jaguar, which
+    would have dropped most of that subreddit's threads with no trace in any output file.)
+    """
+    found, failed = {}, []
     for token in TITLE_TOKENS:
         try:
-            rows = paginate("posts/search", subreddit=sub, title=token)
+            rows = paginate("posts/search", subreddit=sub, title=token,
+                            retries=TITLE_RETRIES)
         except ApiError as e:
-            print(f"    title={token!r}: FAILED ({e})")
+            print(f"    title={token!r}: FAILED ({e})  <-- PRIMARY ROUTE, subreddit incomplete")
+            failed.append({"token": token, "error": str(e)})
             continue
         fresh = 0
         for r in rows:
@@ -187,7 +200,7 @@ def search_posts(sub):
                 fresh += 1
         print(f"    title={token!r}: {len(rows)} hits, {fresh} new")
         time.sleep(PAUSE)
-    return found
+    return found, failed
 
 
 def thread_comments(post_id):
@@ -269,12 +282,17 @@ def load_state(path):
 
 
 def main():
+    global PAUSE
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--probe", action="store_true", help="candidate-subreddit scan only")
     ap.add_argument("--subs", help="comma-separated subreddit override")
     ap.add_argument("--no-body-sweep", action="store_true", help="thread expansion only")
     ap.add_argument("--force", action="store_true", help="ignore resume state, re-pull everything")
+    ap.add_argument("--pause", type=float, default=PAUSE,
+                    help=f"seconds between requests (default {PAUSE}); raise it when the upstream "
+                         "starts answering 422 'Timeout. Maybe slow down a bit'")
     args = ap.parse_args()
+    PAUSE = args.pause
 
     os.makedirs(OUT_DIR, exist_ok=True)
     if args.probe:
@@ -307,8 +325,11 @@ def main():
             manifest["subreddits"][sub] = state["completed_subs"][sub]
             continue
 
-        posts = search_posts(sub)
+        posts, title_failures = search_posts(sub)
         print(f"  {len(posts)} posts")
+        if title_failures:
+            print(f"  ⚠️  {len(title_failures)} title token(s) failed — r/{sub} is INCOMPLETE and "
+                  f"will NOT be marked done; re-run to retry it.")
 
         comments, failures = {}, []
         for i, (pid, post) in enumerate(sorted(posts.items(), key=lambda kv: kv[1]["created_utc"]), 1):
@@ -350,13 +371,22 @@ def main():
             "band_histogram": hist,
             "bytes": {"posts": p_bytes, "comments": c_bytes},
             "thread_failures": failures,
+            "title_search_failures": title_failures,
+            "incomplete": bool(title_failures),
             "body_sweep_failed_windows": len(sweep_failures),
         }
         manifest["subreddits"][sub] = entry
-        state["completed_subs"][sub] = entry
-        with open(state_path, "w", encoding="utf-8") as f:
-            json.dump(state, f, indent=2)
-        print(f"  saved: {len(posts)} posts, {len(comments)} comments  {hist}")
+        # Only a subreddit whose PRIMARY route fully succeeded is checkpointed. Otherwise the
+        # files are still written (nothing is thrown away) but the resume state stays clear, so
+        # the next run retries it instead of inheriting a silently truncated corpus.
+        if title_failures:
+            print(f"  saved {len(posts)} posts, {len(comments)} comments — NOT checkpointed "
+                  f"(incomplete: {[f['token'] for f in title_failures]})")
+        else:
+            state["completed_subs"][sub] = entry
+            with open(state_path, "w", encoding="utf-8") as f:
+                json.dump(state, f, indent=2)
+            print(f"  saved: {len(posts)} posts, {len(comments)} comments  {hist}")
 
     with open(os.path.join(OUT_DIR, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)

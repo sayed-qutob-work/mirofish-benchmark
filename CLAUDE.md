@@ -91,10 +91,20 @@ Accepted at **PCSAI 2026**; now being strengthened for a journal + more conferen
 
 ## Environment
 
-- Windows 11, PowerShell. **Python 3.12.10** (`python`), pip, and git are installed.
-- Run scripts with: `python scripts/<name>.py`
+- ⚠️ **Machine changed 2026-08-18: the Windows 11 box was lost and rebuilt as Fedora Linux
+  (bash).** **Python 3.14.6** (`python` / `python3`), pip, and git are installed. What the OS
+  loss cost is recorded in `STATUS_LOG.md` (session 9) — in short: nothing that was committed,
+  but the in-progress Reddit labels were never exported and are gone.
+- Run scripts with: `python3 scripts/<name>.py`
+- **Every script on the remaining critical path is pure stdlib** — `build_coding_pool.py`,
+  `make_labeller.py`, `score.py`, `baseline_runner.py`, `reddit_download.py`. No venv, no pip.
+- `gdeltdoc` (the only third-party dep) is needed **only** to re-run `gdelt_pipeline.py`. That
+  pull is done and committed, so it is not needed again: `pip install gdeltdoc` if it ever is.
+- **Ollama is NOT reinstalled and is NOT on the critical path.** The baseline predictions and all
+  5 raw generations are committed; `score.py` re-scores those files as more claims resolve. Ollama
+  is only required to *re-run* the baseline (`baseline_runner.py`) or the leakage probe.
 - GDELT `timelinevolraw` is rate-limited (HTTP 429) — space requests out; the real pipeline
-  should use the `gdeltdoc` package (`pip install gdeltdoc`).
+  should use the `gdeltdoc` package.
 
 ## Open questions to resolve
 

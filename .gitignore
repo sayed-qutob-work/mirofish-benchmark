@@ -44,6 +44,11 @@ labelling/label.html
 !data/reddit/manifest.json
 !data/reddit/candidate_subreddit_probe.json
 !data/reddit/FINDINGS_reddit_download.md
+# THE reproducibility record — comment IDs + provenance, no comment text. Committed on purpose:
+# the upstream body-sweep index is non-deterministic, so the pool and the seeded 150-comment draw
+# are pinned by this file rather than by re-running the downloader. Verify a rebuild with
+#   python3 scripts/build_coding_pool.py --verify-ids data/reddit/coding_ids.json
+!data/reddit/coding_ids.json
 *.zst
 *.bz2
 

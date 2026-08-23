@@ -14,8 +14,13 @@ Design decisions that matter for coding quality, not just speed:
   * RANDOM ORDER, band hidden until after A0. The band is shown once the comment is on-topic (a
     coder legitimately needs the date for context) but not before, so the gate itself is not primed
     by "this is the bailout period".
-  * AUTOSAVE to localStorage on every keystroke, plus an explicit export. Losing three hours of
-    labels to a closed tab would be unrecoverable.
+  * AUTOSAVE to localStorage on every keystroke, PLUS an automatic file checkpoint every 10
+    coded comments (dropped into the browser's download folder), plus an explicit export.
+    The checkpoint exists because localStorage is not durable: it dies with the browser
+    profile, a cleared cache, or the machine. That is not hypothetical — an OS reinstall on
+    2026-08-18 destroyed an in-progress coding session that had never been exported.
+    Losing hours of labels to a closed tab, a cleared cache or a dead disk is unrecoverable
+    work, so the tool no longer relies on the coder remembering to press Export.
 
 Run: python scripts/make_labeller.py
 Then open labelling/label.html in a browser.
@@ -91,6 +96,7 @@ HTML = """<!doctype html>
   <span id="pos" class="meta"></span>
   <div class="bar"><i id="prog"></i></div>
   <span id="saved" class="meta"></span>
+  <span id="backup" class="meta"></span>
   <button onclick="exportJSON()" class="opt">Export</button>
 </header>
 
@@ -134,12 +140,29 @@ function cur() {
   if (!labels[id]) labels[id] = blank();
   return labels[id];
 }
+const CKPT = 10;   // write a real file to disk every CKPT coded comments
+function codedCount() { return DATA.filter(c => labels[c.id] && labels[c.id].a0).length; }
 function save() {
   localStorage.setItem(KEY, JSON.stringify(labels));
   localStorage.setItem(KEY+"-pos", i);
   const d = new Date();
   document.getElementById("saved").textContent =
     "saved " + d.toTimeString().slice(0,5);
+  // localStorage dies with the browser profile, the OS, or a cleared cache. Every CKPT
+  // comments, push a real file into Downloads so a machine loss costs at most CKPT comments.
+  const n = codedCount();
+  const last = parseInt(localStorage.getItem(KEY+"-ckpt") || "0");
+  if (n >= last + CKPT) { exportJSON(n); localStorage.setItem(KEY+"-ckpt", n); }
+  renderBackupStatus();
+}
+function renderBackupStatus() {
+  const el = document.getElementById("backup"); if (!el) return;
+  const n = codedCount(), last = parseInt(localStorage.getItem(KEY+"-ckpt") || "0");
+  const behind = n - last;
+  el.textContent = last ? ("file backup @ " + last + (behind ? " (+" + behind + " unsaved)" : "")) 
+                        : (n ? "NO FILE BACKUP YET (" + n + " coded)" : "");
+  el.style.color = behind >= CKPT || (!last && n) ? "#c00" : "";
+  el.style.fontWeight = behind >= CKPT || (!last && n) ? "700" : "";
 }
 function setSingle(axis, v) { cur()[axis] = v; save(); render(); }
 function toggle(axis, v) {
@@ -217,7 +240,7 @@ function finish() {
     <p>Export now — the labels live in this browser only until you do.</p>
     <button class="opt primary" onclick="exportJSON()">Export labels</button></div>`;
 }
-function exportJSON() {
+function exportJSON(ckpt) {
   const rows = DATA.map(c => Object.assign({}, {
       id:c.id, subreddit:c.subreddit, band:c.band, created_utc:c.created_utc,
       score:c.score, link_id:c.link_id, coding_order:c.coding_order, pilot:c.pilot
@@ -230,8 +253,11 @@ function exportJSON() {
     }, null, 2)], {type:"application/json"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "jlr_labels_" + new Date().toISOString().slice(0,10) + ".json";
+  a.download = "jlr_labels_" + new Date().toISOString().slice(0,10)
+             + (ckpt ? "_ckpt" + String(ckpt).padStart(3,"0") : "_FINAL") + ".json";
   a.click();
+  if (!ckpt) localStorage.setItem(KEY+"-ckpt", codedCount());
+  renderBackupStatus();
 }
 document.addEventListener("keydown", e => {
   if (e.target.tagName === "INPUT") return;
@@ -242,6 +268,7 @@ document.addEventListener("keydown", e => {
 });
 window.addEventListener("beforeunload", save);
 render();
+renderBackupStatus();
 </script>
 </body>
 </html>
