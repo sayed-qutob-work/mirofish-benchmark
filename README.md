@@ -5,10 +5,10 @@
 
 The framework forecasts the **societal / informational dimension** of cyber crises — public-opinion shift,
 panic, misinformation spread, and polarization — rather than attacker/defender or technical dynamics. An
-earlier version was accepted at **PCSAI 2026**; this repository contains the work to strengthen it for a
-journal and further conferences.
+earlier version was presented at **PCSAI 2026**, where it passed the first selection round; this
+repository contains the work to strengthen it for a journal and further conferences.
 
-> **Status (2026-08-10):** active research, private repo. Target completion **2026-08-20**.
+> **Status (2026-12-01):** work in progress, shared publicly as it stands. The paper draft is not published yet.
 > The critical path was deliberately designed to run **without API keys**, and it is now running that
 > way: the taxonomy, ground truth, and single-model baseline complete with **no paid API access** —
 > the baseline runs locally on an open-weight model (Ollama + Qwen2.5), chosen partly because its

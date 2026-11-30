@@ -82,7 +82,7 @@ Accepted at **PCSAI 2026**; now being strengthened for a journal + more conferen
 - `MiroFish_Benchmark_Paper_Revised.md` — the current paper draft.
 - `Methodology_Step_by_Step.md` — plain-language 8-step working plan.
 - `Briefing_for_Dr_Oula.md` — the briefing/ask sent to the supervisor.
-- `Claude-Rigorous_review_of_MiroFish_multi-agent_research_proposal.md` — the Fable 5 review transcript.
+- `Claude-Rigorous_review_of_MiroFish_multi-agent_research_proposal.md` — the Fable 5 review transcript (kept locally only; removed from the repo history on 2026-12-01).
 - `compass_artifact_*.md` — feasibility assessment of post-2025 incidents (confirms JLR + data sources).
 - `scripts/gdelt_pipeline.py` — the active GDELT puller (`gdeltdoc`, request spacing/backoff, CSV caching).
   (The original stdlib-only `gdelt_probe.py` is archived under `_archive/gdelt_probe_legacy/`.)
